@@ -3,6 +3,7 @@
 namespace MeuMouse\Hubgo\Integrations;
 
 use MeuMouse\Hubgo\Admin\Settings;
+use MeuMouse\Hubgo\Core\Date_Display;
 use MeuMouse\Hubgo\Core\Delivery_Promise;
 use MeuMouse\Hubgo\Core\Providers_Registry;
 use MeuMouse\Hubgo\Core\Tracking_Manager;
@@ -783,14 +784,12 @@ class Joinotify extends Integrations_Base {
      * Format a stored ship date for presentation.
      *
      * @since 3.1.0
+     * @version 3.3.0
      * @param string $date Raw stored date.
      * @return string
      */
     protected function format_date( $date ) {
-        $date = (string) $date;
-        $timestamp = '' !== $date ? strtotime( $date ) : false;
-
-        return $timestamp ? wp_date( get_option( 'date_format' ), $timestamp ) : $date;
+        return Date_Display::day( $date );
     }
 
 

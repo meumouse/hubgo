@@ -38,6 +38,7 @@ class Integration_Registry {
             Woo_Shipment_Tracking::class,
             Google_Maps::class,
             Elementor::class,
+            Flexify_Dashboard::class,
         ) );
 
         foreach ( (array) $classes as $class ) {

@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Hubgo\Core;
 
+use MeuMouse\Hubgo\Core\Date_Display;
 use MeuMouse\Hubgo\Core\Delivery_Estimate;
 
 use WC_Abstract_Order;
@@ -283,6 +284,7 @@ class Delivery_Promise {
      * Read the promise stored on an order.
      *
      * @since 3.0.0
+     * @version 3.3.0
      * @param mixed $order Order object or ID.
      * @return array<string,mixed> Empty array when the order carries no promise.
      */
@@ -304,7 +306,7 @@ class Delivery_Promise {
         return array(
             'days'       => (int) $order->get_meta( self::META_DAYS, true ),
             'date'       => $date,
-            'date_label' => $timestamp ? wp_date( get_option('date_format'), $timestamp ) : $date,
+            'date_label' => Date_Display::day( $date ),
             'carrier'    => (string) $order->get_meta( self::META_CARRIER, true ),
             'method'     => (string) $order->get_meta( self::META_METHOD, true ),
             'timestamp'  => $timestamp ? (int) $timestamp : 0,

@@ -13,6 +13,7 @@ defined('ABSPATH') || exit;
  * DELETE /hubgo/v1/tracking/{id}?order_id= — remove a tracking item.
  *
  * @since 3.0.0
+ * @version 3.3.0
  * @package MeuMouse\Hubgo\API\Routes
  */
 class Tracking_Delete extends Abstract_Route {
@@ -40,6 +41,9 @@ class Tracking_Delete extends Abstract_Route {
         $manager->delete_item( $order_id, $tracking_id );
 
         return $this->success_response( array(
+            // Said out loud by a host panel that draws the tracking box from a
+            // description and only has the response to report back.
+            'message'  => __( 'Tracking code removed.', 'hubgo' ),
             'order_id' => $order_id,
             'items'    => $manager->get_items_for_display( $order_id ),
         ) );

@@ -166,6 +166,7 @@ class Update_Checker {
      * Force a fresh update check and return the resulting state.
      *
      * @since 3.0.0
+     * @version 3.3.0
      * @return array<string,mixed>|\WP_Error Payload as described in {@see self::get_payload()}.
      */
     public static function check() {
@@ -175,12 +176,7 @@ class Update_Checker {
             return new WP_Error( 'hubgo_updates_unavailable', __( 'The update service is not available.', 'hubgo' ) );
         }
 
-        // The SDK holds the update payload for 12h and the rollback version list
-        // beside it. Both have to go, or a "check now" would answer from cache —
-        // this is the same pair the SDK's own check-now action clears.
-        $cache = new Cache( $integration->product() );
-        $cache->delete( AbstractUpdater::CACHE_UPDATE );
-        $integration->rollback()->clear_cache();
+        self::forget_cached_check();
 
         // The update gate answers to what the server last said about this key —
         // including a waiver the server granted — and a refused check is cached
@@ -197,6 +193,35 @@ class Update_Checker {
         self::refresh_update_transient();
 
         return self::get_payload();
+    }
+
+
+    /**
+     * Drop what the SDK remembers about the last update check.
+     *
+     * The SDK holds the update payload for 12h and the rollback version list
+     * beside it. Both have to go, or a "check now" would answer from cache —
+     * this is the same pair the SDK's own check-now action clears.
+     *
+     * Public because HubGo is not the only thing that offers the check: a host
+     * panel that replaces the plugins screen runs its own, and has to be able
+     * to clear this first (see {@see \MeuMouse\Hubgo\Integrations\Flexify_Dashboard}).
+     *
+     * @since 3.3.0
+     * @return bool Whether the cache could be reached.
+     */
+    public static function forget_cached_check() {
+        $integration = License::get_integration();
+
+        if ( ! $integration ) {
+            return false;
+        }
+
+        $cache = new Cache( $integration->product() );
+        $cache->delete( AbstractUpdater::CACHE_UPDATE );
+        $integration->rollback()->clear_cache();
+
+        return true;
     }
 
 

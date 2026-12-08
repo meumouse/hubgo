@@ -160,7 +160,9 @@ class Order_Tracking_Meta_Box {
 
             echo '<p class="form-field">';
                 echo '<label for="hubgo_date_shipped">' . esc_html__( 'Shipping date:', 'hubgo' ) . '</label>';
-                echo '<input type="date" id="hubgo_date_shipped" name="hubgo_date_shipped" value="' . esc_attr( gmdate( 'Y-m-d' ) ) . '" />';
+                // The store's today, not the UTC one: `gmdate()` offered
+                // tomorrow to every shop west of Greenwich after 21:00.
+                echo '<input type="date" id="hubgo_date_shipped" name="hubgo_date_shipped" value="' . esc_attr( current_time( 'Y-m-d' ) ) . '" />';
             echo '</p>';
 
             echo '<button type="button" class="button button-primary button-save-form">' . esc_html__( 'Save tracking', 'hubgo' ) . '</button>';

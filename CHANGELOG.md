@@ -8,6 +8,20 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 
 ## [Unreleased]
 
+### Added
+
+- Tracking codes can now be added and removed from the order screen of Flexify Dashboard, which never showed the classic metabox.
+
+### Changed
+
+- "Check for updates" on Flexify Dashboard's plugin card now asks HubGo's update server instead of answering from the last check.
+
+### Fixed
+
+- The shipping date and the delivery forecast no longer show the day before on stores whose timezone is behind UTC.
+- The shipping date field now starts on the store's today instead of the day it already is in UTC.
+- HubGo's admin screens no longer take their heading and text sizes from Flexify Dashboard when both plugins are active.
+
 ## [3.2.0] - 2026-11-26
 
 ### Added

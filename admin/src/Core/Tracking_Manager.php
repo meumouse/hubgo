@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Hubgo\Core;
 
+use MeuMouse\Hubgo\Core\Date_Display;
 use MeuMouse\Hubgo\Core\Providers_Registry;
 
 use WC_Order;
@@ -528,19 +529,12 @@ class Tracking_Manager {
      * Format a raw ship date for presentation (no surrounding copy).
      *
      * @since 3.0.0
+     * @version 3.3.0
      * @param string $ship_date Raw stored date.
      * @return string Formatted date, or an empty string when unset.
      */
     public function format_ship_date( $ship_date ) {
-        $ship_date = (string) $ship_date;
-
-        if ( '' === $ship_date ) {
-            return '';
-        }
-
-        $timestamp = strtotime( $ship_date );
-
-        return $timestamp ? wp_date( get_option( 'date_format' ), $timestamp ) : $ship_date;
+        return Date_Display::day( $ship_date );
     }
 
 
