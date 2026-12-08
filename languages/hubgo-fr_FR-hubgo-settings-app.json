@@ -1087,6 +1087,9 @@
       "No shipping date": [
         "Aucune date d'expédition"
       ],
+      "No tracking code on this order yet.": [
+        "Cette commande n'a pas encore de code de suivi."
+      ],
       "Not activated": [
         "Non activé"
       ],
@@ -1269,6 +1272,9 @@
       ],
       "Remove": [
         "Supprimer"
+      ],
+      "Remove this tracking code from the order?": [
+        "Supprimer ce code de suivi de la commande ?"
       ],
       "Removes the shipping simulator the Frenet plugin prints on the product page, so only the HubGo calculator is shown.": [
         "Supprime le simulateur d'expédition que le plugin Frenet imprime sur la page produit, de sorte que seul le calculateur HubGo soit affiché."
@@ -1612,8 +1618,14 @@
       "Tracking code removed from the order": [
         "Code de suivi supprimé de la commande"
       ],
+      "Tracking code removed.": [
+        "Code de suivi supprimé."
+      ],
       "Tracking code saved on the order": [
         "Code de suivi enregistré sur la commande"
+      ],
+      "Tracking code saved.": [
+        "Code de suivi enregistré."
       ],
       "Tracking code:": [
         "Code de suivi :"

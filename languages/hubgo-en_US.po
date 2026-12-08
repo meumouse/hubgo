@@ -49,15 +49,15 @@ msgid "%s order changed to \"Order shipped\"."
 msgid_plural "%s orders changed to \"Order shipped\"."
 msgstr[0] "%s order changed to \"Order shipped\"."
 
-#: admin/src/Integrations/Joinotify.php:1178
+#: admin/src/Integrations/Joinotify.php:1177
 msgid "123 Flower Street - Curitiba/PR - Brazil (postcode: 80000-000)"
 msgstr "123 Flower Street - Curitiba/PR - Brazil (postcode: 80000-000)"
 
-#: admin/src/Integrations/Joinotify.php:1190
+#: admin/src/Integrations/Joinotify.php:1189
 msgid "450 Daisy Street - Curitiba/PR - Brazil (postcode: 80000-100)"
 msgstr "450 Daisy Street - Curitiba/PR - Brazil (postcode: 80000-100)"
 
-#: admin/src/Integrations/Joinotify.php:1166
+#: admin/src/Integrations/Joinotify.php:1165
 msgid "450 Daisy Street, Curitiba, PR 80000-100, Brazil"
 msgstr "450 Daisy Street, Curitiba, PR 80000-100, Brazil"
 
@@ -103,7 +103,7 @@ msgstr ""
 "Activate your license to receive automatic updates and unlock the Pro "
 "features. Questions? Visit our"
 
-#: admin/src/Core/Update_Checker.php:237
+#: admin/src/Core/Update_Checker.php:262
 msgid "Activate your license to receive updates."
 msgstr "Activate your license to receive updates."
 
@@ -121,6 +121,7 @@ msgid "Active"
 msgstr "Active"
 
 #: admin/src/Admin/Order_Tracking_Meta_Box.php:122
+#: admin/src/Integrations/Flexify_Dashboard.php:263
 msgid "Add tracking code"
 msgstr "Add tracking code"
 
@@ -283,7 +284,7 @@ msgstr "Before the add to cart button"
 msgid "Belgium"
 msgstr "Belgium"
 
-#: admin/src/Integrations/Joinotify.php:264
+#: admin/src/Integrations/Joinotify.php:265
 msgid ""
 "Besides this switch, the \"HubGo\" card must also be enabled on the "
 "Joinotify Applications tab."
@@ -342,11 +343,11 @@ msgstr ""
 "Business days added to the carrier estimate before showing the delivery "
 "date."
 
-#: admin/src/Integrations/Joinotify.php:503
+#: admin/src/Integrations/Joinotify.php:504
 msgid "Business days promised"
 msgstr "Business days promised"
 
-#: admin/src/Integrations/Joinotify.php:855
+#: admin/src/Integrations/Joinotify.php:854
 msgid "Business days promised at the checkout"
 msgstr "Business days promised at the checkout"
 
@@ -414,16 +415,18 @@ msgstr "Cancel"
 msgid "Card title"
 msgstr "Card title"
 
-#: admin/src/Integrations/Joinotify.php:491
+#: admin/src/Integrations/Flexify_Dashboard.php:268
+#: admin/src/Integrations/Joinotify.php:492
 #: templates/email/hubgo-tracking-info.php:15
 msgid "Carrier"
 msgstr "Carrier"
 
-#: admin/src/Integrations/Joinotify.php:830
+#: admin/src/Integrations/Flexify_Dashboard.php:274
+#: admin/src/Integrations/Joinotify.php:829
 msgid "Carrier name"
 msgstr "Carrier name"
 
-#: admin/src/Core/Tracking_Manager.php:460
+#: admin/src/Core/Tracking_Manager.php:461
 msgid "Carrier not set"
 msgstr "Carrier not set"
 
@@ -491,7 +494,7 @@ msgstr "Clear preference"
 msgid "Clear the category filter to change the display mode."
 msgstr "Clear the category filter to change the display mode."
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:167
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:169
 msgid "Click here to track your parcel"
 msgstr "Click here to track your parcel"
 
@@ -661,7 +664,7 @@ msgstr "Could not search addresses right now. Please try again."
 msgid "Could not search addresses."
 msgstr "Could not search addresses."
 
-#: admin/src/Integrations/Joinotify.php:1152
+#: admin/src/Integrations/Joinotify.php:1151
 msgid "Coupon codes used on the order, separated by commas (WooCommerce)"
 msgstr "Coupon codes used on the order, separated by commas (WooCommerce)"
 
@@ -675,35 +678,36 @@ msgstr ""
 "(New)\" for the address search, and \"Geocoding API\" for the destination "
 "address shown on the quote."
 
-#: admin/src/Integrations/Joinotify.php:1127
+#: admin/src/Integrations/Joinotify.php:1126
 msgid "Credit card"
 msgstr "Credit card"
 
 #: admin/src/Admin/Order_Tracking_Meta_Box.php:129
+#: admin/src/Integrations/Flexify_Dashboard.php:327
 msgid "Custom carrier"
 msgstr "Custom carrier"
 
-#: admin/src/Integrations/Joinotify.php:995
+#: admin/src/Integrations/Joinotify.php:994
 msgid "Customer billing e-mail (WooCommerce)"
 msgstr "Customer billing e-mail (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:971
+#: admin/src/Integrations/Joinotify.php:970
 msgid "Customer billing first name (WooCommerce)"
 msgstr "Customer billing first name (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:983
+#: admin/src/Integrations/Joinotify.php:982
 msgid "Customer billing last name (WooCommerce)"
 msgstr "Customer billing last name (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:540
+#: admin/src/Integrations/Joinotify.php:541
 msgid "Customer e-mail"
 msgstr "Customer e-mail"
 
-#: admin/src/Integrations/Joinotify.php:1176
+#: admin/src/Integrations/Joinotify.php:1175
 msgid "Customer full billing address (WooCommerce)"
 msgstr "Customer full billing address (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:1188
+#: admin/src/Integrations/Joinotify.php:1187
 msgid "Customer full shipping address (WooCommerce)"
 msgstr "Customer full shipping address (WooCommerce)"
 
@@ -719,7 +723,7 @@ msgstr "Danger zone"
 msgid "Data migration"
 msgstr "Data migration"
 
-#: admin/src/Integrations/Joinotify.php:1060
+#: admin/src/Integrations/Joinotify.php:1059
 msgid "Date the order was placed (WooCommerce)"
 msgstr "Date the order was placed (WooCommerce)"
 
@@ -732,7 +736,7 @@ msgstr "day %s"
 msgid "days"
 msgstr "days"
 
-#: admin/src/Integrations/Joinotify.php:507
+#: admin/src/Integrations/Joinotify.php:508
 msgid "Days late"
 msgstr "Days late"
 
@@ -760,14 +764,14 @@ msgstr "Delivered today"
 msgid "Delivery"
 msgstr "Delivery"
 
-#: admin/src/Integrations/Joinotify.php:449
-#: admin/src/Integrations/Joinotify.php:845
-#: admin/src/Integrations/Joinotify.php:1563
+#: admin/src/Integrations/Joinotify.php:450
+#: admin/src/Integrations/Joinotify.php:844
+#: admin/src/Integrations/Joinotify.php:1562
 msgid "Delivery date promised at the checkout"
 msgstr "Delivery date promised at the checkout"
 
-#: admin/src/Integrations/Joinotify.php:457
-#: admin/src/Integrations/Joinotify.php:1592
+#: admin/src/Integrations/Joinotify.php:458
+#: admin/src/Integrations/Joinotify.php:1591
 msgid "Delivery is late"
 msgstr "Delivery is late"
 
@@ -839,7 +843,7 @@ msgstr "Displays the shipping calculator on the product page."
 msgid "Displays the tracking code metabox on the order screen."
 msgstr "Displays the tracking code metabox on the order screen."
 
-#: admin/src/Integrations/Joinotify.php:985
+#: admin/src/Integrations/Joinotify.php:984
 msgid "Doe"
 msgstr "Doe"
 
@@ -883,7 +887,7 @@ msgstr "Enter a valid postcode"
 msgid "Enter the license key."
 msgstr "Enter the license key."
 
-#: admin/src/API/Routes/Tracking_Create.php:38
+#: admin/src/API/Routes/Tracking_Create.php:39
 msgid "Enter the tracking code."
 msgstr "Enter the tracking code."
 
@@ -931,7 +935,7 @@ msgstr ""
 msgid "Every text displayed by the calculator and by the shipping table."
 msgstr "Every text displayed by the calculator and by the shipping table."
 
-#: admin/src/Integrations/Joinotify.php:929
+#: admin/src/Integrations/Joinotify.php:928
 msgid ""
 "Every tracking code on the order, one per line (carrier, code and link). It "
 "can also be used as the source of a loop action."
@@ -939,11 +943,11 @@ msgstr ""
 "Every tracking code on the order, one per line (carrier, code and link). It "
 "can also be used as the source of a loop action."
 
-#: admin/src/Integrations/Joinotify.php:939
+#: admin/src/Integrations/Joinotify.php:938
 msgid "Every tracking code on the order, separated by commas"
 msgstr "Every tracking code on the order, separated by commas"
 
-#: admin/src/Integrations/Joinotify.php:949
+#: admin/src/Integrations/Joinotify.php:948
 msgid ""
 "Every tracking link on the order, one per line. It can also be used as the "
 "source of a loop action."
@@ -967,8 +971,8 @@ msgstr "Expired"
 msgid "Expires on"
 msgstr "Expires on"
 
-#: admin/src/Integrations/Joinotify.php:832
-#: admin/src/Integrations/Joinotify.php:869
+#: admin/src/Integrations/Joinotify.php:831
+#: admin/src/Integrations/Joinotify.php:868
 msgid "Express Delivery"
 msgstr "Express Delivery"
 
@@ -1000,7 +1004,7 @@ msgstr "Find postcode by address"
 msgid "Finland"
 msgstr "Finland"
 
-#: admin/src/Integrations/Joinotify.php:458
+#: admin/src/Integrations/Joinotify.php:459
 msgid ""
 "Fired once a day for each shipped order whose promised delivery date has "
 "passed."
@@ -1008,7 +1012,7 @@ msgstr ""
 "Fired once a day for each shipped order whose promised delivery date has "
 "passed."
 
-#: admin/src/Integrations/Joinotify.php:442
+#: admin/src/Integrations/Joinotify.php:443
 msgid ""
 "Fired when a tracking code is deleted from the order. Meant for internal "
 "alerts to the shipping team rather than for the customer."
@@ -1016,11 +1020,11 @@ msgstr ""
 "Fired when a tracking code is deleted from the order. Meant for internal "
 "alerts to the shipping team rather than for the customer."
 
-#: admin/src/Integrations/Joinotify.php:434
+#: admin/src/Integrations/Joinotify.php:435
 msgid "Fired when a tracking code is saved on the order."
 msgstr "Fired when a tracking code is saved on the order."
 
-#: admin/src/Integrations/Joinotify.php:450
+#: admin/src/Integrations/Joinotify.php:451
 msgid ""
 "Fired when the order is placed and HubGo stores the delivery date quoted at "
 "the checkout. Use it to confirm the estimate right after the purchase."
@@ -1028,7 +1032,7 @@ msgstr ""
 "Fired when the order is placed and HubGo stores the delivery date quoted at "
 "the checkout. Use it to confirm the estimate right after the purchase."
 
-#: admin/src/Integrations/Joinotify.php:426
+#: admin/src/Integrations/Joinotify.php:427
 msgid "Fired when the order status changes to Order shipped."
 msgstr "Fired when the order status changes to Order shipped."
 
@@ -1171,7 +1175,7 @@ msgstr "How HubGo reads the shipping data generated by Frenet."
 msgid "How HubGo reads the shipping data generated by Melhor Envio."
 msgstr "How HubGo reads the shipping data generated by Melhor Envio."
 
-#: admin/src/Integrations/Joinotify.php:508
+#: admin/src/Integrations/Joinotify.php:509
 msgid "How many days have passed since the promised delivery date."
 msgstr "How many days have passed since the promised delivery date."
 
@@ -1179,7 +1183,7 @@ msgstr "How many days have passed since the promised delivery date."
 msgid "How many days the customer choice is remembered in their browser."
 msgstr "How many days the customer choice is remembered in their browser."
 
-#: admin/src/Integrations/Joinotify.php:500
+#: admin/src/Integrations/Joinotify.php:501
 msgid "How many tracking codes the order carries."
 msgstr "How many tracking codes the order carries."
 
@@ -1203,7 +1207,7 @@ msgstr "HTTPS"
 #: admin/src/Core/Plugin.php:388
 #: admin/src/Core/Update_Checker.php:159
 #: admin/src/Integrations/Elementor.php:137
-#: admin/src/Integrations/Joinotify.php:413
+#: admin/src/Integrations/Joinotify.php:414
 #: app/src/components/brand/BrandMark.vue:17
 #: app/src/components/brand/BrandMark.vue:18
 #: app/src/components/layout/PageHeader.vue:33
@@ -1237,7 +1241,7 @@ msgstr ""
 "the display position to \"Elementor widget only\" in HubGo → Settings → "
 "General to avoid showing it twice."
 
-#: admin/src/Core/Update_Checker.php:239
+#: admin/src/Core/Update_Checker.php:264
 msgid "HubGo is up to date."
 msgstr "HubGo is up to date."
 
@@ -1330,7 +1334,7 @@ msgstr "Install Elementor"
 msgid "Install Frenet"
 msgstr "Install Frenet"
 
-#: admin/src/Integrations/Joinotify.php:256
+#: admin/src/Integrations/Joinotify.php:257
 msgid "Install Joinotify"
 msgstr "Install Joinotify"
 
@@ -1385,7 +1389,7 @@ msgstr "Invalid"
 msgid "Invalid address. Select one of the suggestions."
 msgstr "Invalid address. Select one of the suggestions."
 
-#: admin/src/API/Routes/Tracking_Create.php:34
+#: admin/src/API/Routes/Tracking_Create.php:35
 #: admin/src/API/Routes/Tracking_Get.php:35
 msgid "Invalid order."
 msgstr "Invalid order."
@@ -1398,7 +1402,7 @@ msgstr "Invalid postcode."
 msgid "Invalid postcode. Check the number you entered and try again."
 msgstr "Invalid postcode. Check the number you entered and try again."
 
-#: admin/src/API/Routes/Tracking_Delete.php:36
+#: admin/src/API/Routes/Tracking_Delete.php:37
 msgid "Invalid request."
 msgstr "Invalid request."
 
@@ -1418,12 +1422,12 @@ msgstr "It will be pre-selected at the checkout"
 msgid "Italy"
 msgstr "Italy"
 
-#: admin/src/Integrations/Joinotify.php:973
+#: admin/src/Integrations/Joinotify.php:972
 msgid "John"
 msgstr "John"
 
-#: admin/src/Integrations/Joinotify.php:243
-#: admin/src/Integrations/Joinotify.php:259
+#: admin/src/Integrations/Joinotify.php:244
+#: admin/src/Integrations/Joinotify.php:260
 msgid "Joinotify"
 msgstr "Joinotify"
 
@@ -1538,7 +1542,7 @@ msgstr "Lifetime"
 msgid "Link"
 msgstr "Link"
 
-#: admin/src/Integrations/Joinotify.php:959
+#: admin/src/Integrations/Joinotify.php:958
 msgid ""
 "Link to the order page on the customer's account, where HubGo shows the "
 "tracking codes"
@@ -1555,7 +1559,7 @@ msgstr "List"
 msgid "List of methods displayed in the details window."
 msgstr "List of methods displayed in the details window."
 
-#: admin/src/Integrations/Joinotify.php:260
+#: admin/src/Integrations/Joinotify.php:261
 msgid ""
 "Logistics triggers, placeholders and conditions available in the Joinotify "
 "flow builder."
@@ -1706,9 +1710,13 @@ msgstr "No product found. Choose \"Specific product\" to preview it here."
 msgid "No Shipment Tracking data was found on the orders of this store."
 msgstr "No Shipment Tracking data was found on the orders of this store."
 
-#: admin/src/Core/Tracking_Manager.php:558
+#: admin/src/Core/Tracking_Manager.php:552
 msgid "No shipping date"
 msgstr "No shipping date"
+
+#: admin/src/Integrations/Flexify_Dashboard.php:185
+msgid "No tracking code on this order yet."
+msgstr "No tracking code on this order yet."
 
 #: app/src/pages/license/LicensePage.vue:63
 msgid "Not activated"
@@ -1734,11 +1742,11 @@ msgstr "Note displayed below the result."
 msgid "Notifications"
 msgstr "Notifications"
 
-#: admin/src/Integrations/Joinotify.php:499
+#: admin/src/Integrations/Joinotify.php:500
 msgid "Number of tracking codes"
 msgstr "Number of tracking codes"
 
-#: admin/src/Integrations/Joinotify.php:919
+#: admin/src/Integrations/Joinotify.php:918
 msgid "Number of tracking codes registered on the order"
 msgstr "Number of tracking codes registered on the order"
 
@@ -1778,15 +1786,15 @@ msgstr "Option saved as your preference"
 msgid "Options format"
 msgstr "Options format"
 
-#: admin/src/Integrations/Joinotify.php:1007
+#: admin/src/Integrations/Joinotify.php:1006
 msgid "Order billing phone (WooCommerce)"
 msgstr "Order billing phone (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:1109
+#: admin/src/Integrations/Joinotify.php:1108
 msgid "Order currency symbol (WooCommerce)"
 msgstr "Order currency symbol (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:524
+#: admin/src/Integrations/Joinotify.php:525
 msgid "Order is paid"
 msgstr "Order is paid"
 
@@ -1794,7 +1802,7 @@ msgstr "Order is paid"
 msgid "Order not found."
 msgstr "Order not found."
 
-#: admin/src/Integrations/Joinotify.php:1036
+#: admin/src/Integrations/Joinotify.php:1035
 msgid "Order number (WooCommerce)"
 msgstr "Order number (WooCommerce)"
 
@@ -1804,25 +1812,25 @@ msgstr "Order number (WooCommerce)"
 #: admin/src/Core/Order_Status.php:145
 #: admin/src/Emails/Email_Shipped_Order.php:25
 #: admin/src/Emails/Email_Shipped_Order.php:60
-#: admin/src/Integrations/Joinotify.php:425
-#: admin/src/Integrations/Joinotify.php:1050
-#: admin/src/Integrations/Joinotify.php:1490
+#: admin/src/Integrations/Joinotify.php:426
+#: admin/src/Integrations/Joinotify.php:1049
+#: admin/src/Integrations/Joinotify.php:1489
 msgid "Order shipped"
 msgstr "Order shipped"
 
-#: admin/src/Integrations/Joinotify.php:1164
+#: admin/src/Integrations/Joinotify.php:1163
 msgid "Order shipping address as WooCommerce formats it"
 msgstr "Order shipping address as WooCommerce formats it"
 
-#: admin/src/Integrations/Joinotify.php:1019
+#: admin/src/Integrations/Joinotify.php:1018
 msgid "Order shipping phone (WooCommerce)"
 msgstr "Order shipping phone (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:516
+#: admin/src/Integrations/Joinotify.php:517
 msgid "Order status"
 msgstr "Order status"
 
-#: admin/src/Integrations/Joinotify.php:1048
+#: admin/src/Integrations/Joinotify.php:1047
 msgid "Order status (WooCommerce)"
 msgstr "Order status (WooCommerce)"
 
@@ -1830,11 +1838,11 @@ msgstr "Order status (WooCommerce)"
 msgid "Order tables (HPOS)"
 msgstr "Order tables (HPOS)"
 
-#: admin/src/Integrations/Joinotify.php:520
+#: admin/src/Integrations/Joinotify.php:521
 msgid "Order total"
 msgstr "Order total"
 
-#: admin/src/Integrations/Joinotify.php:1073
+#: admin/src/Integrations/Joinotify.php:1072
 msgid "Order total (WooCommerce)"
 msgstr "Order total (WooCommerce)"
 
@@ -1858,11 +1866,11 @@ msgstr ""
 "Paste the license key you received with your purchase and click Activate to "
 "unlock every feature."
 
-#: admin/src/Integrations/Joinotify.php:532
+#: admin/src/Integrations/Joinotify.php:533
 msgid "Payment method"
 msgstr "Payment method"
 
-#: admin/src/Integrations/Joinotify.php:1125
+#: admin/src/Integrations/Joinotify.php:1124
 msgid "Payment method used on the order (WooCommerce)"
 msgstr "Payment method used on the order (WooCommerce)"
 
@@ -1924,7 +1932,7 @@ msgstr "Preferred method"
 msgid "Preferred method choice"
 msgstr "Preferred method choice"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:167
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:169
 msgid "Preview:"
 msgstr "Preview:"
 
@@ -1953,11 +1961,11 @@ msgstr "Product ID"
 msgid "Product on the current page"
 msgstr "Product on the current page"
 
-#: admin/src/Integrations/Joinotify.php:1200
+#: admin/src/Integrations/Joinotify.php:1199
 msgid "Products and quantities purchased on the order, one per line"
 msgstr "Products and quantities purchased on the order, one per line"
 
-#: admin/src/Integrations/Joinotify.php:528
+#: admin/src/Integrations/Joinotify.php:529
 msgid "Products purchased"
 msgstr "Products purchased"
 
@@ -1969,7 +1977,8 @@ msgstr "Quick help"
 msgid "Quick view of the WordPress, PHP and WooCommerce environment."
 msgstr "Quick view of the WordPress, PHP and WooCommerce environment."
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:270
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:272
+#: admin/src/Integrations/Flexify_Dashboard.php:216
 msgid "Read only"
 msgstr "Read only"
 
@@ -1981,10 +1990,15 @@ msgstr "Receive the order"
 msgid "Records extra error and process details in the WordPress log."
 msgstr "Records extra error and process details in the WordPress log."
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:272
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:274
 #: admin/src/Core/Assets.php:388
+#: admin/src/Integrations/Flexify_Dashboard.php:230
 msgid "Remove"
 msgstr "Remove"
+
+#: admin/src/Integrations/Flexify_Dashboard.php:233
+msgid "Remove this tracking code from the order?"
+msgstr "Remove this tracking code from the order?"
 
 #: admin/src/Integrations/Frenet.php:253
 msgid ""
@@ -2040,7 +2054,7 @@ msgstr "Restore the default settings?"
 msgid "Restored"
 msgstr "Restored"
 
-#: admin/src/Integrations/Joinotify.php:1212
+#: admin/src/Integrations/Joinotify.php:1211
 msgid ""
 "Review link for each purchased product, one per line. Pair it with a delay "
 "to ask for a review after the delivery."
@@ -2060,7 +2074,8 @@ msgstr "Save changes"
 msgid "Save preferred method"
 msgstr "Save preferred method"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:166
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:168
+#: admin/src/Integrations/Flexify_Dashboard.php:299
 msgid "Save tracking"
 msgstr "Save tracking"
 
@@ -2095,7 +2110,7 @@ msgstr "Select an option"
 msgid "Selected option background"
 msgstr "Selected option background"
 
-#: admin/src/Integrations/Joinotify.php:414
+#: admin/src/Integrations/Joinotify.php:415
 msgid ""
 "Send automatic WhatsApp messages from logistics events — order shipped, "
 "tracking code saved or removed, delivery date promised and delivery running "
@@ -2105,7 +2120,7 @@ msgstr ""
 "tracking code saved or removed, delivery date promised and delivery running "
 "late — connecting HubGo to Joinotify."
 
-#: admin/src/Integrations/Joinotify.php:244
+#: admin/src/Integrations/Joinotify.php:245
 msgid ""
 "Send automatic WhatsApp messages from the logistics events: order shipped, "
 "tracking code saved or removed, delivery date promised at the checkout and "
@@ -2150,7 +2165,7 @@ msgstr "Settings saved successfully!"
 msgid "Shipment Tracking"
 msgstr "Shipment Tracking"
 
-#: admin/src/Core/Tracking_Manager.php:562
+#: admin/src/Core/Tracking_Manager.php:556
 msgid "Shipped on %s"
 msgstr "Shipped on %s"
 
@@ -2163,7 +2178,8 @@ msgstr "Shipping and carriers"
 msgid "Shipping calculator"
 msgstr "Shipping calculator"
 
-#: admin/src/Integrations/Joinotify.php:909
+#: admin/src/Integrations/Flexify_Dashboard.php:292
+#: admin/src/Integrations/Joinotify.php:908
 #: templates/email/hubgo-tracking-info.php:17
 msgid "Shipping date"
 msgstr "Shipping date"
@@ -2174,15 +2190,15 @@ msgstr "Shipping date"
 msgid "Shipping date:"
 msgstr "Shipping date:"
 
-#: admin/src/Integrations/Joinotify.php:536
+#: admin/src/Integrations/Joinotify.php:537
 msgid "Shipping method"
 msgstr "Shipping method"
 
-#: admin/src/Integrations/Joinotify.php:511
+#: admin/src/Integrations/Joinotify.php:512
 msgid "Shipping method (HubGo)"
 msgstr "Shipping method (HubGo)"
 
-#: admin/src/Integrations/Joinotify.php:867
+#: admin/src/Integrations/Joinotify.php:866
 msgid "Shipping method chosen at the checkout"
 msgstr "Shipping method chosen at the checkout"
 
@@ -2315,11 +2331,11 @@ msgstr "That address has no exact postcode. Try including the street and the num
 msgid "The address features stay off until an API key is saved below."
 msgstr "The address features stay off until an API key is saved below."
 
-#: admin/src/Integrations/Joinotify.php:541
+#: admin/src/Integrations/Joinotify.php:542
 msgid "The billing e-mail on the order."
 msgstr "The billing e-mail on the order."
 
-#: admin/src/Integrations/Joinotify.php:492
+#: admin/src/Integrations/Joinotify.php:493
 msgid ""
 "The carrier on the tracking code, falling back to the one quoted at the "
 "checkout."
@@ -2327,11 +2343,11 @@ msgstr ""
 "The carrier on the tracking code, falling back to the one quoted at the "
 "checkout."
 
-#: admin/src/Integrations/Joinotify.php:517
+#: admin/src/Integrations/Joinotify.php:518
 msgid "The current WooCommerce order status."
 msgstr "The current WooCommerce order status."
 
-#: admin/src/Integrations/Joinotify.php:504
+#: admin/src/Integrations/Joinotify.php:505
 msgid "The delivery estimate, in business days, quoted at the checkout."
 msgstr "The delivery estimate, in business days, quoted at the checkout."
 
@@ -2381,7 +2397,7 @@ msgstr ""
 msgid "The package source is not allowed."
 msgstr "The package source is not allowed."
 
-#: admin/src/Integrations/Joinotify.php:533
+#: admin/src/Integrations/Joinotify.php:534
 msgid "The payment gateway used on the order."
 msgstr "The payment gateway used on the order."
 
@@ -2389,7 +2405,7 @@ msgstr "The payment gateway used on the order."
 msgid "The plugin was downloaded, but its main file was not found."
 msgstr "The plugin was downloaded, but its main file was not found."
 
-#: admin/src/Integrations/Joinotify.php:529
+#: admin/src/Integrations/Joinotify.php:530
 msgid "The products on the WooCommerce order."
 msgstr "The products on the WooCommerce order."
 
@@ -2401,7 +2417,7 @@ msgstr "The requested plugin is invalid."
 msgid "The shipping calculator is disabled in the HubGo settings."
 msgstr "The shipping calculator is disabled in the HubGo settings."
 
-#: admin/src/Integrations/Joinotify.php:512
+#: admin/src/Integrations/Joinotify.php:513
 msgid "The shipping method chosen at the checkout, as HubGo stored it on the order."
 msgstr "The shipping method chosen at the checkout, as HubGo stored it on the order."
 
@@ -2421,11 +2437,11 @@ msgstr "The source data for this migration is not available."
 msgid "The stored key was refused by the server."
 msgstr "The stored key was refused by the server."
 
-#: admin/src/Integrations/Joinotify.php:496
+#: admin/src/Integrations/Joinotify.php:497
 msgid "The tracking code the event is about."
 msgstr "The tracking code the event is about."
 
-#: admin/src/Core/Update_Checker.php:175
+#: admin/src/Core/Update_Checker.php:176
 msgid "The update service is not available."
 msgstr "The update service is not available."
 
@@ -2433,11 +2449,11 @@ msgstr "The update service is not available."
 msgid "The window opens outside the widget but inherits these values automatically."
 msgstr "The window opens outside the widget but inherits these values automatically."
 
-#: admin/src/Integrations/Joinotify.php:521
+#: admin/src/Integrations/Joinotify.php:522
 msgid "The WooCommerce order total."
 msgstr "The WooCommerce order total."
 
-#: admin/src/Integrations/Joinotify.php:537
+#: admin/src/Integrations/Joinotify.php:538
 msgid "The WooCommerce shipping method on the order."
 msgstr "The WooCommerce shipping method on the order."
 
@@ -2496,15 +2512,15 @@ msgstr "to postcode %s"
 msgid "Too many lookups in a short time. Wait a moment and try again."
 msgstr "Too many lookups in a short time. Wait a moment and try again."
 
-#: admin/src/Integrations/Joinotify.php:1085
+#: admin/src/Integrations/Joinotify.php:1084
 msgid "Total discount on the order (WooCommerce)"
 msgstr "Total discount on the order (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:1097
+#: admin/src/Integrations/Joinotify.php:1096
 msgid "Total tax on the order (WooCommerce)"
 msgstr "Total tax on the order (WooCommerce)"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:256
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:258
 #: admin/src/Core/Assets.php:387
 msgid "Track"
 msgstr "Track"
@@ -2514,7 +2530,8 @@ msgstr "Track"
 msgid "Track shipment"
 msgstr "Track shipment"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:290
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:292
+#: admin/src/Integrations/Flexify_Dashboard.php:142
 msgid "Tracking"
 msgstr "Tracking"
 
@@ -2522,8 +2539,9 @@ msgstr "Tracking"
 msgid "Tracking - HubGo"
 msgstr "Tracking - HubGo"
 
-#: admin/src/Integrations/Joinotify.php:495
-#: admin/src/Integrations/Joinotify.php:899
+#: admin/src/Integrations/Flexify_Dashboard.php:280
+#: admin/src/Integrations/Joinotify.php:496
+#: admin/src/Integrations/Joinotify.php:898
 msgid "Tracking code"
 msgstr "Tracking code"
 
@@ -2531,13 +2549,21 @@ msgstr "Tracking code"
 msgid "Tracking code generated in Melhor Envio."
 msgstr "Tracking code generated in Melhor Envio."
 
-#: admin/src/Integrations/Joinotify.php:1540
+#: admin/src/Integrations/Joinotify.php:1539
 msgid "Tracking code removed from the order"
 msgstr "Tracking code removed from the order"
 
-#: admin/src/Integrations/Joinotify.php:1512
+#: admin/src/API/Routes/Tracking_Delete.php:46
+msgid "Tracking code removed."
+msgstr "Tracking code removed."
+
+#: admin/src/Integrations/Joinotify.php:1511
 msgid "Tracking code saved on the order"
 msgstr "Tracking code saved on the order"
+
+#: admin/src/API/Routes/Tracking_Create.php:57
+msgid "Tracking code saved."
+msgstr "Tracking code saved."
 
 #: admin/src/Admin/Order_Tracking_Meta_Box.php:152
 #: templates/myaccount/hubgo-tracking-info.php:16
@@ -2550,7 +2576,8 @@ msgstr "Tracking code:"
 msgid "Tracking information"
 msgstr "Tracking information"
 
-#: admin/src/Integrations/Joinotify.php:889
+#: admin/src/Integrations/Flexify_Dashboard.php:285
+#: admin/src/Integrations/Joinotify.php:888
 msgid "Tracking link"
 msgstr "Tracking link"
 
@@ -2620,7 +2647,7 @@ msgstr ""
 msgid "Use the same carrier, if available"
 msgstr "Use the same carrier, if available"
 
-#: admin/src/Integrations/Joinotify.php:1228
+#: admin/src/Integrations/Joinotify.php:1227
 msgid ""
 "Value of a specific checkout field on the order. Replace FIELD_ID with the "
 "field ID, for example: billing_email."
@@ -2633,11 +2660,11 @@ msgstr ""
 msgid "Version"
 msgstr "Version"
 
-#: admin/src/Core/Update_Checker.php:235
+#: admin/src/Core/Update_Checker.php:260
 msgid "Version %s is available, but installing it needs an active license."
 msgstr "Version %s is available, but installing it needs an active license."
 
-#: admin/src/Core/Update_Checker.php:232
+#: admin/src/Core/Update_Checker.php:257
 msgid "Version %s is available."
 msgstr "Version %s is available."
 
@@ -2661,11 +2688,11 @@ msgstr ""
 msgid "What you unlock"
 msgstr "What you unlock"
 
-#: admin/src/Integrations/Joinotify.php:441
+#: admin/src/Integrations/Joinotify.php:442
 msgid "When a tracking code is removed from the order"
 msgstr "When a tracking code is removed from the order"
 
-#: admin/src/Integrations/Joinotify.php:433
+#: admin/src/Integrations/Joinotify.php:434
 msgid "When a tracking code is saved on the order"
 msgstr "When a tracking code is saved on the order"
 
@@ -2687,11 +2714,11 @@ msgstr ""
 "place nothing automatically, so the calculator only shows where you insert "
 "it."
 
-#: admin/src/Integrations/Joinotify.php:525
+#: admin/src/Integrations/Joinotify.php:526
 msgid "Whether the WooCommerce order has been paid."
 msgstr "Whether the WooCommerce order has been paid."
 
-#: admin/src/Integrations/Joinotify.php:877
+#: admin/src/Integrations/Joinotify.php:876
 msgid "Whole days elapsed since the promised delivery date"
 msgstr "Whole days elapsed since the promised delivery date"
 
