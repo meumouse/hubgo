@@ -8,6 +8,22 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-08
+
+### Added
+
+- Tracking codes can now be added and removed from the order screen of Flexify Dashboard, which never showed the classic metabox.
+
+### Changed
+
+- "Check for updates" on Flexify Dashboard's plugin card now asks HubGo's update server instead of answering from the last check.
+
+### Fixed
+
+- The shipping date and the delivery forecast no longer show the day before on stores whose timezone is behind UTC.
+- The shipping date field now starts on the store's today instead of the day it already is in UTC.
+- HubGo's admin screens no longer take their heading and text sizes from Flexify Dashboard when both plugins are active.
+
 ## [3.2.0] - 2026-11-26
 
 ### Added
@@ -232,7 +248,8 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 
 - Initial release.
 
-[Unreleased]: https://github.com/meumouse/hubgo/compare/v3.2.0...HEAD
+[Unreleased]: https://github.com/meumouse/hubgo/compare/v3.3.0...HEAD
+[3.3.0]: https://github.com/meumouse/hubgo/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/meumouse/hubgo/compare/v3.1.1...v3.2.0
 [3.1.1]: https://github.com/meumouse/hubgo/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/meumouse/hubgo/compare/v3.0.0...v3.1.0
