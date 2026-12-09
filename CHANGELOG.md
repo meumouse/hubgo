@@ -8,6 +8,11 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 
 ## [Unreleased]
 
+### Fixed
+
+- The Portuguese (Portugal) translation now reads in European Portuguese — "encomenda", "rastreio", "estado", "guardar" — instead of the Brazilian wording it carried in 57 strings.
+- A failed request on a Portuguese (Portugal) store no longer reports itself as an invalid order.
+
 ## [3.3.0] - 2026-12-08
 
 ### Added
