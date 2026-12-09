@@ -14,7 +14,7 @@
         "\"Não sei o meu código postal\" link"
       ],
       "\"Order shipped\" status": [
-        "\"Encomenda enviada\" status"
+        "Estado \"Encomenda enviada\""
       ],
       "\"Price\" header": [
         "\"Preço\" header"
@@ -80,7 +80,7 @@
         "Ativo"
       ],
       "Add tracking code": [
-        "Adicionar código de rastreamento"
+        "Adicionar código de rastreio"
       ],
       "Address": [
         "Endereço"
@@ -95,16 +95,16 @@
         "A pesquisa de endereço não está configurada."
       ],
       "Address used in the tracking link. Use %1$s where the code should go, and %2$s for the carrier.": [
-        "Endereço utilizado no link de rastreamento. Use %1$s onde o código deve ir, e %2$s para a transportadora."
+        "Endereço utilizado no link de rastreio. Use %1$s onde o código deve ir, e %2$s para a transportadora."
       ],
       "Address used in the tracking link. Use %1$s where the code should go.": [
-        "Endereço utilizado no link de rastreamento. Use %1$s onde o código deve ir."
+        "Endereço utilizado no link de rastreio. Use %1$s onde o código deve ir."
       ],
       "Addresses for the shipping calculator, served by your own Google Cloud project.": [
         "Endereços para o calculador de envio, servidos pelo seu próprio projeto Google Cloud."
       ],
       "Adds the order shipped status to WooCommerce.": [
-        "Adiciona o status de pedido enviado ao WooCommerce."
+        "Adiciona o estado de encomenda enviada ao WooCommerce."
       ],
       "Adds the shipping calculator as an Elementor widget, with its own color, spacing and typography controls.": [
         "Adiciona o calculador de envio como um widget Elementor, com os seus próprios controles de cor, espaçamento e tipografia."
@@ -125,7 +125,7 @@
         "Aplique o código postal na finalização da compra"
       ],
       "Are you sure you want to remove this tracking code?": [
-        "Tem certeza de que deseja remover este código de rastreamento?"
+        "Tem a certeza de que deseja remover este código de rastreio?"
       ],
       "Arrives free": [
         "Chega grátis"
@@ -197,10 +197,10 @@
         "Brasil"
       ],
       "Bring the tracking codes already registered in Shipment Tracking into HubGo.": [
-        "Traga os códigos de rastreamento já registados no Rastreamento de Envio para o HubGo."
+        "Traga os códigos de rastreio já registados no Rastreio de Envio para o HubGo."
       ],
       "Brings the tracking code generated in Melhor Envio into the order as soon as the label is paid.": [
-        "Traz o código de rastreamento gerado no Melhor Envio para o pedido assim que o rótulo é pago."
+        "Traz o código de rastreio gerado no Melhor Envio para a encomenda assim que a etiqueta é paga."
       ],
       "Bundle": [
         "Pacote"
@@ -272,19 +272,19 @@
         "Transporta a opção de entrega que o cliente escolheu na página do produto para o checkout."
       ],
       "Change status to Order shipped": [
-        "Alterar status para Pedido enviado"
+        "Alterar estado para Encomenda enviada"
       ],
       "Cheating, huh?": [
         "Atrapalhando, não é?"
       ],
       "Check for new orders": [
-        "Verificar novos pedidos"
+        "Verificar novas encomendas"
       ],
       "Check for updates": [
         "Verificar atualizações"
       ],
       "Check the current status of your license and update it whenever necessary.": [
-        "Verifique o status atual da sua licença e atualize-a sempre que necessário."
+        "Verifique o estado atual da sua licença e atualize-a sempre que necessário."
       ],
       "Check the delivery time and price": [
         "Verifique o tempo de entrega e o preço"
@@ -350,7 +350,7 @@
         "Container"
       ],
       "Copies the tracking codes stored by Shipment Tracking into HubGo tracking. The original data is kept, so nothing is lost if you need to roll back.": [
-        "Copia os códigos de rastreamento armazenados pelo Shipment Tracking para o rastreamento do HubGo. Os dados originais são mantidos, para que nada se perca se precisar reverter."
+        "Copia os códigos de rastreio armazenados pelo Rastreio de Envio para o rastreio do HubGo. Os dados originais são mantidos, para que nada se perca se precisar reverter."
       ],
       "Corner radius": [
         "Raio do canto"
@@ -389,7 +389,7 @@
         "Não foi possível ler as informações do ambiente."
       ],
       "Could not remove the tracking code. Please try again.": [
-        "Não foi possível remover o código de rastreamento. Por favor, tente novamente."
+        "Não foi possível remover o código de rastreio. Por favor, tente novamente."
       ],
       "Could not resolve that postcode right now.": [
         "Não foi possível resolver esse código postal neste momento."
@@ -404,7 +404,7 @@
         "Não foi possível executar a migração."
       ],
       "Could not save the tracking code. Please try again.": [
-        "Não foi possível salvar o código de rastreamento. Por favor, tente novamente."
+        "Não foi possível guardar o código de rastreio. Por favor, tente novamente."
       ],
       "Could not search addresses right now. Please try again.": [
         "Não foi possível pesquisar endereços neste momento. Por favor, tente novamente."
@@ -506,7 +506,7 @@
         "Posição de exibição"
       ],
       "Display Shipment Tracking codes": [
-        "Mostrar códigos de rastreamento de envio"
+        "Mostrar códigos do Rastreio de Envio"
       ],
       "Displayed after the customer picks an option.": [
         "Mostrado após o cliente escolher uma opção."
@@ -524,13 +524,13 @@
         "Mostra notificações quando uma nova versão está disponível."
       ],
       "Displays Shipment Tracking codes inside HubGo and migrates the order data into native tracking.": [
-        "Mostra códigos de rastreamento de envio dentro do HubGo e migra os dados do pedido para rastreamento nativo."
+        "Mostra os códigos do Rastreio de Envio dentro do HubGo e migra os dados da encomenda para o rastreio nativo."
       ],
       "Displays the shipping calculator on the product page.": [
         "Mostra a calculadora de envio na página do produto."
       ],
       "Displays the tracking code metabox on the order screen.": [
-        "Mostra a metabox do código de rastreamento na tela do pedido."
+        "Mostra a metabox do código de rastreio no ecrã da encomenda."
       ],
       "Doe": [
         "Doe"
@@ -563,7 +563,7 @@
         "Insira a chave de licença."
       ],
       "Enter the tracking code.": [
-        "Insira o código de rastreamento."
+        "Insira o código de rastreio."
       ],
       "Enter your license key to unlock the Pro features.": [
         "Insira a sua chave de licença para desbloquear as funcionalidades Pro."
@@ -581,16 +581,16 @@
         "Erro ao guardar as definições."
       ],
       "Every HubGo option goes back to its original value. Order tracking codes are not affected.": [
-        "Cada opção do HubGo volta ao seu valor original. Os códigos de rastreamento de pedidos não são afetados."
+        "Todas as opções do HubGo voltam ao seu valor original. Os códigos de rastreio das encomendas não são afetados."
       ],
       "Every order has been migrated. You can now deactivate the Shipment Tracking plugin.": [
-        "Cada pedido foi migrado. Pode agora desativar o plugin de Rastreio de Envio."
+        "Todas as encomendas foram migradas. Pode agora desativar o plugin Rastreio de Envio."
       ],
       "Every text displayed by the calculator and by the shipping table.": [
         "Cada texto exibido pelo calculador e pela tabela de envio."
       ],
       "Every tracking code on the order, one per line (carrier, code and link). It can also be used as the source of a loop action.": [
-        "Cada código de rastreamento no pedido, um por linha (transportadora, código e link). Também pode ser usado como a fonte de uma ação de loop."
+        "Cada código de rastreio na encomenda, um por linha (transportadora, código e link). Também pode ser usado como a fonte de uma ação de loop."
       ],
       "Every tracking code on the order, separated by commas": [
         "Todos os códigos de rastreio da encomenda, separados por vírgulas"
@@ -632,19 +632,19 @@
         "Finlândia"
       ],
       "Fired once a day for each shipped order whose promised delivery date has passed.": [
-        "Executado uma vez por dia para cada pedido enviado cuja data de entrega prometida já passou."
+        "Executado uma vez por dia para cada encomenda enviada cuja data de entrega prometida já passou."
       ],
       "Fired when a tracking code is deleted from the order. Meant for internal alerts to the shipping team rather than for the customer.": [
         "Executado quando um código de rastreio é eliminado da encomenda. Pensado para alertas internos à equipa de expedição, e não para o cliente."
       ],
       "Fired when a tracking code is saved on the order.": [
-        "Executado quando um código de rastreamento é salvo no pedido."
+        "Executado quando um código de rastreio é guardado na encomenda."
       ],
       "Fired when the order is placed and HubGo stores the delivery date quoted at the checkout. Use it to confirm the estimate right after the purchase.": [
         "Executado quando a encomenda é feita e o HubGo guarda a data de entrega cotada no checkout. Use-o para confirmar a previsão logo após a compra."
       ],
       "Fired when the order status changes to Order shipped.": [
-        "Executado quando o status do pedido muda para Pedido enviado."
+        "Executado quando o estado da encomenda muda para Encomenda enviada."
       ],
       "Font": [
         "Fonte"
@@ -800,10 +800,10 @@
         "Se a licença não atualizar imediatamente, clique em Sincronizar para buscar o estado mais recente do servidor."
       ],
       "Import tracking": [
-        "Importar rastreamento"
+        "Importar rastreio"
       ],
       "Importing tracking depends on Melhor Envio having synchronized the label: the code appears on the order once the shipment is paid and the plugin has fetched its data.": [
-        "A importação de rastreamento depende do Melhor Envio ter sincronizado a etiqueta: o código aparece no pedido uma vez que o envio é pago e o plugin buscou os seus dados."
+        "A importação de rastreio depende do Melhor Envio ter sincronizado a etiqueta: o código aparece na encomenda uma vez que o envio é pago e o plugin buscou os seus dados."
       ],
       "Inactive": [
         "Inativo"
@@ -860,7 +860,7 @@
         "Integrações"
       ],
       "Integrations saved successfully!": [
-        "Integrações salvas com sucesso!"
+        "Integrações guardadas com sucesso!"
       ],
       "Invalid": [
         "Inválido"
@@ -869,7 +869,7 @@
         "Endereço inválido. Selecione uma das sugestões."
       ],
       "Invalid order.": [
-        "Pedido inválido."
+        "Encomenda inválida."
       ],
       "Invalid postcode.": [
         "Código postal inválido."
@@ -1010,16 +1010,16 @@
         "Migrar dados agora"
       ],
       "Migrate WooCommerce Shipment Tracking data": [
-        "Migrar dados de rastreamento de envios do WooCommerce"
+        "Migrar dados do Rastreio de Envio do WooCommerce"
       ],
       "Migrating orders... %1$d of %2$d.": [
-        "Migrando pedidos... %1$d de %2$d."
+        "A migrar encomendas... %1$d de %2$d."
       ],
       "Migrating...": [
         "Migrando..."
       ],
       "Migration completed: %1$d tracking code(s) across %2$d order(s).": [
-        "Migração concluída: %1$d código(s) de rastreamento em %2$d pedido(s)."
+        "Migração concluída: %1$d código(s) de rastreio em %2$d encomenda(s)."
       ],
       "Migration completed!": [
         "Migração concluída!"
@@ -1040,7 +1040,7 @@
         "Janela de mais opções"
       ],
       "Moves the order to the \"Order shipped\" status the first time a Melhor Envio tracking code reaches it.": [
-        "Move o pedido para o status \"Pedido enviado\" na primeira vez que um código de rastreamento da Melhor Envio o alcançar."
+        "Move a encomenda para o estado \"Encomenda enviada\" na primeira vez que um código de rastreio da Melhor Envio a alcançar."
       ],
       "Names the street the informed postcode belongs to on the quote and in the delivery options window. Uses the Geocoding API.": [
         "Nomeia a rua à qual o código postal informado pertence na cotação e na janela de opções de entrega. Usa a API de Geocodificação."
@@ -1082,7 +1082,7 @@
         "Nenhum produto encontrado. Escolha \"Produto específico\" para visualizá-lo aqui."
       ],
       "No Shipment Tracking data was found on the orders of this store.": [
-        "Nenhum dado de rastreamento de envio foi encontrado nos pedidos desta loja."
+        "Nenhum dado do Rastreio de Envio foi encontrado nas encomendas desta loja."
       ],
       "No shipping date": [
         "Sem data de envio"
@@ -1109,10 +1109,10 @@
         "Número de códigos de rastreio"
       ],
       "Number of tracking codes registered on the order": [
-        "Número de códigos de rastreamento registados no pedido"
+        "Número de códigos de rastreio registados na encomenda"
       ],
       "On orders shipped with Frenet, saves the tracking code Frenet adds as an order note and fills in the carrier Frenet quoted.": [
-        "Nas encomendas enviadas com a Frenet, guarda o código de rastreamento que a Frenet adiciona como nota da encomenda e preenche a transportadora cotada pela Frenet."
+        "Nas encomendas enviadas com a Frenet, guarda o código de rastreio que a Frenet adiciona como nota da encomenda e preenche a transportadora cotada pela Frenet."
       ],
       "Only shown while the Google Maps integration is active. Leave empty to hide the link.": [
         "Apenas mostrado enquanto a integração do Google Maps está ativa. Deixe vazio para ocultar o link."
@@ -1133,7 +1133,7 @@
         "Formato das opções"
       ],
       "Order billing phone (WooCommerce)": [
-        "Telefone de faturação do pedido (WooCommerce)"
+        "Telefone de faturação da encomenda (WooCommerce)"
       ],
       "Order currency symbol (WooCommerce)": [
         "Símbolo da moeda da encomenda (WooCommerce)"
@@ -1142,37 +1142,37 @@
         "A encomenda está paga"
       ],
       "Order not found.": [
-        "Pedido não encontrado."
+        "Encomenda não encontrada."
       ],
       "Order number (WooCommerce)": [
-        "Número do pedido (WooCommerce)"
+        "Número da encomenda (WooCommerce)"
       ],
       "Order shipped": [
-        "Pedido enviado"
+        "Encomenda enviada"
       ],
       "Order shipping address as WooCommerce formats it": [
         "Morada de envio da encomenda no formato do WooCommerce"
       ],
       "Order shipping phone (WooCommerce)": [
-        "Telefone de envio do pedido (WooCommerce)"
+        "Telefone de envio da encomenda (WooCommerce)"
       ],
       "Order status": [
         "Estado da encomenda"
       ],
       "Order status (WooCommerce)": [
-        "Estado do pedido (WooCommerce)"
+        "Estado da encomenda (WooCommerce)"
       ],
       "Order tables (HPOS)": [
-        "Tabelas de pedidos (HPOS)"
+        "Tabelas de encomendas (HPOS)"
       ],
       "Order total": [
         "Total da encomenda"
       ],
       "Order total (WooCommerce)": [
-        "Total do pedido (WooCommerce)"
+        "Total da encomenda (WooCommerce)"
       ],
       "Order tracking (admin)": [
-        "Rastreamento do pedido (admin)"
+        "Rastreio da encomenda (admin)"
       ],
       "Other": [
         "Outro"
@@ -1352,10 +1352,10 @@
         "Envie mensagens automáticas pelo WhatsApp a partir dos eventos logísticos: encomenda enviada, código de rastreio guardado ou removido, data de entrega prometida no checkout e entrega atrasada."
       ],
       "Sent when the order is marked as shipped.": [
-        "Enviado quando o pedido é marcado como enviado."
+        "Enviado quando a encomenda é marcada como enviada."
       ],
       "Set up the shipping calculator, the order tracking and the HubGo appearance. If you need help, visit our": [
-        "Configure a calculadora de envio, o rastreamento de pedidos e a aparência do HubGo. Se precisar de ajuda, visite o nosso"
+        "Configure a calculadora de envio, o rastreio de encomendas e a aparência do HubGo. Se precisar de ajuda, visite o nosso"
       ],
       "Settings": [
         "Configurações"
@@ -1370,7 +1370,7 @@
         "Configurações guardadas com sucesso!"
       ],
       "Shipment Tracking": [
-        "Rastreamento de Envio"
+        "Rastreio de Envio"
       ],
       "Shipped on %s": [
         "Enviado em %s"
@@ -1412,7 +1412,7 @@
         "Mostra um link abaixo do campo do código postal que abre uma pesquisa de endereço em texto livre. Utiliza a API de Locais."
       ],
       "Shows the codes stored by the other plugin on the HubGo screens, read-only, until the migration is run.": [
-        "Mostra os códigos armazenados pelo outro plugin nas telas do HubGo, somente leitura, até que a migração seja executada."
+        "Mostra os códigos armazenados pelo outro plugin nos ecrãs do HubGo, somente leitura, até que a migração seja executada."
       ],
       "Single license": [
         "Licença única"
@@ -1427,7 +1427,7 @@
         "Produto específico"
       ],
       "Status changed in bulk to Order shipped.": [
-        "Status alterado em massa para Pedido enviado."
+        "Estado alterado em massa para Encomenda enviada."
       ],
       "Street, number, city…": [
         "Rua, número, cidade…"
@@ -1478,7 +1478,7 @@
         "Esse endereço não tem um código postal exato. Tente incluir a rua e o número."
       ],
       "The address features stay off until an API key is saved below.": [
-        "As funcionalidades de endereço ficam desativadas até que uma chave API seja salva abaixo."
+        "As funcionalidades de endereço ficam desativadas até que uma chave API seja guardada abaixo."
       ],
       "The billing e-mail on the order.": [
         "O e-mail de faturação da encomenda."
@@ -1508,7 +1508,7 @@
         "O plugin correspondente deve estar instalado e ativo para usar esta integração."
       ],
       "The migration copies the data: nothing is deleted from Shipment Tracking. Once you have migrated and checked the orders, you can safely deactivate the other plugin.": [
-        "A migração copia os dados: nada é deletado do Shipment Tracking. Uma vez que você tenha migrado e verificado os pedidos, pode desativar com segurança o outro plugin."
+        "A migração copia os dados: nada é eliminado do Rastreio de Envio. Depois de migrar e verificar as encomendas, pode desativar com segurança o outro plugin."
       ],
       "The migration stopped before it finished. Run it again to carry on from where it left off.": [
         "A migração parou antes de terminar. Execute-a novamente para continuar de onde parou."
@@ -1604,10 +1604,10 @@
         "Rastrear envio"
       ],
       "Tracking": [
-        "Rastreamento"
+        "Rastreio"
       ],
       "Tracking - HubGo": [
-        "Rastreamento - HubGo"
+        "Rastreio - HubGo"
       ],
       "Tracking code": [
         "Código de rastreio"
@@ -1667,13 +1667,13 @@
         "Use um valor alto para um distintivo em forma de pílula."
       ],
       "Use Frenet quotes in the shipping calculation and bring the tracking code into the HubGo order screen.": [
-        "Use cotações do Frenet no cálculo de envio e traga o código de rastreio para a tela de encomenda do HubGo."
+        "Use cotações do Frenet no cálculo de envio e traga o código de rastreio para o ecrã de encomendas do HubGo."
       ],
       "Use it when the calculator sits outside a product page.": [
         "Use-o quando a calculadora estiver fora de uma página de produto."
       ],
       "Use Melhor Envio quotes in the shipping calculation and bring the tracking code generated on the label into the order.": [
-        "Use cotações do Melhor Envio no cálculo de envio e traga o código de rastreio gerado no rótulo para a encomenda."
+        "Use cotações do Melhor Envio no cálculo de envio e traga o código de rastreio gerado na etiqueta para a encomenda."
       ],
       "Use the same carrier, if available": [
         "Use o mesmo transportador, se disponível"
@@ -1706,7 +1706,7 @@
         "Quando um código de rastreio é removido da encomenda"
       ],
       "When a tracking code is saved on the order": [
-        "Quando um código de rastreamento é guardado na encomenda"
+        "Quando um código de rastreio é guardado na encomenda"
       ],
       "When the option is unavailable": [
         "Quando a opção não está disponível"
@@ -1730,7 +1730,7 @@
         "WooCommerce"
       ],
       "WooCommerce Shipment Tracking": [
-        "Rastreamento de Envio WooCommerce"
+        "Rastreio de Envio do WooCommerce"
       ],
       "WordPress": [
         "WordPress"

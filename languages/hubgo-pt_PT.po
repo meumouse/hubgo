@@ -17,7 +17,7 @@ msgstr "\"Não sei o meu código postal\" link"
 
 #: admin/src/Admin/Settings/Registry.php:54
 msgid "\"Order shipped\" status"
-msgstr "\"Encomenda enviada\" status"
+msgstr "Estado \"Encomenda enviada\""
 
 #: admin/src/Admin/Settings/Registry.php:232
 msgid "\"Price\" header"
@@ -123,7 +123,7 @@ msgstr "Ativo"
 #: admin/src/Admin/Order_Tracking_Meta_Box.php:122
 #: admin/src/Integrations/Flexify_Dashboard.php:263
 msgid "Add tracking code"
-msgstr "Adicionar código de rastreamento"
+msgstr "Adicionar código de rastreio"
 
 #: app/src/storefront/components/CepFinderModal.vue:208
 msgid "Address"
@@ -150,12 +150,12 @@ msgid ""
 "Address used in the tracking link. Use %1$s where the code should go, and "
 "%2$s for the carrier."
 msgstr ""
-"Endereço utilizado no link de rastreamento. Use %1$s onde o código deve ir, "
-"e %2$s para a transportadora."
+"Endereço utilizado no link de rastreio. Use %1$s onde o código deve ir, e "
+"%2$s para a transportadora."
 
 #: admin/src/Integrations/Melhor_Envio.php:295
 msgid "Address used in the tracking link. Use %1$s where the code should go."
-msgstr "Endereço utilizado no link de rastreamento. Use %1$s onde o código deve ir."
+msgstr "Endereço utilizado no link de rastreio. Use %1$s onde o código deve ir."
 
 #: admin/src/Integrations/Google_Maps.php:232
 msgid ""
@@ -167,7 +167,7 @@ msgstr ""
 
 #: admin/src/Admin/Settings/Registry.php:54
 msgid "Adds the order shipped status to WooCommerce."
-msgstr "Adiciona o status de pedido enviado ao WooCommerce."
+msgstr "Adiciona o estado de encomenda enviada ao WooCommerce."
 
 #: admin/src/Integrations/Elementor.php:102
 msgid ""
@@ -199,7 +199,7 @@ msgstr "Aplique o código postal na finalização da compra"
 
 #: admin/src/Core/Assets.php:384
 msgid "Are you sure you want to remove this tracking code?"
-msgstr "Tem certeza de que deseja remover este código de rastreamento?"
+msgstr "Tem a certeza de que deseja remover este código de rastreio?"
 
 #: app/src/storefront/components/ShippingCalculator.vue:118
 msgid "Arrives free"
@@ -323,16 +323,16 @@ msgstr "Brasil"
 #: admin/src/Integrations/Woo_Shipment_Tracking.php:130
 msgid "Bring the tracking codes already registered in Shipment Tracking into HubGo."
 msgstr ""
-"Traga os códigos de rastreamento já registados no Rastreamento de Envio "
-"para o HubGo."
+"Traga os códigos de rastreio já registados no Rastreio de Envio para o "
+"HubGo."
 
 #: admin/src/Integrations/Melhor_Envio.php:280
 msgid ""
 "Brings the tracking code generated in Melhor Envio into the order as soon "
 "as the label is paid."
 msgstr ""
-"Traz o código de rastreamento gerado no Melhor Envio para o pedido assim "
-"que o rótulo é pago."
+"Traz o código de rastreio gerado no Melhor Envio para a encomenda assim que "
+"a etiqueta é paga."
 
 #: app/src/pages/license/LicensePage.vue:80
 msgid "Bundle"
@@ -450,7 +450,7 @@ msgstr ""
 #: admin/src/Core/Order_Status.php:292
 #: admin/src/Core/Order_Status.php:297
 msgid "Change status to Order shipped"
-msgstr "Alterar status para Pedido enviado"
+msgstr "Alterar estado para Encomenda enviada"
 
 #: admin/src/Core/Plugin.php:600
 #: admin/src/Core/Plugin.php:611
@@ -459,7 +459,7 @@ msgstr "Atrapalhando, não é?"
 
 #: app/src/components/modals/IntegrationMigrationBlock.vue:47
 msgid "Check for new orders"
-msgstr "Verificar novos pedidos"
+msgstr "Verificar novas encomendas"
 
 #: admin/src/Core/Update_Checker.php:90
 msgid "Check for updates"
@@ -467,7 +467,7 @@ msgstr "Verificar atualizações"
 
 #: app/src/pages/license/LicensePage.vue:92
 msgid "Check the current status of your license and update it whenever necessary."
-msgstr "Verifique o status atual da sua licença e atualize-a sempre que necessário."
+msgstr "Verifique o estado atual da sua licença e atualize-a sempre que necessário."
 
 #: admin/src/Admin/Default_Options.php:43
 msgid "Check the delivery time and price"
@@ -568,9 +568,9 @@ msgid ""
 "Copies the tracking codes stored by Shipment Tracking into HubGo tracking. "
 "The original data is kept, so nothing is lost if you need to roll back."
 msgstr ""
-"Copia os códigos de rastreamento armazenados pelo Shipment Tracking para o "
-"rastreamento do HubGo. Os dados originais são mantidos, para que nada se "
-"perca se precisar reverter."
+"Copia os códigos de rastreio armazenados pelo Rastreio de Envio para o "
+"rastreio do HubGo. Os dados originais são mantidos, para que nada se perca "
+"se precisar reverter."
 
 #: admin/src/Admin/Settings/Registry.php:132
 #: admin/src/Admin/Settings/Registry.php:143
@@ -637,9 +637,7 @@ msgstr "Não foi possível ler as informações do ambiente."
 
 #: admin/src/Core/Assets.php:385
 msgid "Could not remove the tracking code. Please try again."
-msgstr ""
-"Não foi possível remover o código de rastreamento. Por favor, tente "
-"novamente."
+msgstr "Não foi possível remover o código de rastreio. Por favor, tente novamente."
 
 #: admin/src/Core/Address/Google_Maps_Provider.php:281
 msgid "Could not resolve that postcode right now."
@@ -659,9 +657,7 @@ msgstr "Não foi possível executar a migração."
 
 #: admin/src/Core/Assets.php:386
 msgid "Could not save the tracking code. Please try again."
-msgstr ""
-"Não foi possível salvar o código de rastreamento. Por favor, tente "
-"novamente."
+msgstr "Não foi possível guardar o código de rastreio. Por favor, tente novamente."
 
 #: admin/src/Core/Address/Address_Provider.php:342
 #: admin/src/Core/Address/Address_Provider.php:349
@@ -815,7 +811,7 @@ msgstr "Posição de exibição"
 
 #: admin/src/Integrations/Woo_Shipment_Tracking.php:124
 msgid "Display Shipment Tracking codes"
-msgstr "Mostrar códigos de rastreamento de envio"
+msgstr "Mostrar códigos do Rastreio de Envio"
 
 #: admin/src/Admin/Settings/Registry.php:252
 msgid "Displayed after the customer picks an option."
@@ -842,8 +838,8 @@ msgid ""
 "Displays Shipment Tracking codes inside HubGo and migrates the order data "
 "into native tracking."
 msgstr ""
-"Mostra códigos de rastreamento de envio dentro do HubGo e migra os dados do "
-"pedido para rastreamento nativo."
+"Mostra os códigos do Rastreio de Envio dentro do HubGo e migra os dados da "
+"encomenda para o rastreio nativo."
 
 #: admin/src/Admin/Settings/Registry.php:52
 msgid "Displays the shipping calculator on the product page."
@@ -851,7 +847,7 @@ msgstr "Mostra a calculadora de envio na página do produto."
 
 #: admin/src/Admin/Settings/Registry.php:55
 msgid "Displays the tracking code metabox on the order screen."
-msgstr "Mostra a metabox do código de rastreamento na tela do pedido."
+msgstr "Mostra a metabox do código de rastreio no ecrã da encomenda."
 
 #: admin/src/Integrations/Joinotify.php:984
 msgid "Doe"
@@ -899,7 +895,7 @@ msgstr "Insira a chave de licença."
 
 #: admin/src/API/Routes/Tracking_Create.php:39
 msgid "Enter the tracking code."
-msgstr "Insira o código de rastreamento."
+msgstr "Insira o código de rastreio."
 
 #: app/src/pages/license/LicensePage.vue:93
 msgid "Enter your license key to unlock the Pro features."
@@ -930,14 +926,16 @@ msgid ""
 "Every HubGo option goes back to its original value. Order tracking codes "
 "are not affected."
 msgstr ""
-"Cada opção do HubGo volta ao seu valor original. Os códigos de rastreamento "
-"de pedidos não são afetados."
+"Todas as opções do HubGo voltam ao seu valor original. Os códigos de "
+"rastreio das encomendas não são afetados."
 
 #: app/src/components/modals/IntegrationMigrationBlock.vue:156
 msgid ""
 "Every order has been migrated. You can now deactivate the Shipment Tracking "
 "plugin."
-msgstr "Cada pedido foi migrado. Pode agora desativar o plugin de Rastreio de Envio."
+msgstr ""
+"Todas as encomendas foram migradas. Pode agora desativar o plugin Rastreio "
+"de Envio."
 
 #: admin/src/Admin/Settings/Registry.php:210
 msgid "Every text displayed by the calculator and by the shipping table."
@@ -948,7 +946,7 @@ msgid ""
 "Every tracking code on the order, one per line (carrier, code and link). It "
 "can also be used as the source of a loop action."
 msgstr ""
-"Cada código de rastreamento no pedido, um por linha (transportadora, código "
+"Cada código de rastreio na encomenda, um por linha (transportadora, código "
 "e link). Também pode ser usado como a fonte de uma ação de loop."
 
 #: admin/src/Integrations/Joinotify.php:938
@@ -1017,7 +1015,7 @@ msgid ""
 "Fired once a day for each shipped order whose promised delivery date has "
 "passed."
 msgstr ""
-"Executado uma vez por dia para cada pedido enviado cuja data de entrega "
+"Executado uma vez por dia para cada encomenda enviada cuja data de entrega "
 "prometida já passou."
 
 #: admin/src/Integrations/Joinotify.php:443
@@ -1030,7 +1028,7 @@ msgstr ""
 
 #: admin/src/Integrations/Joinotify.php:435
 msgid "Fired when a tracking code is saved on the order."
-msgstr "Executado quando um código de rastreamento é salvo no pedido."
+msgstr "Executado quando um código de rastreio é guardado na encomenda."
 
 #: admin/src/Integrations/Joinotify.php:451
 msgid ""
@@ -1042,7 +1040,7 @@ msgstr ""
 
 #: admin/src/Integrations/Joinotify.php:427
 msgid "Fired when the order status changes to Order shipped."
-msgstr "Executado quando o status do pedido muda para Pedido enviado."
+msgstr "Executado quando o estado da encomenda muda para Encomenda enviada."
 
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:321
 msgid "Font"
@@ -1300,7 +1298,7 @@ msgstr ""
 #: admin/src/Integrations/Frenet.php:247
 #: admin/src/Integrations/Melhor_Envio.php:279
 msgid "Import tracking"
-msgstr "Importar rastreamento"
+msgstr "Importar rastreio"
 
 #: admin/src/Integrations/Melhor_Envio.php:309
 msgid ""
@@ -1308,9 +1306,9 @@ msgid ""
 "the code appears on the order once the shipment is paid and the plugin has "
 "fetched its data."
 msgstr ""
-"A importação de rastreamento depende do Melhor Envio ter sincronizado a "
-"etiqueta: o código aparece no pedido uma vez que o envio é pago e o plugin "
-"buscou os seus dados."
+"A importação de rastreio depende do Melhor Envio ter sincronizado a "
+"etiqueta: o código aparece na encomenda uma vez que o envio é pago e o "
+"plugin buscou os seus dados."
 
 #: admin/src/Admin/System_Status.php:49
 msgid "Inactive"
@@ -1391,7 +1389,7 @@ msgstr "Integrações"
 
 #: app/src/pages/integrations/IntegrationsPage.vue:141
 msgid "Integrations saved successfully!"
-msgstr "Integrações salvas com sucesso!"
+msgstr "Integrações guardadas com sucesso!"
 
 #: app/src/pages/license/LicensePage.vue:63
 msgid "Invalid"
@@ -1404,7 +1402,7 @@ msgstr "Endereço inválido. Selecione uma das sugestões."
 #: admin/src/API/Routes/Tracking_Create.php:35
 #: admin/src/API/Routes/Tracking_Get.php:35
 msgid "Invalid order."
-msgstr "Pedido inválido."
+msgstr "Encomenda inválida."
 
 #: admin/src/Core/Address/Google_Maps_Provider.php:246
 msgid "Invalid postcode."
@@ -1615,11 +1613,11 @@ msgstr "Migrar dados agora"
 
 #: admin/src/Core/Woo_Shipment_Tracking_Migration.php:85
 msgid "Migrate WooCommerce Shipment Tracking data"
-msgstr "Migrar dados de rastreamento de envios do WooCommerce"
+msgstr "Migrar dados do Rastreio de Envio do WooCommerce"
 
 #: admin/src/API/Routes/Migration_Run.php:76
 msgid "Migrating orders... %1$d of %2$d."
-msgstr "Migrando pedidos... %1$d de %2$d."
+msgstr "A migrar encomendas... %1$d de %2$d."
 
 #: app/src/components/modals/IntegrationMigrationBlock.vue:42
 msgid "Migrating..."
@@ -1627,7 +1625,7 @@ msgstr "Migrando..."
 
 #: admin/src/API/Routes/Migration_Run.php:84
 msgid "Migration completed: %1$d tracking code(s) across %2$d order(s)."
-msgstr "Migração concluída: %1$d código(s) de rastreamento em %2$d pedido(s)."
+msgstr "Migração concluída: %1$d código(s) de rastreio em %2$d encomenda(s)."
 
 #: app/src/components/modals/IntegrationMigrationBlock.vue:84
 msgid "Migration completed!"
@@ -1659,8 +1657,8 @@ msgid ""
 "Moves the order to the \"Order shipped\" status the first time a Melhor "
 "Envio tracking code reaches it."
 msgstr ""
-"Move o pedido para o status \"Pedido enviado\" na primeira vez que um "
-"código de rastreamento da Melhor Envio o alcançar."
+"Move a encomenda para o estado \"Encomenda enviada\" na primeira vez que um "
+"código de rastreio da Melhor Envio a alcançar."
 
 #: admin/src/Integrations/Google_Maps.php:226
 msgid ""
@@ -1722,7 +1720,7 @@ msgstr ""
 
 #: app/src/components/modals/IntegrationMigrationBlock.vue:148
 msgid "No Shipment Tracking data was found on the orders of this store."
-msgstr "Nenhum dado de rastreamento de envio foi encontrado nos pedidos desta loja."
+msgstr "Nenhum dado do Rastreio de Envio foi encontrado nas encomendas desta loja."
 
 #: admin/src/Core/Tracking_Manager.php:552
 msgid "No shipping date"
@@ -1762,14 +1760,14 @@ msgstr "Número de códigos de rastreio"
 
 #: admin/src/Integrations/Joinotify.php:918
 msgid "Number of tracking codes registered on the order"
-msgstr "Número de códigos de rastreamento registados no pedido"
+msgstr "Número de códigos de rastreio registados na encomenda"
 
 #: admin/src/Integrations/Frenet.php:248
 msgid ""
 "On orders shipped with Frenet, saves the tracking code Frenet adds as an "
 "order note and fills in the carrier Frenet quoted."
 msgstr ""
-"Nas encomendas enviadas com a Frenet, guarda o código de rastreamento que a "
+"Nas encomendas enviadas com a Frenet, guarda o código de rastreio que a "
 "Frenet adiciona como nota da encomenda e preenche a transportadora cotada "
 "pela Frenet."
 
@@ -1803,7 +1801,7 @@ msgstr "Formato das opções"
 
 #: admin/src/Integrations/Joinotify.php:1006
 msgid "Order billing phone (WooCommerce)"
-msgstr "Telefone de faturação do pedido (WooCommerce)"
+msgstr "Telefone de faturação da encomenda (WooCommerce)"
 
 #: admin/src/Integrations/Joinotify.php:1108
 msgid "Order currency symbol (WooCommerce)"
@@ -1815,11 +1813,11 @@ msgstr "A encomenda está paga"
 
 #: admin/src/Admin/Order_Tracking_Meta_Box.php:108
 msgid "Order not found."
-msgstr "Pedido não encontrado."
+msgstr "Encomenda não encontrada."
 
 #: admin/src/Integrations/Joinotify.php:1035
 msgid "Order number (WooCommerce)"
-msgstr "Número do pedido (WooCommerce)"
+msgstr "Número da encomenda (WooCommerce)"
 
 #: admin/src/Core/Order_Status.php:83
 #: admin/src/Core/Order_Status.php:107
@@ -1831,7 +1829,7 @@ msgstr "Número do pedido (WooCommerce)"
 #: admin/src/Integrations/Joinotify.php:1049
 #: admin/src/Integrations/Joinotify.php:1489
 msgid "Order shipped"
-msgstr "Pedido enviado"
+msgstr "Encomenda enviada"
 
 #: admin/src/Integrations/Joinotify.php:1163
 msgid "Order shipping address as WooCommerce formats it"
@@ -1839,7 +1837,7 @@ msgstr "Morada de envio da encomenda no formato do WooCommerce"
 
 #: admin/src/Integrations/Joinotify.php:1018
 msgid "Order shipping phone (WooCommerce)"
-msgstr "Telefone de envio do pedido (WooCommerce)"
+msgstr "Telefone de envio da encomenda (WooCommerce)"
 
 #: admin/src/Integrations/Joinotify.php:517
 msgid "Order status"
@@ -1847,11 +1845,11 @@ msgstr "Estado da encomenda"
 
 #: admin/src/Integrations/Joinotify.php:1047
 msgid "Order status (WooCommerce)"
-msgstr "Estado do pedido (WooCommerce)"
+msgstr "Estado da encomenda (WooCommerce)"
 
 #: admin/src/Admin/System_Status.php:43
 msgid "Order tables (HPOS)"
-msgstr "Tabelas de pedidos (HPOS)"
+msgstr "Tabelas de encomendas (HPOS)"
 
 #: admin/src/Integrations/Joinotify.php:521
 msgid "Order total"
@@ -1859,11 +1857,11 @@ msgstr "Total da encomenda"
 
 #: admin/src/Integrations/Joinotify.php:1072
 msgid "Order total (WooCommerce)"
-msgstr "Total do pedido (WooCommerce)"
+msgstr "Total da encomenda (WooCommerce)"
 
 #: admin/src/Admin/Settings/Registry.php:55
 msgid "Order tracking (admin)"
-msgstr "Rastreamento do pedido (admin)"
+msgstr "Rastreio da encomenda (admin)"
 
 #: admin/src/Integrations/Integrations_Base.php:80
 msgid "Other"
@@ -2145,15 +2143,15 @@ msgstr ""
 
 #: admin/src/Emails/Email_Shipped_Order.php:26
 msgid "Sent when the order is marked as shipped."
-msgstr "Enviado quando o pedido é marcado como enviado."
+msgstr "Enviado quando a encomenda é marcada como enviada."
 
 #: app/src/pages/settings/SettingsPage.vue:207
 msgid ""
 "Set up the shipping calculator, the order tracking and the HubGo "
 "appearance. If you need help, visit our"
 msgstr ""
-"Configure a calculadora de envio, o rastreamento de pedidos e a aparência "
-"do HubGo. Se precisar de ajuda, visite o nosso"
+"Configure a calculadora de envio, o rastreio de encomendas e a aparência do "
+"HubGo. Se precisar de ajuda, visite o nosso"
 
 #: admin/src/Admin/Menu.php:94
 #: admin/src/Core/Plugin.php:582
@@ -2176,7 +2174,7 @@ msgstr "Configurações guardadas com sucesso!"
 
 #: admin/src/Integrations/Woo_Shipment_Tracking.php:212
 msgid "Shipment Tracking"
-msgstr "Rastreamento de Envio"
+msgstr "Rastreio de Envio"
 
 #: admin/src/Core/Tracking_Manager.php:556
 msgid "Shipped on %s"
@@ -2245,7 +2243,7 @@ msgid ""
 "Shows the codes stored by the other plugin on the HubGo screens, read-only, "
 "until the migration is run."
 msgstr ""
-"Mostra os códigos armazenados pelo outro plugin nas telas do HubGo, somente "
+"Mostra os códigos armazenados pelo outro plugin nos ecrãs do HubGo, somente "
 "leitura, até que a migração seja executada."
 
 #: app/src/pages/license/LicensePage.vue:80
@@ -2266,7 +2264,7 @@ msgstr "Produto específico"
 
 #: admin/src/Core/Order_Status.php:327
 msgid "Status changed in bulk to Order shipped."
-msgstr "Status alterado em massa para Pedido enviado."
+msgstr "Estado alterado em massa para Encomenda enviada."
 
 #: app/src/storefront/components/CepFinderModal.vue:207
 msgid "Street, number, city…"
@@ -2346,7 +2344,7 @@ msgstr ""
 msgid "The address features stay off until an API key is saved below."
 msgstr ""
 "As funcionalidades de endereço ficam desativadas até que uma chave API seja "
-"salva abaixo."
+"guardada abaixo."
 
 #: admin/src/Integrations/Joinotify.php:542
 msgid "The billing e-mail on the order."
@@ -2400,9 +2398,9 @@ msgid ""
 "Once you have migrated and checked the orders, you can safely deactivate "
 "the other plugin."
 msgstr ""
-"A migração copia os dados: nada é deletado do Shipment Tracking. Uma vez "
-"que você tenha migrado e verificado os pedidos, pode desativar com "
-"segurança o outro plugin."
+"A migração copia os dados: nada é eliminado do Rastreio de Envio. Depois de "
+"migrar e verificar as encomendas, pode desativar com segurança o outro "
+"plugin."
 
 #: app/src/components/modals/IntegrationMigrationBlock.vue:97
 msgid ""
@@ -2554,11 +2552,11 @@ msgstr "Rastrear envio"
 #: admin/src/Admin/Order_Tracking_Meta_Box.php:292
 #: admin/src/Integrations/Flexify_Dashboard.php:142
 msgid "Tracking"
-msgstr "Rastreamento"
+msgstr "Rastreio"
 
 #: admin/src/Admin/Order_Tracking_Meta_Box.php:85
 msgid "Tracking - HubGo"
-msgstr "Rastreamento - HubGo"
+msgstr "Rastreio - HubGo"
 
 #: admin/src/Integrations/Flexify_Dashboard.php:280
 #: admin/src/Integrations/Joinotify.php:496
@@ -2650,7 +2648,7 @@ msgid ""
 "into the HubGo order screen."
 msgstr ""
 "Use cotações do Frenet no cálculo de envio e traga o código de rastreio "
-"para a tela de encomenda do HubGo."
+"para o ecrã de encomendas do HubGo."
 
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:159
 msgid "Use it when the calculator sits outside a product page."
@@ -2662,7 +2660,7 @@ msgid ""
 "code generated on the label into the order."
 msgstr ""
 "Use cotações do Melhor Envio no cálculo de envio e traga o código de "
-"rastreio gerado no rótulo para a encomenda."
+"rastreio gerado na etiqueta para a encomenda."
 
 #: admin/src/Admin/Settings/Registry.php:91
 msgid "Use the same carrier, if available"
@@ -2715,7 +2713,7 @@ msgstr "Quando um código de rastreio é removido da encomenda"
 
 #: admin/src/Integrations/Joinotify.php:434
 msgid "When a tracking code is saved on the order"
-msgstr "Quando um código de rastreamento é guardado na encomenda"
+msgstr "Quando um código de rastreio é guardado na encomenda"
 
 #: admin/src/Admin/Settings/Registry.php:90
 msgid "When the option is unavailable"
@@ -2760,7 +2758,7 @@ msgstr "WooCommerce"
 #: admin/src/Integrations/Woo_Shipment_Tracking.php:110
 #: admin/src/Integrations/Woo_Shipment_Tracking.php:129
 msgid "WooCommerce Shipment Tracking"
-msgstr "Rastreamento de Envio WooCommerce"
+msgstr "Rastreio de Envio do WooCommerce"
 
 #: admin/src/Admin/System_Status.php:33
 msgid "WordPress"
