@@ -21,6 +21,7 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 - The integration settings show the webhook address, its secret, the setup steps, a "Check now" button and the latest events received.
 - New REST routes `hubgo/v1/webhooks/<carrier>/status`, `/secret`, `/register` and `hubgo/v1/shipments/poll`.
 - New filters `Hubgo/Shipments/Providers`, `Hubgo/Shipments/Poll_Query`, `Hubgo/Shipments/Poll_Statuses`, `Hubgo/Shipments/Poll_Interval` and `Hubgo/Shipments/Poll_Horizon_Days`.
+- Melhor Envio: optional delivery confirmation from the plugin's integrador events, the signed application webhook and an hourly check of labels bought with the token.
 - New filters `Hubgo/Delivery/Target_Status`, `Hubgo/Delivery/Skipped_Statuses`, `Hubgo/Delivery/Foreign_Statuses`, `Hubgo/Delivery/Policy_Satisfied`, `Hubgo/Delivery/Resolve_Order`, `Hubgo/Delivery/Provider_Labels` and `Hubgo/Tracking/Find_Order_By_Code`.
 
 ### Changed
@@ -28,6 +29,7 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 - The late-delivery alert no longer fires for an order the carrier already reported as delivered.
 
 ### Fixed
+- Melhor Envio: tracking codes written by the plugin's integrador mode are now imported and move the order to "Order shipped".
 
 - The Portuguese (Portugal) translation now reads in European Portuguese — "encomenda", "rastreio", "estado", "guardar" — instead of the Brazilian wording it carried in 57 strings.
 - A failed request on a Portuguese (Portugal) store no longer reports itself as an invalid order.
