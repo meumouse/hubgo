@@ -4,6 +4,7 @@ namespace MeuMouse\Hubgo\Core;
 
 use MeuMouse\Hubgo\Core\Date_Display;
 use MeuMouse\Hubgo\Core\Providers_Registry;
+use MeuMouse\Hubgo\Core\Shipments\Shipment_Event;
 
 use WC_Order;
 
@@ -166,7 +167,12 @@ class Tracking_Manager {
     /**
      * Persist the tracking item list on the order (HPOS-safe).
      *
+     * The code index ({@see Tracking_Code_Index}) is rewritten in the same save,
+     * which is what keeps "which order is this code on?" answerable without ever
+     * drifting from the list it is built from.
+     *
      * @since 3.0.0
+     * @version 3.4.0
      * @param int $order_id | Order ID.
      * @param array $items | Tracking item list.
      * @return bool Whether the list was persisted.
@@ -182,9 +188,121 @@ class Tracking_Manager {
         }
 
         $order->update_meta_data( self::META_KEY, $items );
+        Tracking_Code_Index::sync( $order, $items );
         $order->save();
 
         return true;
+    }
+
+
+    /**
+     * Tracking items as stored, without the display filter.
+     *
+     * For consumers that reason about HubGo's own shipments — the delivery
+     * policy that waits for every parcel of an order, for one — and must not
+     * count an item another plugin injected for display.
+     *
+     * @since 3.4.0
+     * @param int $order_id | Order ID.
+     * @return array
+     */
+    public function get_stored_items( $order_id ) {
+        return $this->read_items( $order_id );
+    }
+
+
+    /**
+     * Record a carrier event on the stored items carrying a tracking code.
+     *
+     * Writes the shipment progress next to the code it belongs to (`shipment_*`
+     * and `delivered_at` keys), which is what lets an order with several parcels
+     * tell which of them have arrived. Fires no hook: the event itself is
+     * announced by {@see Delivery_Service}, and `Hubgo/Tracking/Item_Saved`
+     * means "a code was added", which this is not.
+     *
+     * @since 3.4.0
+     * @param int $order_id | Order ID.
+     * @param Shipment_Event $event | Carrier event.
+     * @return bool Whether an item carried the code.
+     */
+    public function record_event( $order_id, Shipment_Event $event ) {
+        $code = $event->get_tracking_code();
+
+        if ( '' === $code ) {
+            return false;
+        }
+
+        $items = $this->read_items( $order_id );
+        $before = $items;
+        $matched = false;
+        $now = current_time('mysql');
+
+        foreach ( $items as &$item ) {
+            if ( Shipment_Event::normalize_code( $item['tracking_number'] ?? '' ) !== $code ) {
+                continue;
+            }
+
+            $matched = true;
+
+            // A poll keeps reporting the latest event until the next one
+            // happens; the same event is not news and must not save the order.
+            if ( ( $item['shipment_status'] ?? '' ) === $event->get_status()
+                && ( $item['shipment_event'] ?? '' ) === $event->get_description()
+                && '' !== $event->get_occurred_at()
+                && ( $item['shipment_updated_at'] ?? '' ) === $event->get_occurred_at() ) {
+                continue;
+            }
+
+            $item['shipment_status'] = $event->get_status();
+            $item['shipment_event'] = $event->get_description();
+            $item['shipment_location'] = $event->get_location();
+            $item['shipment_updated_at'] = '' !== $event->get_occurred_at() ? $event->get_occurred_at() : $now;
+            $item['shipment_provider'] = $event->get_provider();
+
+            if ( $event->is_delivered() && empty( $item['delivered_at'] ) ) {
+                $item['delivered_at'] = $item['shipment_updated_at'];
+            }
+        }
+
+        unset( $item );
+
+        if ( $matched && $items !== $before ) {
+            $this->persist_items( $order_id, $items );
+        }
+
+        return $matched;
+    }
+
+
+    /**
+     * Stamp the time HubGo last asked a carrier about a code.
+     *
+     * Kept apart from {@see self::record_event()} because a poll that finds
+     * nothing new is not an event, but the poller still needs to know the code
+     * was checked so it can space the next attempt.
+     *
+     * @since 3.4.0
+     * @param int $order_id | Order ID.
+     * @param array<int,string> $codes | Tracking codes checked.
+     * @return void
+     */
+    public function touch_checked( $order_id, $codes ) {
+        $codes = array_map( array( Shipment_Event::class, 'normalize_code' ), (array) $codes );
+        $items = $this->read_items( $order_id );
+        $matched = false;
+
+        foreach ( $items as &$item ) {
+            if ( in_array( Shipment_Event::normalize_code( $item['tracking_number'] ?? '' ), $codes, true ) ) {
+                $item['shipment_checked_at'] = current_time('mysql');
+                $matched = true;
+            }
+        }
+
+        unset( $item );
+
+        if ( $matched ) {
+            $this->persist_items( $order_id, $items );
+        }
     }
 
 
@@ -343,7 +461,11 @@ class Tracking_Manager {
     /**
      * Normalize one imported item to the stored HubGo shape.
      *
+     * `source_service` carries the carrier service the source plugin quoted
+     * (Frenet's `ServiceCode`), which its tracking API asks for next to the code.
+     *
      * @since 3.0.0
+     * @version 3.4.0
      * @param array $item | Raw imported item.
      * @param string $source | Identifier of the source plugin.
      * @return array
@@ -358,6 +480,7 @@ class Tracking_Manager {
             'ship_date'          => sanitize_text_field( $item['ship_date'] ?? '' ),
             'source'             => sanitize_text_field( '' !== (string) $source ? $source : ( $item['source'] ?? '' ) ),
             'source_tracking_id' => sanitize_text_field( $item['source_tracking_id'] ?? '' ),
+            'source_service'     => sanitize_text_field( $item['source_service'] ?? '' ),
         );
     }
 

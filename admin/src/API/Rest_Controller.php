@@ -20,6 +20,12 @@ use MeuMouse\Hubgo\API\Routes\Providers;
 use MeuMouse\Hubgo\API\Routes\Tracking_Get;
 use MeuMouse\Hubgo\API\Routes\Tracking_Create;
 use MeuMouse\Hubgo\API\Routes\Tracking_Delete;
+use MeuMouse\Hubgo\API\Routes\Webhook_Receive;
+use MeuMouse\Hubgo\API\Routes\Webhook_Status;
+use MeuMouse\Hubgo\API\Routes\Webhook_Secret;
+use MeuMouse\Hubgo\API\Routes\Webhook_Register;
+use MeuMouse\Hubgo\API\Routes\Shipments_Poll;
+use MeuMouse\Hubgo\API\Routes\Correios_Receipt_Pdf;
 
 use MeuMouse\Hubgo\Core\License;
 
@@ -38,6 +44,7 @@ class Rest_Controller {
      * Constructor: register all routes.
      *
      * @since 3.0.0
+     * @version 3.4.0
      */
     public function __construct() {
         $routes = array(
@@ -55,6 +62,12 @@ class Rest_Controller {
             Tracking_Get::class,
             Tracking_Create::class,
             Tracking_Delete::class,
+            Webhook_Receive::class,
+            Webhook_Status::class,
+            Webhook_Secret::class,
+            Webhook_Register::class,
+            Shipments_Poll::class,
+            Correios_Receipt_Pdf::class,
         );
 
         // The license endpoints only exist while enforcement is on

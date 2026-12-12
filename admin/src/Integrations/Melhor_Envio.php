@@ -5,6 +5,8 @@ namespace MeuMouse\Hubgo\Integrations;
 use MeuMouse\Hubgo\Admin\Settings;
 use MeuMouse\Hubgo\Core\Delivery_Promise;
 use MeuMouse\Hubgo\Core\Order_Status;
+use MeuMouse\Hubgo\Core\Shipments\Shipment_Event;
+use MeuMouse\Hubgo\Core\Shipments\Shipment_Event_Processor;
 use MeuMouse\Hubgo\Core\Tracking_Manager;
 use MeuMouse\Hubgo\Views\Shipping_Calculator;
 
@@ -63,13 +65,19 @@ defined('ABSPATH') || exit;
  *   the two disagree as soon as the store sets a handling time, so the
  *   parenthetical is stripped from the label — in HubGo's own packages only.
  *
+ * - **Delivery.** In integrador mode the plugin announces the delivery itself
+ *   (`melhor_envio_shipment_event`); in legacy mode it is learnt by polling the
+ *   label and from the application webhook. Both land in
+ *   {@see \MeuMouse\Hubgo\Core\Delivery_Service} through
+ *   {@see Melhor_Envio_Shipments}.
+ *
  * The delivery forecast needs no bridge: the gateway writes it as rate meta
  * under `delivery_time` ("(3 a 5 dias úteis)"), which is one of the keys
  * {@see \MeuMouse\Hubgo\Core\Delivery_Estimate} already reads, upper bound and
  * all.
  *
  * @since 3.0.0
- * @version 3.1.0
+ * @version 3.4.0
  * @package MeuMouse\Hubgo\Integrations
  * @author MeuMouse.com
  */
@@ -148,6 +156,15 @@ class Melhor_Envio extends Integrations_Base {
     const SOURCE_META_KEY = 'melhorenvio_tracking';
 
     /**
+     * Order meta Melhor Envio's backend writes the tracking code under when the
+     * plugin runs in integrador mode (3.x), through the WooCommerce REST API.
+     *
+     * @since 3.4.0
+     * @var string
+     */
+    const INTEGRADOR_CODE_META_KEY = '_melhor_envio_tracking_code';
+
+    /**
      * Order meta flagging that the shipped status was already applied, so a
      * shop manager who moves the order back is not overruled on the next save.
      *
@@ -189,10 +206,14 @@ class Melhor_Envio extends Integrations_Base {
      * Constructor.
      *
      * @since 3.0.0
-     * @version 3.1.0
+     * @version 3.4.0
      */
     public function __construct() {
         $this->register_integration_card( 20 );
+
+        // Listed even while switched off, so the webhook panel can show its
+        // address; the provider itself reports inactive and the route answers 404.
+        add_filter( 'Hubgo/Shipments/Providers', array( $this, 'register_shipment_provider' ) );
 
         if ( ! self::is_available() ) {
             return;
@@ -226,6 +247,13 @@ class Melhor_Envio extends Integrations_Base {
             add_filter( 'Hubgo/Tracking/Get_Items', array( $this, 'merge_source_items' ), 10, 2 );
         }
 
+        if ( self::confirms_delivery() ) {
+            // Integrador mode: Melhor Envio's backend writes the shipment into the
+            // order and the plugin announces it — no webhook or poll needed.
+            add_action( 'melhor_envio_shipment_event', array( $this, 'handle_shipment_event' ), 10, 3 );
+            add_filter( 'Hubgo/Delivery/Resolve_Order', array( $this, 'resolve_order_by_label' ), 10, 2 );
+        }
+
         if ( self::disables_native_simulator() ) {
             add_action( 'wp', array( $this, 'unhook_native_simulator' ), 20 );
             add_action( 'wp_enqueue_scripts', array( $this, 'dequeue_native_simulator_assets' ), 100 );
@@ -249,7 +277,7 @@ class Melhor_Envio extends Integrations_Base {
      * Register the card on the Integrations screen.
      *
      * @since 3.0.0
-     * @version 3.1.0
+     * @version 3.4.0
      * @param array $integrations Current catalog.
      * @return array
      */
@@ -289,6 +317,16 @@ class Melhor_Envio extends Integrations_Base {
                     __( 'Hide the Melhor Envio simulator', 'hubgo' ),
                     __( 'Removes the shipping simulator the Melhor Envio plugin prints on the product page, so only the HubGo calculator is shown.', 'hubgo' )
                 ),
+                self::field_toggle(
+                    'melhor_envio_mark_as_delivered',
+                    __( 'Confirm the delivery', 'hubgo' ),
+                    __( 'Moves the order to the delivered status chosen in the HubGo settings when Melhor Envio reports the parcel as delivered.', 'hubgo' )
+                ),
+                self::field_password(
+                    'melhor_envio_client_secret',
+                    __( 'Application client secret', 'hubgo' ),
+                    __( 'Client Secret of the Melhor Envio application the webhook is registered on. Used to check that each webhook really comes from Melhor Envio.', 'hubgo' )
+                ),
                 self::field_text(
                     'melhor_envio_tracking_url',
                     __( 'Tracking URL', 'hubgo' ),
@@ -309,6 +347,12 @@ class Melhor_Envio extends Integrations_Base {
                         __( 'Importing tracking depends on Melhor Envio having synchronized the label: the code appears on the order once the shipment is paid and the plugin has fetched its data.', 'hubgo' ),
                         'warning'
                     ),
+                    self::modal_webhook_block( new Melhor_Envio_Shipments(), array(
+                        'title'       => __( 'Delivery confirmation', 'hubgo' ),
+                        'description' => Melhor_Envio_Shipments::is_integrador_mode()
+                            ? __( 'The Melhor Envio plugin runs in integrador mode: deliveries reach the order on their own, with no webhook to set up.', 'hubgo' )
+                            : __( 'With the plugin token, HubGo checks the labels every hour. Set up the webhook to hear about deliveries as they happen.', 'hubgo' ),
+                    ) ),
                 ),
             ),
         );
@@ -560,8 +604,10 @@ class Melhor_Envio extends Integrations_Base {
      *
      * Runs on the order save the gateway itself performs when it writes the
      * code ({@see \MelhorEnvio\Services\TrackingService::addTrackingWcOrder()}),
-     * which is the only signal it publishes — the plugin fires no actions of its
-     * own. Both steps below save the order again, hence the re-entrancy guard.
+     * which is the only signal the legacy mode publishes. In integrador mode the
+     * same save happens when Melhor Envio's backend writes the order through the
+     * WooCommerce REST API. Both steps below save the order again, hence the
+     * re-entrancy guard.
      *
      * The code is what signals the shipment, so it is read even when importing
      * is off — "Mark as shipped" alone is a valid choice on the card.
@@ -805,14 +851,95 @@ class Melhor_Envio extends Integrations_Base {
     /**
      * Tracking code the gateway stored on an order.
      *
+     * Reads the legacy key first and the integrador one after it: the plugin's
+     * 3.x integrador mode never writes `melhorenvio_tracking`, so an order
+     * shipped that way used to look like it had no code at all — neither
+     * imported nor moved to "Order shipped".
+     *
      * @since 3.0.0
+     * @version 3.4.0
      * @param \WC_Order $order Order to read.
      * @return string Empty string when the order carries none.
      */
     private static function get_source_code( $order ) {
-        $code = $order->get_meta( self::SOURCE_META_KEY, true );
+        foreach ( array( self::SOURCE_META_KEY, self::INTEGRADOR_CODE_META_KEY ) as $key ) {
+            $code = $order->get_meta( $key, true );
 
-        return is_scalar( $code ) ? trim( (string) $code ) : '';
+            if ( is_scalar( $code ) && '' !== trim( (string) $code ) ) {
+                return trim( (string) $code );
+            }
+        }
+
+        return '';
+    }
+
+
+    /**
+     * Tracking code Melhor Envio stored on an order, in either plugin mode.
+     *
+     * @since 3.4.0
+     * @param \WC_Order $order Order to read.
+     * @return string
+     */
+    public static function get_order_tracking_code( $order ) {
+        return $order instanceof \WC_Order ? self::get_source_code( $order ) : '';
+    }
+
+
+    /**
+     * Add the Melhor Envio shipment provider.
+     *
+     * @since 3.4.0
+     * @param array $providers Providers.
+     * @return array
+     */
+    public function register_shipment_provider( $providers ) {
+        $providers = is_array( $providers ) ? $providers : array();
+        $providers[] = new Melhor_Envio_Shipments();
+
+        return $providers;
+    }
+
+
+    /**
+     * Forward a shipment event the Melhor Envio plugin announced (integrador mode).
+     *
+     * Queued rather than applied in place: the hook fires inside the REST request
+     * Melhor Envio's backend makes to the store, which should not wait on an
+     * order status change and its e-mails.
+     *
+     * @since 3.4.0
+     * @param \WC_Order $order Order.
+     * @param string $event `posted`, `problem` or `delivered`.
+     * @param array $data Shipment data.
+     * @return void
+     */
+    public function handle_shipment_event( $order, $event, $data = array() ) {
+        $shipment = Melhor_Envio_Shipments::event_from_plugin_hook( $order, $event, $data );
+
+        if ( $shipment ) {
+            Shipment_Event_Processor::queue( array( $shipment ), 'listener' );
+        }
+    }
+
+
+    /**
+     * Resolve a Melhor Envio event that names the label instead of the code.
+     *
+     * A webhook for a label still waiting to be posted carries no tracking code
+     * yet, only the label UUID HubGo can find in the legacy label meta.
+     *
+     * @since 3.4.0
+     * @param int $order_id Order resolved so far.
+     * @param Shipment_Event $event Carrier event.
+     * @return int
+     */
+    public function resolve_order_by_label( $order_id, $event ) {
+        if ( $order_id || ! $event instanceof Shipment_Event || Melhor_Envio_Shipments::SLUG !== $event->get_provider() || '' === $event->get_external_id() ) {
+            return $order_id;
+        }
+
+        return Melhor_Envio_Shipments::find_order_by_label( $event->get_external_id() );
     }
 
 
@@ -947,6 +1074,17 @@ class Melhor_Envio extends Integrations_Base {
      */
     public static function marks_as_shipped() {
         return 'yes' === Settings::get_setting( 'melhor_envio_mark_as_shipped', 'no' );
+    }
+
+
+    /**
+     * Whether Melhor Envio deliveries should confirm the order's delivery.
+     *
+     * @since 3.4.0
+     * @return bool
+     */
+    public static function confirms_delivery() {
+        return 'yes' === Settings::get_setting( 'melhor_envio_mark_as_delivered', 'no' );
     }
 
 

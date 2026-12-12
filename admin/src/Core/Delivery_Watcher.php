@@ -3,6 +3,7 @@
 namespace MeuMouse\Hubgo\Core;
 
 use MeuMouse\Hubgo\Core\Delivery_Promise;
+use MeuMouse\Hubgo\Core\Delivery_Service;
 use MeuMouse\Hubgo\Core\Order_Status;
 
 use WC_Abstract_Order;
@@ -102,6 +103,7 @@ class Delivery_Watcher {
      * Report every shipped order past its promised delivery date.
      *
      * @since 3.0.0
+     * @version 3.4.0
      * @return int Number of orders reported.
      */
     public function run() {
@@ -129,8 +131,11 @@ class Delivery_Watcher {
             }
 
             // The cutoff below is a coarse date filter; this is the check that
-            // actually honours the grace period and the site timezone.
-            if ( ! Delivery_Promise::is_overdue( $order, $grace ) ) {
+            // actually honours the grace period and the site timezone. A carrier
+            // may already have reported the parcel delivered while the store
+            // keeps the order in "shipped" (delivered status set to "do not
+            // change"), and a delivered parcel is never late.
+            if ( Delivery_Service::is_delivered( $order ) || ! Delivery_Promise::is_overdue( $order, $grace ) ) {
                 continue;
             }
 
@@ -163,6 +168,7 @@ class Delivery_Watcher {
      * behaves identically under HPOS and the legacy post storage.
      *
      * @since 3.0.0
+     * @version 3.4.0
      * @param int $grace_days Days of tolerance beyond the promise.
      * @return array<int,WC_Abstract_Order>
      */
@@ -186,6 +192,10 @@ class Delivery_Watcher {
                 ),
                 array(
                     'key'     => self::NOTIFIED_META,
+                    'compare' => 'NOT EXISTS',
+                ),
+                array(
+                    'key'     => Delivery_Service::META_DELIVERED_AT,
                     'compare' => 'NOT EXISTS',
                 ),
             ),

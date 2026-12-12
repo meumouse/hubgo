@@ -32,7 +32,7 @@ class Registry {
      * Build the full settings schema.
      *
      * @since 3.0.0
-     * @version 3.1.0
+     * @version 3.4.0
      * @return array
      */
     public static function get_schema() {
@@ -53,6 +53,22 @@ class Registry {
                             self::toggle( 'enable_auto_shipping_calculator', __( 'Automatic calculation', 'hubgo' ), __( 'Calculates shipping automatically using the customer saved postcode.', 'hubgo' ) ),
                             self::toggle( 'enable_order_shipped_status', __( '"Order shipped" status', 'hubgo' ), __( 'Adds the order shipped status to WooCommerce.', 'hubgo' ) ),
                             self::toggle( 'enable_order_tracking_admin_ui', __( 'Order tracking (admin)', 'hubgo' ), __( 'Displays the tracking code metabox on the order screen.', 'hubgo' ) ),
+                        ),
+                    ),
+                    array(
+                        'id'          => 'general-delivery',
+                        'title'       => __( 'Delivery confirmation', 'hubgo' ),
+                        'description' => __( 'What happens to the order when Melhor Envio, Frenet or the Correios report the parcel as delivered. Turn each carrier on in Integrations.', 'hubgo' ),
+                        'fields'      => array(
+                            self::select( 'delivered_order_status', __( 'Status on delivery', 'hubgo' ), __( 'Status the order moves to when the carrier confirms the delivery. When the carrier plugin already sets a delivered status of its own, that status is kept.', 'hubgo' ), array(
+                                array( 'value' => 'delivered-order', 'label' => __( 'Order delivered', 'hubgo' ) ),
+                                array( 'value' => 'completed', 'label' => __( 'Completed', 'hubgo' ) ),
+                                array( 'value' => 'none', 'label' => __( 'Do not change the status', 'hubgo' ) ),
+                            ) ),
+                            self::select( 'delivered_order_policy', __( 'Orders with several parcels', 'hubgo' ), __( 'When an order has more than one tracking code.', 'hubgo' ), array(
+                                array( 'value' => 'all', 'label' => __( 'Delivered when every parcel arrives', 'hubgo' ) ),
+                                array( 'value' => 'any', 'label' => __( 'Delivered when the first parcel arrives', 'hubgo' ) ),
+                            ) ),
                         ),
                     ),
                     array(

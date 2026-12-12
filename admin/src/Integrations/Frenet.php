@@ -4,6 +4,9 @@ namespace MeuMouse\Hubgo\Integrations;
 
 use MeuMouse\Hubgo\Admin\Settings;
 use MeuMouse\Hubgo\Core\Delivery_Promise;
+use MeuMouse\Hubgo\Core\Delivery_Service;
+use MeuMouse\Hubgo\Core\Shipments\Shipment_Event;
+use MeuMouse\Hubgo\Core\Shipments\Shipment_Event_Processor;
 use MeuMouse\Hubgo\Core\Tracking_Manager;
 use MeuMouse\Hubgo\Views\Shipping_Calculator;
 
@@ -42,10 +45,15 @@ defined('ABSPATH') || exit;
  * - **Tracking code.** The gateway stores no tracking code at all. The Frenet
  *   platform reports it by adding an order note to the store ("Seu código de
  *   rastreio é o AE176599145BR"), so {@see Frenet::import_note_code()} reads the
- *   code out of that note and saves it as a HubGo tracking item.
+ *   code out of that note and saves it as a HubGo tracking item. Recent
+ *   releases of the gateway keep it in `_frenet_tracking_code` as well, which
+ *   is imported when the order is saved.
+ * - **Delivery.** {@see Frenet_Shipments} learns it from Frenet's tracking
+ *   webhook and API; when the gateway moves the order to its own "Frenet
+ *   delivered" status, HubGo records the delivery and leaves the status alone.
  *
  * @since 3.0.0
- * @version 3.2.0
+ * @version 3.4.0
  * @package MeuMouse\Hubgo\Integrations
  * @author MeuMouse.com
  */
@@ -175,10 +183,14 @@ class Frenet extends Integrations_Base {
      * Constructor.
      *
      * @since 3.0.0
-     * @version 3.2.0
+     * @version 3.4.0
      */
     public function __construct() {
         $this->register_integration_card( 30 );
+
+        // Listed even while switched off, so the webhook panel can show its
+        // address; the provider itself reports inactive and the route answers 404.
+        add_filter( 'Hubgo/Shipments/Providers', array( $this, 'register_shipment_provider' ) );
 
         if ( ! self::is_available() || ! self::is_enabled() ) {
             return;
@@ -207,6 +219,16 @@ class Frenet extends Integrations_Base {
             // The order note is the only place the Frenet platform puts the
             // code, so it is the only signal there is to import it from.
             add_action( 'woocommerce_order_note_added', array( $this, 'import_note_code' ), 10, 2 );
+
+            // Newer gateway releases store the code in meta as well, set by
+            // their labels service or the REST update from the platform.
+            add_action( 'woocommerce_update_order', array( $this, 'import_meta_code' ), 20 );
+        }
+
+        if ( self::confirms_delivery() ) {
+            add_action( 'woocommerce_order_status_frenet-delivered', array( $this, 'record_frenet_delivery' ), 10, 2 );
+            add_filter( 'Hubgo/Delivery/Resolve_Order', array( $this, 'resolve_order_by_shipment' ), 10, 2 );
+            add_filter( 'Hubgo/Delivery/Target_Status', array( $this, 'respect_frenet_status' ), 10, 3 );
         }
 
         if ( self::disables_native_simulator() ) {
@@ -220,7 +242,7 @@ class Frenet extends Integrations_Base {
      * Register the card on the Integrations screen.
      *
      * @since 3.0.0
-     * @version 3.2.0
+     * @version 3.4.0
      * @param array $integrations Current catalog.
      * @return array
      */
@@ -248,6 +270,11 @@ class Frenet extends Integrations_Base {
                     __( 'On orders shipped with Frenet, saves the tracking code Frenet adds as an order note and fills in the carrier Frenet quoted.', 'hubgo' )
                 ),
                 self::field_toggle(
+                    'frenet_mark_as_delivered',
+                    __( 'Confirm the delivery', 'hubgo' ),
+                    __( 'Moves the order to the delivered status chosen in the HubGo settings when Frenet reports the parcel as delivered. Orders the Frenet plugin already moves through its own statuses keep them.', 'hubgo' )
+                ),
+                self::field_toggle(
                     'frenet_disable_simulator',
                     __( 'Hide the Frenet simulator', 'hubgo' ),
                     __( 'Removes the shipping simulator the Frenet plugin prints on the product page, so only the HubGo calculator is shown.', 'hubgo' )
@@ -268,6 +295,10 @@ class Frenet extends Integrations_Base {
                         __( 'HubGo reads the delivery time and the carrier straight from the Frenet quote, so the product page can promise a delivery date. Fill in the "Token" field of the Frenet shipping method for the most accurate result.', 'hubgo' ),
                         'info'
                     ),
+                    self::modal_webhook_block( new Frenet_Shipments(), array(
+                        'title'       => __( 'Delivery confirmation', 'hubgo' ),
+                        'description' => __( 'HubGo checks the open orders with the Frenet token every hour. The webhook makes the confirmation immediate.', 'hubgo' ),
+                    ) ),
                 ),
             ),
         );
@@ -645,6 +676,131 @@ class Frenet extends Integrations_Base {
 
 
     /**
+     * Import the code newer gateway releases keep in `_frenet_tracking_code`.
+     *
+     * @since 3.4.0
+     * @param int $order_id Order ID.
+     * @return void
+     */
+    public function import_meta_code( $order_id ) {
+        $order_id = absint( $order_id );
+
+        if ( ! $order_id || isset( self::$importing[ $order_id ] ) || ! $this->order_used_frenet( $order_id ) ) {
+            return;
+        }
+
+        $order = wc_get_order( $order_id );
+        $code = $order ? trim( (string) $order->get_meta( '_frenet_tracking_code' ) ) : '';
+
+        if ( '' === $code ) {
+            return;
+        }
+
+        self::$importing[ $order_id ] = true;
+
+        $this->import_code( $order_id, $code );
+
+        unset( self::$importing[ $order_id ] );
+    }
+
+
+    /**
+     * Add the Frenet shipment provider.
+     *
+     * @since 3.4.0
+     * @param array $providers Providers.
+     * @return array
+     */
+    public function register_shipment_provider( $providers ) {
+        $providers = is_array( $providers ) ? $providers : array();
+        $providers[] = new Frenet_Shipments();
+
+        return $providers;
+    }
+
+
+    /**
+     * Record a delivery the Frenet plugin applied with its own status.
+     *
+     * Goes through the same pipeline as any carrier event, so the order gets
+     * HubGo's delivery stamp, the `Hubgo/Delivery/Delivered` action and the
+     * Joinotify trigger; {@see Delivery_Service} sees the foreign status and
+     * changes nothing else.
+     *
+     * @since 3.4.0
+     * @param int $order_id Order ID.
+     * @param WC_Order $order Order.
+     * @return void
+     */
+    public function record_frenet_delivery( $order_id, $order = null ) {
+        $order = $order instanceof WC_Order ? $order : wc_get_order( $order_id );
+
+        if ( ! $order || Delivery_Service::is_delivered( $order ) ) {
+            return;
+        }
+
+        $events = $order->get_meta( '_frenet_tracking_events' );
+        $latest = is_array( $events ) && ! empty( $events ) ? end( $events ) : array();
+        $latest = is_array( $latest ) ? $latest : array();
+
+        // Queued: this runs inside the gateway's own status change, which is
+        // no place to save the order again.
+        Shipment_Event_Processor::queue( array(
+            new Shipment_Event( array(
+                'provider'      => Frenet_Shipments::SLUG,
+                'status'        => Shipment_Event::STATUS_DELIVERED,
+                'order_id'      => $order->get_id(),
+                'tracking_code' => (string) $order->get_meta( '_frenet_tracking_code' ),
+                'occurred_at'   => (string) ( $latest['date'] ?? '' ),
+                'description'   => (string) ( $latest['description'] ?? '' ),
+                'location'      => (string) ( $latest['location'] ?? '' ),
+                'carrier_code'  => 'frenet-delivered',
+            ) ),
+        ), 'listener' );
+    }
+
+
+    /**
+     * Resolve a Frenet webhook by its shipment ID when the code is unknown.
+     *
+     * @since 3.4.0
+     * @param int $order_id Order resolved so far.
+     * @param Shipment_Event $event Carrier event.
+     * @return int
+     */
+    public function resolve_order_by_shipment( $order_id, $event ) {
+        if ( $order_id || ! $event instanceof Shipment_Event || Frenet_Shipments::SLUG !== $event->get_provider() || '' === $event->get_external_id() ) {
+            return $order_id;
+        }
+
+        return Frenet_Shipments::find_order_by_shipment( $event->get_external_id() );
+    }
+
+
+    /**
+     * Leave orders the Frenet plugin is moving through its own statuses alone.
+     *
+     * An order in "Frenet in transit" or "Frenet awaiting pickup" is about to
+     * reach "Frenet delivered" through the gateway's sync; moving it to HubGo's
+     * status first would fork the flow and send two delivery e-mails. HubGo
+     * still records the delivery.
+     *
+     * @since 3.4.0
+     * @param string $status Target status.
+     * @param WC_Order $order Order.
+     * @param Shipment_Event $event Carrier event.
+     * @return string
+     */
+    public function respect_frenet_status( $status, $order, $event ) {
+        if ( '' === $status || ! $order instanceof WC_Order ) {
+            return $status;
+        }
+
+        return 0 === strpos( $order->get_status(), 'frenet-' ) ? '' : $status;
+    }
+
+
+    /**
      * Read a tracking code out of an order note.
      *
      * The patterns anchor on the sentence around the code, not on the code's own
@@ -826,6 +982,7 @@ class Frenet extends Integrations_Base {
      * Whether an order was shipped through the Frenet gateway.
      *
      * @since 3.0.0
+     * @version 3.4.0
      * @param int $order_id Order ID.
      * @return bool
      */
@@ -852,7 +1009,12 @@ class Frenet extends Integrations_Base {
             }
         }
 
-        $this->frenet_orders[ $order_id ] = $used;
+        // Only a yes is remembered: an order saved before its shipping line
+        // was added (wc_create_order() saves an empty order first) would
+        // otherwise stay "not Frenet" for the rest of the request.
+        if ( $used ) {
+            $this->frenet_orders[ $order_id ] = true;
+        }
 
         return $used;
     }
@@ -888,6 +1050,17 @@ class Frenet extends Integrations_Base {
      */
     public static function syncs_tracking() {
         return 'yes' === Settings::get_setting( 'frenet_sync_tracking', 'yes' );
+    }
+
+
+    /**
+     * Whether Frenet deliveries should confirm the order's delivery.
+     *
+     * @since 3.4.0
+     * @return bool
+     */
+    public static function confirms_delivery() {
+        return 'yes' === Settings::get_setting( 'frenet_mark_as_delivered', 'no' );
     }
 
 

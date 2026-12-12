@@ -6,6 +6,7 @@ use MeuMouse\Hubgo\Core\License;
 use MeuMouse\Hubgo\Core\Tracking_Manager;
 use MeuMouse\Hubgo\Admin\Order_Tracking_Meta_Box;
 use MeuMouse\Hubgo\Views\Order_Tracking_View;
+use MeuMouse\Hubgo\Emails\Email_Delivered_Order;
 use MeuMouse\Hubgo\Emails\Email_Shipped_Order;
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
@@ -225,7 +226,7 @@ final class Plugin {
      * Get hook => classes map used to lazy-load plugin components.
      *
      * @since 2.0.0
-     * @version 3.0.0
+     * @version 3.4.0
      * @return array
      */
     private function get_hook_class_map() {
@@ -259,6 +260,14 @@ final class Plugin {
                 // created, so it must be listening before any checkout runs.
                 'MeuMouse\Hubgo\Core\Delivery_Promise',
                 'MeuMouse\Hubgo\Core\Delivery_Watcher',
+                // Records a delivery picked by hand on the order screen, so it
+                // must be listening before any status change runs.
+                'MeuMouse\Hubgo\Core\Delivery_Service',
+                'MeuMouse\Hubgo\Core\Tracking_Code_Index',
+                // Answers the Action Scheduler jobs that webhooks queue, and the
+                // hourly poll; both have to be listening on every request.
+                'MeuMouse\Hubgo\Core\Shipments\Shipment_Event_Processor',
+                'MeuMouse\Hubgo\Core\Shipments\Tracking_Poller',
             ),
             'wp_loaded' => array(
                 'MeuMouse\Hubgo\Views\Shipping_Calculator',
@@ -293,7 +302,7 @@ final class Plugin {
      * read settings, whose storefront defaults are translatable.
      *
      * @since 2.1.0
-     * @version 3.0.0
+     * @version 3.4.0
      * @return void
      */
     public function init_tracking() {
@@ -304,6 +313,7 @@ final class Plugin {
 
         add_filter( 'woocommerce_email_classes', function( $emails ) {
             $emails['Hubgo_Shipped_Order'] = new Email_Shipped_Order();
+            $emails['Hubgo_Delivered_Order'] = new Email_Delivered_Order();
 
             return $emails;
         });

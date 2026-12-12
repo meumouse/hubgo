@@ -4,8 +4,12 @@ namespace MeuMouse\Hubgo\Admin;
 
 use MeuMouse\Hubgo\Admin\Settings;
 
+use MeuMouse\Hubgo\Core\Delivery_Service;
 use MeuMouse\Hubgo\Core\Providers_Registry;
+use MeuMouse\Hubgo\Core\Shipments\Shipment_Event;
 use MeuMouse\Hubgo\Core\Tracking_Manager;
+
+use WC_Order;
 
 // Exit if accessed directly.
 defined('ABSPATH') || exit;
@@ -16,6 +20,7 @@ defined('ABSPATH') || exit;
  * Adds tracking management meta box to WooCommerce order admin screen.
  *
  * @since 2.1.0
+ * @version 3.4.0
  * @package MeuMouse\Hubgo\Admin
  * @author MeuMouse.com
  */
@@ -98,6 +103,7 @@ class Order_Tracking_Meta_Box {
      * Render meta box.
      *
      * @since 2.1.0
+     * @version 3.4.0
      * @param mixed $post_or_order | Post or order object.
      * @return void
      */
@@ -111,6 +117,9 @@ class Order_Tracking_Meta_Box {
         }
 
         echo '<div id="hubgo-order-tracking-inner" data-order-id="' . esc_attr( $order_id ) . '">';
+
+        $this->render_delivery_summary( $order_id );
+
         echo '<div id="hubgo-tracking-items">';
 
             foreach ( $this->tracking->get_items( $order_id ) as $item ) {
@@ -235,6 +244,7 @@ class Order_Tracking_Meta_Box {
      * Render a single tracking item for metabox.
      *
      * @since 2.1.0
+     * @version 3.4.0
      * @param int   $order_id | Order ID.
      * @param array $item | Tracking item.
      * @return void
@@ -245,6 +255,11 @@ class Order_Tracking_Meta_Box {
         $tracking_number = isset( $item['tracking_number'] ) ? $item['tracking_number'] : '';
         $tracking_link = $this->get_tracking_link( $order_id, $item );
         $ship_date = $this->tracking->get_date_label( $item );
+        $shipment_status = Shipment_Event::get_status_label( (string) ( $item['shipment_status'] ?? '' ) );
+
+        if ( '' !== $shipment_status && ! empty( $item['shipment_updated_at'] ) ) {
+            $shipment_status .= ' · ' . wc_format_datetime( wc_string_to_datetime( (string) $item['shipment_updated_at'] ) );
+        }
 
         if ( empty( $tracking_id ) ) :
             return;
@@ -260,6 +275,13 @@ class Order_Tracking_Meta_Box {
 
                 <br>
                 <em><?php echo esc_html( $tracking_number ); ?></em>
+
+                <?php if ( '' !== $shipment_status ) : ?>
+                    <br>
+                    <span class="hubgo-shipment-status" title="<?php echo esc_attr( (string) ( $item['shipment_event'] ?? '' ) ); ?>">
+                        <?php echo esc_html( $shipment_status ); ?>
+                    </span>
+                <?php endif; ?>
             </p>
 
             <p class="meta">
@@ -279,6 +301,57 @@ class Order_Tracking_Meta_Box {
     }
 
 
+
+
+    /**
+     * Print how and when the carrier confirmed the delivery.
+     *
+     * @since 3.4.0
+     * @param int $order_id Order ID.
+     * @return void
+     */
+    protected function render_delivery_summary( $order_id ) {
+        $order = wc_get_order( $order_id );
+
+        if ( ! $order instanceof WC_Order || ! Delivery_Service::is_delivered( $order ) ) {
+            return;
+        }
+
+        $delivery = Delivery_Service::get_delivery( $order );
+        $receiver = (string) ( $delivery['event']['receiver']['name'] ?? '' );
+
+        /**
+         * Filter the links shown under the delivery confirmation of an order.
+         *
+         * @since 3.4.0
+         * @param array $links Links, each with `url` and `label`.
+         * @param WC_Order $order Order.
+         */
+        $links = (array) apply_filters( 'Hubgo/Admin/Order_Tracking/Delivery_Links', array(), $order );
+
+        echo '<div class="hubgo-delivery-summary" style="margin:0 0 12px;padding:8px 10px;border-left:3px solid #00a32a;background:#f0f6f0;">';
+            echo '<p style="margin:0;"><strong>' . esc_html( sprintf(
+                /* translators: 1: delivery date, 2: who confirmed it (carrier or "Manual"). */
+                __( 'Delivered on %1$s · %2$s', 'hubgo' ),
+                wc_format_datetime( wc_string_to_datetime( $delivery['delivered_at'] ) ),
+                Delivery_Service::get_provider_label( $delivery['source'] )
+            ) ) . '</strong></p>';
+
+            if ( '' !== $receiver ) {
+                echo '<p style="margin:4px 0 0;">' . esc_html( sprintf(
+                    /* translators: %s: name of who received the parcel. */
+                    __( 'Received by %s', 'hubgo' ),
+                    $receiver
+                ) ) . '</p>';
+            }
+
+            foreach ( $links as $link ) {
+                if ( is_array( $link ) && ! empty( $link['url'] ) && ! empty( $link['label'] ) ) {
+                    echo '<p style="margin:4px 0 0;"><a href="' . esc_url( $link['url'] ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $link['label'] ) . '</a></p>';
+                }
+            }
+        echo '</div>';
+    }
 
 
     /**

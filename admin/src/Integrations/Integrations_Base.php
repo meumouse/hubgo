@@ -2,6 +2,8 @@
 
 namespace MeuMouse\Hubgo\Integrations;
 
+use MeuMouse\Hubgo\Core\Shipments\Abstract_Shipment_Provider;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -416,6 +418,32 @@ abstract class Integrations_Base {
             'type'      => 'migration',
             'key'       => 'migration-' . sanitize_key( (string) ( $migration['id'] ?? '' ) ),
             'migration' => $migration,
+        ), $extra );
+    }
+
+
+    /**
+     * Build a delivery-confirmation block for a modal.
+     *
+     * Carries the provider's whole admin payload — webhook address, secret, the
+     * manual setup steps and the last events received — so the frontend renders
+     * the panel and drives the `hubgo/v1/webhooks/*` routes without knowing which
+     * carrier it is looking at.
+     *
+     * @since 3.4.0
+     * @param Abstract_Shipment_Provider $provider Shipment provider.
+     * @param array $extra Extra block attributes (`title`, `description`).
+     * @return array<string,mixed>
+     */
+    public static function modal_webhook_block( $provider, $extra = array() ) {
+        if ( ! $provider instanceof Abstract_Shipment_Provider ) {
+            return array();
+        }
+
+        return array_merge( array(
+            'type'    => 'webhook',
+            'key'     => 'webhook-' . sanitize_key( $provider->get_slug() ),
+            'webhook' => $provider->get_admin_payload(),
         ), $extra );
     }
 

@@ -24,7 +24,7 @@ class Default_Options {
      * Can be filtered via 'Hubgo/Admin/Default_Options' filter.
      *
      * @since 2.0.0
-     * @version 3.1.0
+     * @version 3.4.0
      * @return array Default options
      */
     public static function get_defaults() {
@@ -33,6 +33,8 @@ class Default_Options {
             'enable_auto_shipping_calculator'      => 'no',
             'enable_order_shipped_status'          => 'yes',
             'enable_order_tracking_admin_ui'       => 'yes',
+            'delivered_order_status'               => 'delivered-order',
+            'delivered_order_policy'               => 'all',
             'primary_main_color'                   => '#008aff',
             'hook_display_shipping_calculator'     => 'after_cart',
             'shipping_methods_display'             => 'table',
@@ -116,6 +118,8 @@ class Default_Options {
             'enable_melhor_envio_integration'      => 'no',
             'melhor_envio_sync_tracking'           => 'yes',
             'melhor_envio_mark_as_shipped'         => 'no',
+            'melhor_envio_mark_as_delivered'       => 'no',
+            'melhor_envio_client_secret'           => '',
             // Same story as Frenet below: the Melhor Envio plugin prints its own
             // simulator on the product page — see Integrations\Melhor_Envio.
             'melhor_envio_disable_simulator'       => 'yes',
@@ -123,11 +127,22 @@ class Default_Options {
             'enable_elementor_integration'         => 'no',
             'enable_frenet_integration'            => 'no',
             'frenet_sync_tracking'                 => 'yes',
+            'frenet_mark_as_delivered'             => 'no',
             // The Frenet plugin prints its own simulator on the product page,
             // which duplicates HubGo's calculator. Only applied while HubGo's
             // calculator is on — see Integrations\Frenet.
             'frenet_disable_simulator'             => 'yes',
             'frenet_tracking_url'                  => '',
+            // The Correios API fields are only read when no Correios plugin
+            // holds credentials — see Integrations\Correios_Api.
+            'enable_correios_integration'          => 'no',
+            'correios_mark_as_delivered'           => 'no',
+            'correios_sync_tracking'               => 'yes',
+            'correios_fetch_receipt'               => 'no',
+            'correios_api_username'                => '',
+            'correios_api_access_code'             => '',
+            'correios_api_posting_card'            => '',
+            'correios_api_environment'             => 'production',
             'enable_shipment_tracking_integration' => 'no',
             'shipment_tracking_show_items'         => 'yes',
             // Google Maps. Both sub-toggles default to "yes" so switching the

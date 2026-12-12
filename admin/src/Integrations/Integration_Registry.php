@@ -29,12 +29,14 @@ class Integration_Registry {
      * Constructor: boot all registered integrations.
      *
      * @since 3.0.0
+     * @version 3.4.0
      */
     public function __construct() {
         $classes = apply_filters( 'Hubgo/Integrations/Registered', array(
             Joinotify::class,
             Melhor_Envio::class,
             Frenet::class,
+            Correios::class,
             Woo_Shipment_Tracking::class,
             Google_Maps::class,
             Elementor::class,

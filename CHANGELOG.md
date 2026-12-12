@@ -8,8 +8,38 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 
 ## [Unreleased]
 
+### Added
+
+- New "Order delivered" status, with a bulk action, that orders move to when the carrier confirms the delivery.
+- New "Delivery confirmation" settings choose the status a delivered order moves to and whether an order with several parcels waits for all of them.
+- New "Order delivered" customer e-mail, sent when an order reaches the "Order delivered" status.
+- New Joinotify trigger "Order delivered", with the `{{ hubgo_delivered_date }}`, `{{ hubgo_delivery_receiver }}` and `{{ hubgo_delivery_source }}` placeholders.
+- New action `Hubgo/Delivery/Delivered`, fired once per order when it is delivered.
+- New action `Hubgo/Shipments/Event_Received`, fired for every carrier event matched to an order.
+- Carrier webhooks are received at `hubgo/v1/webhooks/<carrier>`, authenticated per carrier and processed in the background.
+- An hourly check asks the carriers about open orders whose delivery was not reported by webhook.
+- The integration settings show the webhook address, its secret, the setup steps, a "Check now" button and the latest events received.
+- New REST routes `hubgo/v1/webhooks/<carrier>/status`, `/secret`, `/register` and `hubgo/v1/shipments/poll`.
+- New filters `Hubgo/Shipments/Providers`, `Hubgo/Shipments/Poll_Query`, `Hubgo/Shipments/Poll_Statuses`, `Hubgo/Shipments/Poll_Interval` and `Hubgo/Shipments/Poll_Horizon_Days`.
+- Melhor Envio: optional delivery confirmation from the plugin's integrador events, the signed application webhook and an hourly check of labels bought with the token.
+- Frenet: optional delivery confirmation from the tracking webhook and an hourly check with the store token; a "Frenet delivered" status is recorded without a second status change.
+- New Correios integration: an hourly check of the Correios tracking API (SRO Rastro) confirms deliveries, reusing the credentials and codes of Correios for WooCommerce, Virtuaria Correios or Correios Automático.
+- Correios: codes saved by those plugins are copied into the HubGo tracking list without e-mailing the customer again.
+- Correios: when Correios Automático's own "Delivered" status is on, delivered orders move to it instead of HubGo's.
+- Correios: optionally fetches the electronic delivery receipt (AR Eletrônico) after a delivery, keeping who received the parcel and linking the receipt PDF on the order screen.
+- The order tracking box shows the delivery date, who confirmed it and who received the parcel, plus the latest carrier status of each code.
+- New filters `Hubgo/Correios/Credentials`, `Hubgo/Correios/Delivered_Events` and `Hubgo/Admin/Order_Tracking/Delivery_Links`.
+- New REST route `hubgo/v1/correios/receipt/<order_id>`.
+- New filters `Hubgo/Delivery/Target_Status`, `Hubgo/Delivery/Skipped_Statuses`, `Hubgo/Delivery/Foreign_Statuses`, `Hubgo/Delivery/Policy_Satisfied`, `Hubgo/Delivery/Resolve_Order`, `Hubgo/Delivery/Provider_Labels` and `Hubgo/Tracking/Find_Order_By_Code`.
+
+### Changed
+
+- The late-delivery alert no longer fires for an order the carrier already reported as delivered.
+
 ### Fixed
 
+- Melhor Envio: tracking codes written by the plugin's integrador mode are now imported and move the order to "Order shipped".
+- Frenet: the tracking code the plugin keeps in `_frenet_tracking_code` is now imported, including on orders saved before their shipping line existed.
 - The Portuguese (Portugal) translation now reads in European Portuguese — "encomenda", "rastreio", "estado", "guardar" — instead of the Brazilian wording it carried in 57 strings.
 - A failed request on a Portuguese (Portugal) store no longer reports itself as an invalid order.
 
