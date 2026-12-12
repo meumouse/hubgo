@@ -6,7 +6,7 @@
  * metabox id — nothing here leaks into the rest of wp-admin.
  *
  * @since 2.1.0
- * @version 3.0.0
+ * @version 3.4.0
  */
 #hubgo-order-tracking {
     --hubgo-primary: #008aff;
@@ -18,6 +18,26 @@
     --hubgo-border: #e2e8f0;
     --hubgo-surface: #f8fafc;
     --hubgo-danger: #e11d48;
+    --hubgo-raised: #fff;
+    --hubgo-input-text: #334155;
+}
+
+/*
+ * Dark scheme. Admin themes such as Flexify Dashboard put `.dark` on <html>
+ * and <body>; the box then takes the same dark greys the HubGo screens use.
+ * Only the tokens change — every rule below already reads them.
+ */
+.dark #hubgo-order-tracking {
+    --hubgo-primary-50: #0e2642;
+    --hubgo-primary-200: #0a437a;
+    --hubgo-primary-800: #66b2ff;
+    --hubgo-ink: #e6e9ef;
+    --hubgo-muted: #98a2b3;
+    --hubgo-border: #2b3648;
+    --hubgo-surface: #151e2d;
+    --hubgo-danger: #fb7185;
+    --hubgo-raised: #101828;
+    --hubgo-input-text: #d0d5dd;
 }
 
 #hubgo-order-tracking .inside {
@@ -32,7 +52,7 @@
     width: 100%;
     border-radius: 8px;
     border: 1px solid var(--hubgo-primary-200);
-    background: #fff;
+    background: var(--hubgo-raised);
     color: var(--hubgo-primary);
     font-weight: 600;
     min-height: 34px;
@@ -93,7 +113,7 @@
     border-radius: 8px;
     padding: 6px 10px;
     min-height: 32px;
-    color: #334155;
+    color: var(--hubgo-input-text);
     box-shadow: none;
     transition: border-color .15s ease, box-shadow .15s ease;
 }
@@ -128,7 +148,7 @@
     border: 1px solid var(--hubgo-border);
     border-radius: 8px;
     overflow: hidden;
-    background: #fff;
+    background: var(--hubgo-raised);
 }
 
 #hubgo-order-tracking .tracking-item:last-child {

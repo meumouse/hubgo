@@ -167,7 +167,7 @@ const viewKey = computed( () => `${ displayMode.value }:${ activeCategory.value 
                     class="inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
                     :class="chip.id === activeCategory
                         ? 'border-primary-200 bg-primary-50 text-primary-800'
-                        : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'"
+                        : 'border-slate-200 bg-panel text-slate-600 hover:border-slate-300 hover:bg-slate-50'"
                     :aria-pressed="chip.id === activeCategory"
                     @click="activeCategory = chip.id"
                 >
@@ -194,7 +194,7 @@ const viewKey = computed( () => `${ displayMode.value }:${ activeCategory.value 
             </div>
 
             <div
-                class="inline-flex shrink-0 items-center gap-1 self-start rounded-full border border-slate-200 bg-white p-1 lg:self-auto"
+                class="inline-flex shrink-0 items-center gap-1 self-start rounded-full border border-slate-200 bg-panel p-1 lg:self-auto"
                 role="group"
                 :aria-label="__( 'Display mode' )"
             >

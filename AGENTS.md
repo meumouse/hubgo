@@ -472,7 +472,16 @@ Use `__()` from `app/src/utils/i18n.js`, which proxies `window.wp.i18n` at call 
 - Tailwind `preflight` is **disabled** and every utility is scoped with `important: '.hubgo-app'`. Nothing may leak into wp-admin.
 - Teleported roots (modals, toasts, dropdowns rendered into `<body>`) must carry the `.hubgo-app` class.
 - Design tokens are CSS custom properties declared on `.hubgo-app` in `main.css`, never on `:root`.
-- Use the brand scale from `tailwind.config.js` (`primary-*`, `shell-*`, `ink`, `success`, `danger`, `warning`, `info`, `muted`) instead of raw hex values.
+- Use the brand scale from `tailwind.config.js` (`primary-*`, `shell-*`, `ink`, `panel`, `success`, `danger`, `warning`, `info`, `muted`) instead of raw hex values.
+
+**Dark scheme.** Admin themes such as Flexify Dashboard put a `.dark` class on `<html>` and `<body>`, and HubGo follows it with a token swap, not with `dark:` classes. Every themable colour in `tailwind.config.js` (`primary`, `shell`, `slate`, `rose`, `amber`, `emerald`, `sky`, `ink`, `panel`, `muted`) resolves to a `--hubgo-rgb-*` channel token that `main.css` declares on `.hubgo-app` and restates under `.dark .hubgo-app`. So a component written with the palette is dark-ready by construction. Four rules keep it that way:
+
+1. **Surfaces are `bg-panel`, never `bg-white`.** `white` stays white in both schemes because it is the text on fills (`bg-primary-700 text-white`); a toggle knob is the one surface that keeps `bg-white` on purpose.
+2. **No raw colours in templates or CSS.** An arbitrary `bg-[#…]` or a hex in `main.css` does not switch. Use a palette step, or add a token next to the others and restate it in the dark block.
+3. **Fixed colours are fills and the text on them:** `success`, `danger`, `warning`, `info`, `dark` (the text on `warning`), `primary` 400–700, `white`, `black`.
+4. **`dark:` is only for a step that plays two roles** — `primary-800` is text (it turns light) and the primary button's hover fill (it must not), so `BaseButton` adds `dark:hover:bg-primary-500`. The header logo swaps to `primary-white` the same way. Partner logos whose wordmark is near-black are recoloured by their fill in `main.css`.
+
+The unbundled `assets/admin/` CSS follows the same switch by restating its own tokens under `.dark #hubgo-order-tracking` / `.dark .hubgo-check-updates-status`.
 - Tailwind `content` also scans `admin/src/Views/**/*.php` — classes used in PHP-rendered markup are safe.
 
 **Control chrome lives in `main.css`, not in the components.** Height (`--hubgo-control-height`), padding, radius and border colour are declared once and applied both to bare inputs (through the `input`/`textarea`/`select` block that also beats wp-admin's `forms.css`) and to the `.hubgo-control` class, which any element acting as a control — the select trigger, the colour swatch, a shell wrapping an input plus a suffix — opts into. A control that needs an inner input renders it with `.hubgo-control__inner`, which strips the input's own chrome so the shell owns it. Do not re-declare border/radius/focus utilities on a field: that is how the fields drifted apart in the first place.

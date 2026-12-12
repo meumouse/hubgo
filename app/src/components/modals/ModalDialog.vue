@@ -137,7 +137,7 @@ onBeforeUnmount( () => {
             />
 
             <div
-                class="hubgo-modal__panel relative z-10 max-h-[calc(100dvh-4rem)] w-full overflow-y-auto rounded-lg border border-white/20 bg-white p-6 shadow-soft sm:max-h-[calc(100dvh-5rem)]"
+                class="hubgo-modal__panel relative z-10 max-h-[calc(100dvh-4rem)] w-full overflow-y-auto rounded-lg border border-white/20 bg-panel p-6 shadow-soft sm:max-h-[calc(100dvh-5rem)]"
                 :class="sizeClass"
                 role="dialog"
                 aria-modal="true"

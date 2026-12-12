@@ -33,7 +33,7 @@ function commit( value ) {
 </script>
 
 <template>
-    <div class="hubgo-control inline-flex w-40 items-stretch overflow-hidden bg-white">
+    <div class="hubgo-control inline-flex w-40 items-stretch overflow-hidden bg-panel">
         <input
             :id="inputId || undefined"
             :name="name"

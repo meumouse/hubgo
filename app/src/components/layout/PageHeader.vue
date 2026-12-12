@@ -12,6 +12,7 @@
  * - actions: right-aligned content (overrides the built-in action button).
  *
  * @since 3.0.0
+ * @version 3.4.0
  */
 import { __ } from '../../utils/i18n';
 import BaseButton from '../buttons/BaseButton.vue';
@@ -33,7 +34,9 @@ defineProps({
             <p class="text-xs font-semibold uppercase tracking-[0.22em] text-shell-500">{{ __( 'HubGo' ) }}</p>
 
             <div class="flex items-center gap-3">
-                <BrandMark size="md" variant="primary" />
+                <!-- The primary logo's dark half vanishes on a dark admin theme: swap lockups with the scheme. -->
+                <BrandMark class="dark:hidden" size="md" variant="primary" />
+                <BrandMark class="hidden dark:block" size="md" variant="primary-white" />
                 <h1 class="m-0 p-0 text-3xl font-semibold tracking-tight text-ink">{{ title }}</h1>
             </div>
 

@@ -3,11 +3,13 @@
  * BrandMark.vue
  *
  * Renders the HubGo logo, resolving the SVG source from a color variant
- * (primary, dark, white) and computing its pixel height from a size keyword or
- * an explicit number. The asset base path comes from the localized bootstrap
- * config so the logo resolves on sites installed in a subdirectory.
+ * (primary, dark, white, and primary-white for dark surfaces) and computing
+ * its pixel height from a size keyword or an explicit number. The asset base
+ * path comes from the localized bootstrap config so the logo resolves on sites
+ * installed in a subdirectory.
  *
  * @since 3.0.0
+ * @version 3.4.0
  */
 import { computed } from 'vue';
 import { __ } from '../../utils/i18n';
@@ -20,7 +22,7 @@ const props = defineProps({
     variant: {
         type: String,
         default: 'primary',
-        validator: ( value ) => [ 'white', 'dark', 'primary' ].includes( value ),
+        validator: ( value ) => [ 'white', 'dark', 'primary', 'primary-white' ].includes( value ),
     },
     basePath: { type: String, default: '' },
 });
@@ -29,6 +31,8 @@ const variants = {
     white: 'logo-hubgo-white.svg',
     dark: 'logo-hubgo-dark.svg',
     primary: 'logo-hubgo-primary.svg',
+    // The primary lockup with its #232323 half in white, for dark surfaces.
+    'primary-white': 'logo-hubgo-primary-white.svg',
 };
 
 const sizeMap = {

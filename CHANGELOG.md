@@ -31,6 +31,7 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 - New filters `Hubgo/Correios/Credentials`, `Hubgo/Correios/Delivered_Events` and `Hubgo/Admin/Order_Tracking/Delivery_Links`.
 - New REST route `hubgo/v1/correios/receipt/<order_id>`.
 - New filters `Hubgo/Delivery/Target_Status`, `Hubgo/Delivery/Skipped_Statuses`, `Hubgo/Delivery/Foreign_Statuses`, `Hubgo/Delivery/Policy_Satisfied`, `Hubgo/Delivery/Resolve_Order`, `Hubgo/Delivery/Provider_Labels` and `Hubgo/Tracking/Find_Order_By_Code`.
+- The HubGo admin screens, the order tracking box and the plugins-list update check follow the dark mode of Flexify Dashboard and other admin themes that add a `dark` class.
 
 ### Changed
 

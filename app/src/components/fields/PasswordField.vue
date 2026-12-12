@@ -26,7 +26,7 @@ const revealed = ref( false );
 </script>
 
 <template>
-    <div class="hubgo-control flex items-stretch overflow-hidden bg-white md:min-w-[330px]">
+    <div class="hubgo-control flex items-stretch overflow-hidden bg-panel md:min-w-[330px]">
         <input
             :id="inputId || undefined"
             :name="name"

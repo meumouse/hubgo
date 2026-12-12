@@ -293,7 +293,7 @@ onMounted( bootstrap );
                     {{ __( 'The licensing service is not configured on this installation. Please contact support.' ) }}
                 </div>
 
-                <section class="mt-8 rounded-[8px] bg-white shadow-[0_1px_0_rgba(0,0,0,0.02)] ring-1 ring-slate-100">
+                <section class="mt-8 rounded-[8px] bg-panel shadow-[0_1px_0_rgba(0,0,0,0.02)] ring-1 ring-slate-100">
                     <div class="px-6 py-10 lg:px-10 lg:py-12">
                         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                             <div>

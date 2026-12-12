@@ -133,7 +133,7 @@ function commitUnit( value ) {
 </script>
 
 <template>
-    <div class="hubgo-control inline-flex w-44 items-stretch overflow-hidden bg-white" :class="menuOpen ? 'is-focused' : ''">
+    <div class="hubgo-control inline-flex w-44 items-stretch overflow-hidden bg-panel" :class="menuOpen ? 'is-focused' : ''">
         <input
             :id="inputId || undefined"
             :name="name"

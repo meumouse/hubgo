@@ -239,7 +239,7 @@ onBeforeUnmount( () => {
             type="button"
             class="hubgo-control flex h-full w-full min-w-0 items-center justify-between gap-3 px-3.5 text-left text-[14px] text-slate-700"
             :class="[
-                disabled ? 'cursor-not-allowed bg-slate-50 text-slate-400' : 'cursor-pointer bg-white',
+                disabled ? 'cursor-not-allowed bg-slate-50 text-slate-400' : 'cursor-pointer bg-panel',
                 isOpen ? 'is-focused' : '',
             ]"
             :aria-expanded="isOpen"
@@ -288,7 +288,7 @@ onBeforeUnmount( () => {
                         v-if="isOpen"
                         :id="listboxId"
                         ref="dropdownEl"
-                        class="hubgo-select-dropdown fixed flex flex-col overflow-hidden rounded-[12px] border border-slate-200 bg-white shadow-[0_20px_45px_rgba(15,23,42,0.12)]"
+                        class="hubgo-select-dropdown fixed flex flex-col overflow-hidden rounded-[12px] border border-slate-200 bg-panel shadow-[0_20px_45px_rgba(15,23,42,0.12)]"
                         :style="dropdownStyle"
                     >
                     <div v-if="showSearch" class="shrink-0 border-b border-slate-100 p-2">

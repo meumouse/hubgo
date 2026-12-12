@@ -6,6 +6,7 @@
  * tokens: this text sits inside a core table, next to core copy.
  *
  * @since 3.0.0
+ * @version 3.4.0
  */
 .hubgo-check-updates.is-busy {
     pointer-events: none;
@@ -44,6 +45,22 @@
 
 .hubgo-check-updates-status.is-error {
     color: #b32d2e;
+}
+
+/*
+ * Dark scheme (the `.dark` class Flexify Dashboard and similar admin themes
+ * put on <body>): the lighter steps of the same notice palette.
+ */
+.dark .hubgo-check-updates-status.is-update {
+    color: #f0c33c;
+}
+
+.dark .hubgo-check-updates-status.is-uptodate {
+    color: #68de7c;
+}
+
+.dark .hubgo-check-updates-status.is-error {
+    color: #f86368;
 }
 
 .hubgo-check-updates-action {

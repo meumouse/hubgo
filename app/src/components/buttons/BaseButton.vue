@@ -43,15 +43,15 @@ const sizeClass = computed( () => ( {
 }[ props.size ] || 'px-5 py-3 text-[14px]' ) );
 
 const colorClass = computed( () => ( {
-    primary: 'bg-primary-700 text-white shadow-sm hover:bg-primary-800',
-    outline: 'bg-white text-primary-700 ring-1 ring-primary-200 hover:bg-primary-50',
-    white: 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50',
+    primary: 'bg-primary-700 text-white shadow-sm hover:bg-primary-800 dark:hover:bg-primary-500',
+    outline: 'bg-panel text-primary-700 ring-1 ring-primary-200 hover:bg-primary-50',
+    white: 'bg-panel text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50',
     ghost: 'bg-transparent text-ink hover:bg-slate-100',
     success: 'bg-success text-white hover:opacity-90',
     danger: 'bg-danger text-white hover:opacity-90',
     warning: 'bg-warning text-dark hover:opacity-90',
     info: 'bg-info text-white hover:opacity-90',
-}[ props.color ] || 'bg-primary-700 text-white shadow-sm hover:bg-primary-800' ) );
+}[ props.color ] || 'bg-primary-700 text-white shadow-sm hover:bg-primary-800 dark:hover:bg-primary-500' ) );
 
 const spinnerClass = computed( () => ( {
     sm: 'h-3.5 w-3.5',

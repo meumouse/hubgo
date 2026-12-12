@@ -19,7 +19,7 @@
 .hubgo-settings-page.wrap {
     margin: 0 20px 0 0;
     padding: 24px 0 0;
-    background-color: #f4f7fb;
+    background-color: rgb(var(--hubgo-rgb-shell-50));
     min-height: calc(100vh - 32px);
 }
 
@@ -29,31 +29,130 @@
 
 /* Design tokens. Declared on the app root (not :root) so wp-admin is untouched. */
 .hubgo-app {
+    /*
+     * Palette. Each colour is a channel token ("248 250 252") rather than a
+     * hex value: tailwind.config.js points every themable utility at one, so
+     * `bg-panel/90` keeps its opacity and the dark scheme below is a swap of
+     * these values instead of a `dark:` class on every component.
+     */
+/* primary */
+    --hubgo-rgb-primary-50: 230 242 255;
+    --hubgo-rgb-primary-100: 204 229 255;
+    --hubgo-rgb-primary-200: 153 204 255;
+    --hubgo-rgb-primary-300: 102 178 255;
+    --hubgo-rgb-primary-400: 51 160 255;
+    --hubgo-rgb-primary-500: 26 149 255;
+    --hubgo-rgb-primary-600: 10 143 255;
+    --hubgo-rgb-primary-700: 0 138 255;
+    --hubgo-rgb-primary-800: 0 105 194;
+    --hubgo-rgb-primary-900: 0 57 106;
+    --hubgo-rgb-primary-950: 0 34 63;
+    /* slate */
+    --hubgo-rgb-slate-50: 248 250 252;
+    --hubgo-rgb-slate-100: 241 245 249;
+    --hubgo-rgb-slate-200: 226 232 240;
+    --hubgo-rgb-slate-300: 203 213 225;
+    --hubgo-rgb-slate-400: 148 163 184;
+    --hubgo-rgb-slate-500: 100 116 139;
+    --hubgo-rgb-slate-600: 71 85 105;
+    --hubgo-rgb-slate-700: 51 65 85;
+    --hubgo-rgb-slate-800: 30 41 59;
+    --hubgo-rgb-slate-900: 15 23 42;
+    --hubgo-rgb-slate-950: 2 6 23;
+    /* rose */
+    --hubgo-rgb-rose-50: 255 241 242;
+    --hubgo-rgb-rose-100: 255 228 230;
+    --hubgo-rgb-rose-200: 254 205 211;
+    --hubgo-rgb-rose-300: 253 164 175;
+    --hubgo-rgb-rose-400: 251 113 133;
+    --hubgo-rgb-rose-500: 244 63 94;
+    --hubgo-rgb-rose-600: 225 29 72;
+    --hubgo-rgb-rose-700: 190 18 60;
+    --hubgo-rgb-rose-800: 159 18 57;
+    --hubgo-rgb-rose-900: 136 19 55;
+    --hubgo-rgb-rose-950: 76 5 25;
+    /* amber */
+    --hubgo-rgb-amber-50: 255 251 235;
+    --hubgo-rgb-amber-100: 254 243 199;
+    --hubgo-rgb-amber-200: 253 230 138;
+    --hubgo-rgb-amber-300: 252 211 77;
+    --hubgo-rgb-amber-400: 251 191 36;
+    --hubgo-rgb-amber-500: 245 158 11;
+    --hubgo-rgb-amber-600: 217 119 6;
+    --hubgo-rgb-amber-700: 180 83 9;
+    --hubgo-rgb-amber-800: 146 64 14;
+    --hubgo-rgb-amber-900: 120 53 15;
+    --hubgo-rgb-amber-950: 69 26 3;
+    /* emerald */
+    --hubgo-rgb-emerald-50: 236 253 245;
+    --hubgo-rgb-emerald-100: 209 250 229;
+    --hubgo-rgb-emerald-200: 167 243 208;
+    --hubgo-rgb-emerald-300: 110 231 183;
+    --hubgo-rgb-emerald-400: 52 211 153;
+    --hubgo-rgb-emerald-500: 16 185 129;
+    --hubgo-rgb-emerald-600: 5 150 105;
+    --hubgo-rgb-emerald-700: 4 120 87;
+    --hubgo-rgb-emerald-800: 6 95 70;
+    --hubgo-rgb-emerald-900: 6 78 59;
+    --hubgo-rgb-emerald-950: 2 44 34;
+    /* sky */
+    --hubgo-rgb-sky-50: 240 249 255;
+    --hubgo-rgb-sky-100: 224 242 254;
+    --hubgo-rgb-sky-200: 186 230 253;
+    --hubgo-rgb-sky-300: 125 211 252;
+    --hubgo-rgb-sky-400: 56 189 248;
+    --hubgo-rgb-sky-500: 14 165 233;
+    --hubgo-rgb-sky-600: 2 132 199;
+    --hubgo-rgb-sky-700: 3 105 161;
+    --hubgo-rgb-sky-800: 7 89 133;
+    --hubgo-rgb-sky-900: 12 74 110;
+    --hubgo-rgb-sky-950: 8 47 73;
+    /* shell */
+    --hubgo-rgb-shell-50: 244 247 251;
+    --hubgo-rgb-shell-100: 232 238 248;
+    --hubgo-rgb-shell-200: 205 220 241;
+    --hubgo-rgb-shell-300: 167 194 229;
+    --hubgo-rgb-shell-400: 122 161 209;
+    --hubgo-rgb-shell-500: 74 120 180;
+    --hubgo-rgb-shell-600: 50 85 138;
+    --hubgo-rgb-shell-700: 39 67 107;
+    --hubgo-rgb-shell-800: 31 54 86;
+    --hubgo-rgb-shell-900: 23 37 61;
+    /* single tokens */
+    --hubgo-rgb-ink: 16 32 51;
+    --hubgo-rgb-muted: 107 114 128;
+    --hubgo-rgb-panel: 255 255 255;
+
+    /*
+     * The same palette as ready-to-use colours, for CSS that reads a token by
+     * name (and for external bundles that already do). They resolve through
+     * the channels, so they follow the scheme too.
+     */
     --hubgo-primary: #008aff;
     --hubgo-primary-0: #ffffff;
-    --hubgo-primary-50: #e6f2ff;
-    --hubgo-primary-100: #cce5ff;
-    --hubgo-primary-200: #99ccff;
-    --hubgo-primary-300: #66b2ff;
-    --hubgo-primary-400: #33a0ff;
-    --hubgo-primary-500: #1a95ff;
-    --hubgo-primary-600: #0a8fff;
-    --hubgo-primary-700: #008aff;
-    --hubgo-primary-800: #0069c2;
-    --hubgo-primary-900: #00396a;
-    --hubgo-primary-950: #00223f;
-    --hubgo-shell-50: #f4f7fb;
-    --hubgo-shell-100: #e8eef8;
-    --hubgo-shell-200: #cddcf1;
-    --hubgo-shell-500: #4a78b4;
-    --hubgo-ink: #102033;
+    --hubgo-primary-50: rgb(var(--hubgo-rgb-primary-50));
+    --hubgo-primary-100: rgb(var(--hubgo-rgb-primary-100));
+    --hubgo-primary-200: rgb(var(--hubgo-rgb-primary-200));
+    --hubgo-primary-300: rgb(var(--hubgo-rgb-primary-300));
+    --hubgo-primary-400: rgb(var(--hubgo-rgb-primary-400));
+    --hubgo-primary-500: rgb(var(--hubgo-rgb-primary-500));
+    --hubgo-primary-600: rgb(var(--hubgo-rgb-primary-600));
+    --hubgo-primary-700: rgb(var(--hubgo-rgb-primary-700));
+    --hubgo-primary-800: rgb(var(--hubgo-rgb-primary-800));
+    --hubgo-primary-900: rgb(var(--hubgo-rgb-primary-900));
+    --hubgo-primary-950: rgb(var(--hubgo-rgb-primary-950));
+    --hubgo-shell-50: rgb(var(--hubgo-rgb-shell-50));
+    --hubgo-shell-100: rgb(var(--hubgo-rgb-shell-100));
+    --hubgo-shell-200: rgb(var(--hubgo-rgb-shell-200));
+    --hubgo-shell-500: rgb(var(--hubgo-rgb-shell-500));
+    --hubgo-ink: rgb(var(--hubgo-rgb-ink));
     --hubgo-success: #22c55e;
     --hubgo-danger: #ef4444;
     --hubgo-warning: #ffba08;
     --hubgo-info: #0ea5e9;
     --hubgo-dark: #232323;
-    --hubgo-panel: #ffffff;
-    --hubgo-muted: #6b7280;
+    --hubgo-panel: rgb(var(--hubgo-rgb-panel));
+    --hubgo-muted: rgb(var(--hubgo-rgb-muted));
 
     /*
      * Control chrome. Every field — input, textarea, select trigger, colour
@@ -68,6 +167,21 @@
     --hubgo-control-padding: 0.875rem;
     --hubgo-control-radius: 10px;
     --hubgo-control-border: #e6ebf2;
+    --hubgo-control-bg: rgb(var(--hubgo-rgb-panel));
+    --hubgo-control-text: rgb(var(--hubgo-rgb-slate-700));
+    --hubgo-control-placeholder: rgb(var(--hubgo-rgb-slate-400));
+
+    /*
+     * Chrome painted outside Tailwind: the section tabs, the skeletons. Each
+     * shade is a token so the dark scheme can restate it in one place.
+     */
+    --hubgo-tab-divider: #dbdee1;
+    --hubgo-tab-hover-bg: #d0dce9;
+    --hubgo-tab-hover-text: #495057;
+    --hubgo-skeleton-base: #dce5ef;
+    --hubgo-skeleton-shine: #eef3f8;
+    --hubgo-skeleton-content-base: #eee;
+    --hubgo-skeleton-content-shine: #ddd;
 
     /*
      * Motion. Every named transition below is built from these five values, so
@@ -92,6 +206,124 @@
     line-height: 1.5;
     box-sizing: border-box;
     -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Dark scheme.
+ *
+ * Admin themes signal it with a `.dark` class on <html> and <body> — Flexify
+ * Dashboard does, and keeps it in step with its colour toggle — so the switch
+ * is `.dark .hubgo-app` and nothing else. Body-level matching also reaches the
+ * roots teleported into <body> (modals, toasts, dropdowns), which carry
+ * `.hubgo-app` themselves.
+ *
+ * Only token values change here. The rule for picking them: a tint step
+ * (50–200) becomes a low-opacity wash of its hue over the panel, and a text
+ * step (600 and up) becomes the matching light step, so `bg-rose-50
+ * text-rose-700` stays a readable pair in both schemes. Primary 400–700 are
+ * the brand fill and stay put; 700 still reads 5:1 as text on the panel.
+ * Neutrals follow Flexify's own dark greys, so HubGo sits on the same surface
+ * as the screens around it.
+ */
+.dark .hubgo-app {
+    color-scheme: dark;
+
+    /* primary */
+    --hubgo-rgb-primary-50: 14 38 66;
+    --hubgo-rgb-primary-100: 13 47 83;
+    --hubgo-rgb-primary-200: 10 67 122;
+    --hubgo-rgb-primary-300: 7 87 158;
+    --hubgo-rgb-primary-400: 51 160 255;
+    --hubgo-rgb-primary-500: 26 149 255;
+    --hubgo-rgb-primary-600: 10 143 255;
+    --hubgo-rgb-primary-700: 0 138 255;
+    --hubgo-rgb-primary-800: 102 178 255;
+    --hubgo-rgb-primary-900: 153 204 255;
+    --hubgo-rgb-primary-950: 204 229 255;
+    /* slate */
+    --hubgo-rgb-slate-50: 21 30 45;
+    --hubgo-rgb-slate-100: 29 41 57;
+    --hubgo-rgb-slate-200: 43 54 72;
+    --hubgo-rgb-slate-300: 52 64 84;
+    --hubgo-rgb-slate-400: 122 134 153;
+    --hubgo-rgb-slate-500: 152 162 179;
+    --hubgo-rgb-slate-600: 180 188 200;
+    --hubgo-rgb-slate-700: 208 213 221;
+    --hubgo-rgb-slate-800: 228 231 236;
+    --hubgo-rgb-slate-900: 242 244 247;
+    --hubgo-rgb-slate-950: 2 6 23;
+    /* rose */
+    --hubgo-rgb-rose-50: 43 29 46;
+    --hubgo-rgb-rose-100: 62 32 51;
+    --hubgo-rgb-rose-200: 103 39 61;
+    --hubgo-rgb-rose-300: 141 45 70;
+    --hubgo-rgb-rose-400: 251 113 133;
+    --hubgo-rgb-rose-500: 244 63 94;
+    --hubgo-rgb-rose-600: 251 113 133;
+    --hubgo-rgb-rose-700: 253 164 175;
+    --hubgo-rgb-rose-800: 254 205 211;
+    --hubgo-rgb-rose-900: 255 228 230;
+    --hubgo-rgb-rose-950: 255 241 242;
+    /* amber */
+    --hubgo-rgb-amber-50: 43 40 37;
+    --hubgo-rgb-amber-100: 62 51 34;
+    --hubgo-rgb-amber-200: 103 75 29;
+    --hubgo-rgb-amber-300: 142 98 24;
+    --hubgo-rgb-amber-400: 251 191 36;
+    --hubgo-rgb-amber-500: 245 158 11;
+    --hubgo-rgb-amber-600: 251 191 36;
+    --hubgo-rgb-amber-700: 252 211 77;
+    --hubgo-rgb-amber-800: 253 230 138;
+    --hubgo-rgb-amber-900: 254 243 199;
+    --hubgo-rgb-amber-950: 255 251 235;
+    /* emerald */
+    --hubgo-rgb-emerald-50: 16 43 51;
+    --hubgo-rgb-emerald-100: 16 56 58;
+    --hubgo-rgb-emerald-200: 16 85 74;
+    --hubgo-rgb-emerald-300: 16 113 89;
+    --hubgo-rgb-emerald-400: 52 211 153;
+    --hubgo-rgb-emerald-500: 16 185 129;
+    --hubgo-rgb-emerald-600: 52 211 153;
+    --hubgo-rgb-emerald-700: 110 231 183;
+    --hubgo-rgb-emerald-800: 167 243 208;
+    --hubgo-rgb-emerald-900: 209 250 229;
+    --hubgo-rgb-emerald-950: 236 253 245;
+    /* sky */
+    --hubgo-rgb-sky-50: 16 41 63;
+    --hubgo-rgb-sky-100: 16 52 79;
+    --hubgo-rgb-sky-200: 15 78 113;
+    --hubgo-rgb-sky-300: 15 102 146;
+    --hubgo-rgb-sky-400: 56 189 248;
+    --hubgo-rgb-sky-500: 14 165 233;
+    --hubgo-rgb-sky-600: 56 189 248;
+    --hubgo-rgb-sky-700: 125 211 252;
+    --hubgo-rgb-sky-800: 186 230 253;
+    --hubgo-rgb-sky-900: 224 242 254;
+    --hubgo-rgb-sky-950: 240 249 255;
+    /* shell */
+    --hubgo-rgb-shell-50: 12 17 29;
+    --hubgo-rgb-shell-100: 29 41 57;
+    --hubgo-rgb-shell-200: 43 54 72;
+    --hubgo-rgb-shell-300: 52 64 84;
+    --hubgo-rgb-shell-400: 74 120 180;
+    --hubgo-rgb-shell-500: 122 161 209;
+    --hubgo-rgb-shell-600: 167 194 229;
+    --hubgo-rgb-shell-700: 205 220 241;
+    --hubgo-rgb-shell-800: 232 238 248;
+    --hubgo-rgb-shell-900: 244 247 251;
+    /* single tokens */
+    --hubgo-rgb-ink: 230 233 239;
+    --hubgo-rgb-muted: 152 162 179;
+    --hubgo-rgb-panel: 16 24 40;
+
+    --hubgo-control-border: #2b3648;
+    --hubgo-tab-divider: #344054;
+    --hubgo-tab-hover-bg: #2b3648;
+    --hubgo-tab-hover-text: #e4e7ec;
+    --hubgo-skeleton-base: #1d2939;
+    --hubgo-skeleton-shine: #2b3648;
+    --hubgo-skeleton-content-base: #1d2939;
+    --hubgo-skeleton-content-shine: #2b3648;
 }
 
 .hubgo-app *,
@@ -135,8 +367,8 @@
 .hubgo-app select {
     border: 2px solid var(--hubgo-control-border) !important;
     border-radius: var(--hubgo-control-radius) !important;
-    background-color: #ffffff !important;
-    color: #334155 !important;
+    background-color: var(--hubgo-control-bg) !important;
+    color: var(--hubgo-control-text) !important;
     box-shadow: none !important;
     outline: none !important;
     min-height: var(--hubgo-control-height);
@@ -151,7 +383,7 @@
 
 .hubgo-app input::placeholder,
 .hubgo-app textarea::placeholder {
-    color: #94a3b8 !important;
+    color: var(--hubgo-control-placeholder) !important;
     opacity: 1 !important;
 }
 
@@ -223,7 +455,7 @@
     min-height: 0;
     border: 0 !important;
     border-radius: 999px !important;
-    background: #e2e8f0 !important;
+    background: rgb(var(--hubgo-rgb-slate-200)) !important;
 }
 
 .hubgo-app input[type='range'].hubgo-range::-webkit-slider-thumb {
@@ -231,7 +463,7 @@
     appearance: none;
     width: 18px;
     height: 18px;
-    border: 2px solid #ffffff;
+    border: 2px solid rgb(var(--hubgo-rgb-panel));
     border-radius: 999px;
     background: var(--hubgo-primary-700);
     box-shadow: 0 1px 3px rgba(16, 32, 51, 0.25);
@@ -241,7 +473,7 @@
 .hubgo-app input[type='range'].hubgo-range::-moz-range-thumb {
     width: 18px;
     height: 18px;
-    border: 2px solid #ffffff;
+    border: 2px solid rgb(var(--hubgo-rgb-panel));
     border-radius: 999px;
     background: var(--hubgo-primary-700);
     box-shadow: 0 1px 3px rgba(16, 32, 51, 0.25);
@@ -266,11 +498,31 @@
     outline: none !important;
 }
 
+/*
+ * Integration logos on the dark panel. Three partner wordmarks are drawn in a
+ * deep navy that all but vanishes there (Frenet's is 1.1:1), so the dark scheme
+ * redraws those fills — and only those — in the light ink, the way a brand's
+ * negative logo would. The symbols keep their colours: they are gradients and
+ * tints that read on both surfaces.
+ *
+ * Keyed on the artwork's own colours (assets/admin/img/*.svg): re-exporting a
+ * logo in another shade means updating its line here. Correios writes the fill
+ * in a `style` attribute, which only `!important` outranks.
+ */
+.dark .hubgo-app svg [fill='#0C005A' i],
+.dark .hubgo-app svg [fill='#00519D' i] {
+    fill: rgb(var(--hubgo-rgb-ink));
+}
+
+.dark .hubgo-app svg [style*='fill:#00416b' i] {
+    fill: rgb(var(--hubgo-rgb-ink)) !important;
+}
+
 /* Section tab icons follow the active/inactive state of their button. */
 .hubgo-app nav .hubgo-tab-icon svg {
     width: 100%;
     height: 100%;
-    fill: #475569;
+    fill: rgb(var(--hubgo-rgb-slate-600));
 }
 
 .hubgo-app nav button.active .hubgo-tab-icon svg {
@@ -284,14 +536,14 @@
  * made the segmented control smear on each switch.
  */
 .hubgo-app nav button.hubgo-tab {
-    border-left: 1px solid #dbdee1;
+    border-left: 1px solid var(--hubgo-tab-divider);
     transition: background-color var(--hubgo-motion-fast) ease-in-out,
                 color var(--hubgo-motion-fast) ease-in-out;
 }
 
 .hubgo-app nav button.hubgo-tab:hover:not(.active) {
-    color: #495057;
-    background-color: #d0dce9;
+    color: var(--hubgo-tab-hover-text);
+    background-color: var(--hubgo-tab-hover-bg);
 }
 
 .hubgo-app nav button.hubgo-tab:first-child {
@@ -493,7 +745,7 @@
     position: relative;
     overflow: hidden;
     border-radius: 8px;
-    background: linear-gradient(90deg, #dce5ef 0%, #eef3f8 50%, #dce5ef 100%);
+    background: linear-gradient(90deg, var(--hubgo-skeleton-base) 0%, var(--hubgo-skeleton-shine) 50%, var(--hubgo-skeleton-base) 100%);
     background-size: 200% 100%;
     animation: hubgo-skeleton-wave 1.5s ease-in-out infinite;
 }
@@ -507,7 +759,7 @@
     overflow: hidden;
     border-radius: 8px;
     position: relative;
-    background: linear-gradient(to right, #eee 2%, #ddd 18%, #eee 33%);
+    background: linear-gradient(to right, var(--hubgo-skeleton-content-base, #eee) 2%, var(--hubgo-skeleton-content-shine, #ddd) 18%, var(--hubgo-skeleton-content-base, #eee) 33%);
     background-size: 1300px;
     animation: hubgo-skeleton-animation 1.7s linear infinite forwards;
 }

@@ -21,11 +21,11 @@ defineProps({
             </div>
         </header>
 
-        <div class="mt-10 flex w-fit gap-0.5 rounded-[8px] bg-[#e7edf5] p-0.5">
+        <div class="mt-10 flex w-fit gap-0.5 rounded-[8px] bg-shell-100 p-0.5">
             <div v-for="index in tabs" :key="index" class="hubgo-skeleton h-[62px] w-[165px] rounded-[8px]" />
         </div>
 
-        <section class="mt-8 rounded-[8px] bg-white shadow-[0_1px_0_rgba(0,0,0,0.02)] ring-1 ring-slate-100">
+        <section class="mt-8 rounded-[8px] bg-panel shadow-[0_1px_0_rgba(0,0,0,0.02)] ring-1 ring-slate-100">
             <div class="space-y-8 px-10 py-12">
                 <div
                     v-for="index in rows"

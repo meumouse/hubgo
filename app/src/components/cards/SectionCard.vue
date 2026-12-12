@@ -12,7 +12,7 @@ defineProps({
 </script>
 
 <template>
-    <section class="rounded-lg border border-slate-200 bg-white/90 p-5 shadow-soft backdrop-blur">
+    <section class="rounded-lg border border-slate-200 bg-panel/90 p-5 shadow-soft backdrop-blur">
         <div class="mb-4 flex items-start justify-between gap-4">
             <div>
                 <p v-if="eyebrow" class="m-0 text-xs font-semibold uppercase tracking-[0.2em] text-shell-500">

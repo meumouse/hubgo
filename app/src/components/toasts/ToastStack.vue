@@ -80,7 +80,7 @@ function progressClass( tone ) {
                 <article
                     v-for="toast in toasts"
                     :key="toast.id"
-                    class="pointer-events-auto overflow-hidden rounded-lg border border-transparent bg-white shadow-[0_0.275rem_1.25rem_rgba(11,15,25,0.08),0_0.25rem_0.5625rem_rgba(11,15,25,0.04)]"
+                    class="pointer-events-auto overflow-hidden rounded-lg border border-transparent bg-panel shadow-[0_0.275rem_1.25rem_rgba(11,15,25,0.08),0_0.25rem_0.5625rem_rgba(11,15,25,0.04)]"
                 >
                     <header class="flex items-center border-0 px-4 py-2 font-bold" :class="headerClass( toast.tone )">
                         <component

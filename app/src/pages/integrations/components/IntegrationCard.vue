@@ -50,7 +50,7 @@ const enabledProxy = computed( {
 </script>
 
 <template>
-    <div class="flex h-full flex-col rounded-[8px] bg-white ring-1 ring-slate-200">
+    <div class="flex h-full flex-col rounded-[8px] bg-panel ring-1 ring-slate-200">
         <div class="flex min-h-[140px] items-center justify-center border-b border-slate-100 px-6 py-8">
             <!--
                 The box is 80px tall but up to 200px wide so horizontal

@@ -178,7 +178,7 @@ onBeforeUnmount( () => {
                         ref="menuEl"
                         role="listbox"
                         :aria-labelledby="`${ uid }-button`"
-                        class="m-0 list-none overflow-hidden rounded-[10px] border border-slate-200 bg-white p-1.5 shadow-[0_20px_45px_rgba(15,23,42,0.12)]"
+                        class="m-0 list-none overflow-hidden rounded-[10px] border border-slate-200 bg-panel p-1.5 shadow-[0_20px_45px_rgba(15,23,42,0.12)]"
                         :style="menuStyle"
                     >
                         <li

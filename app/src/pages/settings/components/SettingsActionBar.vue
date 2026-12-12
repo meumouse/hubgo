@@ -22,7 +22,7 @@ const buttonTitle = computed( () => ( props.saving ? __( 'Saving…' ) : __( 'Sa
 </script>
 
 <template>
-    <div class="sticky inset-x-0 bottom-0 z-[1059] flex flex-wrap items-center gap-4 border-t border-black/10 bg-white/80 px-10 py-6 backdrop-blur-[5px]">
+    <div class="sticky inset-x-0 bottom-0 z-[1059] flex flex-wrap items-center gap-4 border-t border-slate-200 bg-panel/80 px-10 py-6 backdrop-blur-[5px]">
         <BaseButton
             :title="buttonTitle"
             :icon="Save"

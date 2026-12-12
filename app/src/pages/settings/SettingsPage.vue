@@ -233,7 +233,7 @@ onMounted( bootstrap );
                     @select="activeSectionId = $event"
                 />
 
-                <section class="mt-8 rounded-[8px] bg-white shadow-[0_1px_0_rgba(0,0,0,0.02)] ring-1 ring-slate-100">
+                <section class="mt-8 rounded-[8px] bg-panel shadow-[0_1px_0_rgba(0,0,0,0.02)] ring-1 ring-slate-100">
                     <!--
                         Keyed on the section id so switching tabs is a swap, not a
                         re-render in place: without the key Vue patches the same

@@ -20,7 +20,7 @@ defineEmits([ 'select' ]);
 </script>
 
 <template>
-    <nav class="mt-10 flex w-fit max-w-full flex-wrap overflow-hidden rounded-[8px] bg-[#e7edf5] p-0.5">
+    <nav class="mt-10 flex w-fit max-w-full flex-wrap overflow-hidden rounded-[8px] bg-shell-100 p-0.5">
         <button
             v-for="section in sections"
             :key="section.id"
