@@ -276,18 +276,12 @@ class Woo_Shipment_Tracking extends Integrations_Base {
 
 
     /**
-     * WooCommerce brand mark.
+     * Inline brand icon for the card.
      *
      * @since 3.0.0
      * @return string
      */
     private function get_icon_svg() {
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WooCommerce Shipment Tracking">'
-            . '<rect x="2" y="2" width="60" height="60" rx="14" fill="#7f54b3"/>'
-            . '<path d="M14 38V26a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="#ffffff"/>'
-            . '<path d="M36 30h6.6a2 2 0 0 1 1.7.95L48 37v3h-12z" fill="#ffffff" opacity=".7"/>'
-            . '<circle cx="22" cy="42" r="4" fill="#ffffff"/>'
-            . '<circle cx="42" cy="42" r="4" fill="#ffffff"/>'
-            . '</svg>';
+        return self::get_brand_svg( 'woo-shipment-tracking-logo.svg', __( 'WooCommerce Shipment Tracking', 'hubgo' ) );
     }
 }
