@@ -127,6 +127,7 @@ class Default_Options {
             'enable_elementor_integration'         => 'no',
             'enable_frenet_integration'            => 'no',
             'frenet_sync_tracking'                 => 'yes',
+            'frenet_mark_as_delivered'             => 'no',
             // The Frenet plugin prints its own simulator on the product page,
             // which duplicates HubGo's calculator. Only applied while HubGo's
             // calculator is on — see Integrations\Frenet.
