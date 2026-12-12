@@ -21,11 +21,10 @@ defined('ABSPATH') || exit;
  *    batches, copying the data into HubGo's own meta. Migrated orders stop
  *    being bridged, so nothing is ever shown twice.
  *
- * Unlike the other integrations this card declares no plugin dependency: the
- * data outlives the plugin, and a store that already deactivated Shipment
- * Tracking must still be able to migrate. To avoid advertising a migration
- * nobody needs, the card is only registered when the plugin is active or when
- * it left something behind — see {@see self::is_relevant()}.
+ * Unlike the other integrations this card declares no plugin dependency and is
+ * always listed: the data outlives the plugin, so a store that already
+ * deactivated Shipment Tracking must still find the card and be able to
+ * migrate. With nothing to migrate, the modal says so instead of hiding it.
  *
  * @since 3.0.0
  * @package MeuMouse\Hubgo\Integrations
@@ -68,15 +67,6 @@ class Woo_Shipment_Tracking extends Integrations_Base {
         'shipment-tracking/shipment-tracking.php',
     );
 
-    /**
-     * Option Shipment Tracking writes on install and never removes, used as a
-     * cheap "this store had the plugin" signal before touching the database.
-     *
-     * @since 3.0.0
-     * @var string
-     */
-    const SOURCE_VERSION_OPTION = 'woocommerce_shipment_tracking_version';
-
 
     /**
      * Constructor.
@@ -102,10 +92,6 @@ class Woo_Shipment_Tracking extends Integrations_Base {
      * @return array
      */
     public function add_integration_item( $integrations ) {
-        if ( ! self::is_relevant() ) {
-            return $integrations;
-        }
-
         $integrations[ self::CARD_SLUG ] = array(
             'title'       => __( 'WooCommerce Shipment Tracking', 'hubgo' ),
             'description' => __( 'Displays Shipment Tracking codes inside HubGo and migrates the order data into native tracking.', 'hubgo' ),
@@ -215,30 +201,6 @@ class Woo_Shipment_Tracking extends Integrations_Base {
         }
 
         return $items;
-    }
-
-
-    /**
-     * Whether the card has any reason to be listed on this store.
-     *
-     * @since 3.0.0
-     * @return bool
-     */
-    public static function is_relevant() {
-        if ( self::is_plugin_active() ) {
-            return true;
-        }
-
-        // The plugin is gone, but it may have left order data behind. The
-        // option lookup is autoloaded and free; the migration count is not, so
-        // it only runs for stores that once had the plugin installed.
-        if ( false === get_option( self::SOURCE_VERSION_OPTION, false ) ) {
-            return false;
-        }
-
-        $migration = Migration_Registry::get( Woo_Shipment_Tracking_Migration::MIGRATION_ID );
-
-        return null !== $migration && $migration->is_available();
     }
 
 
