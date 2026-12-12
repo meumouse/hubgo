@@ -6,11 +6,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "x-domain: hubgo\n"
 
-#: admin/src/Admin/Settings/Registry.php:231
+#: admin/src/Admin/Settings/Registry.php:247
 msgid "\"Delivery\" header"
 msgstr "\"Entrega\" encabezado"
 
-#: admin/src/Admin/Settings/Registry.php:223
+#: admin/src/Admin/Settings/Registry.php:239
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:264
 msgid "\"I do not know my postcode\" link"
 msgstr "\"No sé mi código postal\" enlace"
@@ -19,11 +19,11 @@ msgstr "\"No sé mi código postal\" enlace"
 msgid "\"Order shipped\" status"
 msgstr "\"Pedido enviado\" estado"
 
-#: admin/src/Admin/Settings/Registry.php:232
+#: admin/src/Admin/Settings/Registry.php:248
 msgid "\"Price\" header"
 msgstr "\"Precio\" encabezado"
 
-#: admin/src/Admin/Default_Options.php:47
+#: admin/src/Admin/Default_Options.php:49
 msgid ""
 "*This result is only an estimate for this product. The final amount is the "
 "one calculated for the whole cart."
@@ -39,35 +39,49 @@ msgstr "%1$d código(s) importado(s)."
 msgid "%1$d of %2$d order(s) processed."
 msgstr "%1$d de %2$d pedido(s) procesado(s)."
 
+#: admin/src/API/Routes/Shipments_Poll.php:54
+msgid "%1$d order(s) checked, %2$d delivered."
+msgstr "%1$d pedido(s) comprobado(s), %2$d entregado(s)."
+
 #: admin/src/Core/Delivery_Estimate.php:366
 msgid "%s business day"
 msgid_plural "%s business days"
 msgstr[0] "%s día hábil"
 
-#: admin/src/Core/Order_Status.php:357
+#: admin/src/Core/Order_Status.php:552
+msgid "%s order changed to \"Order delivered\"."
+msgid_plural "%s orders changed to \"Order delivered\"."
+msgstr[0] "%s pedido cambiado a \"Pedido entregado\"."
+msgstr[1] "%s pedidos cambiados a \"Pedido entregado\"."
+
+#: admin/src/Core/Order_Status.php:459
 msgid "%s order changed to \"Order shipped\"."
 msgid_plural "%s orders changed to \"Order shipped\"."
 msgstr[0] "%s pedido cambiado a \"Pedido enviado\"."
 
-#: admin/src/Integrations/Joinotify.php:1177
+#: admin/src/Integrations/Joinotify.php:1247
 msgid "123 Flower Street - Curitiba/PR - Brazil (postcode: 80000-000)"
 msgstr "123 Flower Street - Curitiba/PR - Brasil (código postal: 80000-000)"
 
-#: admin/src/Integrations/Joinotify.php:1189
+#: admin/src/Integrations/Joinotify.php:1259
 msgid "450 Daisy Street - Curitiba/PR - Brazil (postcode: 80000-100)"
 msgstr "450 Daisy Street - Curitiba/PR - Brasil (código postal: 80000-100)"
 
-#: admin/src/Integrations/Joinotify.php:1165
+#: admin/src/Integrations/Joinotify.php:1235
 msgid "450 Daisy Street, Curitiba, PR 80000-100, Brazil"
 msgstr "450 Daisy Street, Curitiba, PR 80000-100, Brasil"
 
-#: admin/src/Admin/Settings/Registry.php:260
+#: admin/src/Admin/Settings/Registry.php:276
 msgid "About"
 msgstr "Acerca de"
 
-#: admin/src/Admin/Settings/Registry.php:116
+#: admin/src/Admin/Settings/Registry.php:132
 msgid "Accent color used on links, icons and the selected option."
 msgstr "Color de acento utilizado en enlaces, iconos y la opción seleccionada."
+
+#: admin/src/Integrations/Correios.php:157
+msgid "Access code"
+msgstr "Código de acceso"
 
 #: app/src/pages/license/LicensePage.vue:373
 msgid "Account status"
@@ -91,7 +105,7 @@ msgstr "Activar licencia"
 msgid "Activate the license to unlock the HubGo Pro features."
 msgstr "Activa la licencia para desbloquear las funciones Pro de HubGo."
 
-#: admin/src/Core/Plugin.php:415
+#: admin/src/Core/Plugin.php:425
 msgid "Activate WooCommerce"
 msgstr "Activar WooCommerce"
 
@@ -120,7 +134,7 @@ msgstr "Activaciones"
 msgid "Active"
 msgstr "Activo"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:122
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:131
 #: admin/src/Integrations/Flexify_Dashboard.php:263
 msgid "Add tracking code"
 msgstr "Añadir código de seguimiento"
@@ -129,7 +143,7 @@ msgstr "Añadir código de seguimiento"
 msgid "Address"
 msgstr "Dirección"
 
-#: admin/src/Admin/Settings/Registry.php:184
+#: admin/src/Admin/Settings/Registry.php:200
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:445
 msgid "Address box background"
 msgstr "Fondo del cuadro de dirección"
@@ -145,7 +159,7 @@ msgstr "La búsqueda de direcciones está desactivada."
 msgid "Address lookup is not configured."
 msgstr "La búsqueda de direcciones no está configurada."
 
-#: admin/src/Integrations/Frenet.php:258
+#: admin/src/Integrations/Frenet.php:285
 msgid ""
 "Address used in the tracking link. Use %1$s where the code should go, and "
 "%2$s for the carrier."
@@ -153,7 +167,7 @@ msgstr ""
 "Dirección usada en el enlace de seguimiento. Usa %1$s donde debe ir el "
 "código y %2$s para el transportista."
 
-#: admin/src/Integrations/Melhor_Envio.php:295
+#: admin/src/Integrations/Melhor_Envio.php:333
 msgid "Address used in the tracking link. Use %1$s where the code should go."
 msgstr ""
 "Dirección utilizada en el enlace de seguimiento. Usa %1$s donde debería ir "
@@ -179,11 +193,11 @@ msgstr ""
 "Añade el calculador de envíos como un widget de Elementor, con su propio "
 "color, espaciado y controles de tipografía."
 
-#: admin/src/Admin/Settings/Registry.php:64
+#: admin/src/Admin/Settings/Registry.php:80
 msgid "After the add to cart button"
 msgstr "Después del botón añadir al carrito"
 
-#: admin/src/Admin/Settings/Registry.php:66
+#: admin/src/Admin/Settings/Registry.php:82
 msgid "After the product meta"
 msgstr "Después de los metadatos del producto"
 
@@ -191,11 +205,19 @@ msgstr "Después de los metadatos del producto"
 msgid "All"
 msgstr "Todo"
 
-#: admin/src/Admin/Settings/Registry.php:106
+#: admin/src/Integrations/Correios.php:232
+msgid "API credentials in use: %1$s (%2$s)."
+msgstr "Credenciales de la API en uso: %1$s (%2$s)."
+
+#: admin/src/Admin/Settings/Registry.php:122
 msgid "Appearance"
 msgstr "Apariencia"
 
-#: admin/src/Admin/Settings/Registry.php:89
+#: admin/src/Integrations/Melhor_Envio.php:327
+msgid "Application client secret"
+msgstr "Client secret de la aplicación"
+
+#: admin/src/Admin/Settings/Registry.php:105
 msgid "Apply the postcode at the checkout"
 msgstr "Aplica el código postal en el checkout"
 
@@ -211,6 +233,15 @@ msgstr "Llega gratis"
 msgid "Arrives free by %s"
 msgstr "Llega gratis el %s"
 
+#: admin/src/Integrations/Frenet_Shipments.php:144
+msgid ""
+"Ask Frenet support (suporte@frenet.com.br) to turn on the \"Atualização de "
+"Tracking\" webhook for your account, pointing to the webhook address above."
+msgstr ""
+"Pide al soporte de Frenet (suporte@frenet.com.br) que active el webhook "
+"\"Atualização de Tracking\" en tu cuenta, apuntando a la dirección de "
+"webhook de arriba."
+
 #: admin/src/Core/Providers_Registry.php:189
 msgid "Australia"
 msgstr "Australia"
@@ -219,7 +250,7 @@ msgstr "Australia"
 msgid "Austria"
 msgstr "Austria"
 
-#: admin/src/Admin/Settings/Registry.php:79
+#: admin/src/Admin/Settings/Registry.php:95
 msgid "Automatic"
 msgstr "Automático"
 
@@ -227,7 +258,7 @@ msgstr "Automático"
 msgid "Automatic calculation"
 msgstr "Cálculo automático"
 
-#: admin/src/Admin/Settings/Registry.php:270
+#: admin/src/Admin/Settings/Registry.php:286
 msgid "Automatic updates"
 msgstr "Actualizaciones automáticas"
 
@@ -235,16 +266,21 @@ msgstr "Actualizaciones automáticas"
 msgid "Automatic updates and license synchronization"
 msgstr "Actualizaciones automáticas y sincronización de licencia"
 
-#: admin/src/Admin/Settings/Registry.php:186
+#: admin/src/Core/Shipments/Shipment_Event.php:199
+#: app/src/components/modals/IntegrationWebhookBlock.vue:36
+msgid "Awaiting pickup"
+msgstr "Pendiente de recogida"
+
+#: admin/src/Admin/Settings/Registry.php:202
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:453
 msgid "Backdrop blur"
 msgstr "Desenfoque de fondo"
 
-#: admin/src/Admin/Settings/Registry.php:130
-#: admin/src/Admin/Settings/Registry.php:141
-#: admin/src/Admin/Settings/Registry.php:151
-#: admin/src/Admin/Settings/Registry.php:162
-#: admin/src/Admin/Settings/Registry.php:183
+#: admin/src/Admin/Settings/Registry.php:146
+#: admin/src/Admin/Settings/Registry.php:157
+#: admin/src/Admin/Settings/Registry.php:167
+#: admin/src/Admin/Settings/Registry.php:178
+#: admin/src/Admin/Settings/Registry.php:199
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:299
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:352
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:372
@@ -253,22 +289,22 @@ msgstr "Desenfoque de fondo"
 msgid "Background color"
 msgstr "Color de fondo"
 
-#: admin/src/Admin/Settings/Registry.php:163
+#: admin/src/Admin/Settings/Registry.php:179
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:394
 msgid "Background color (hover)"
 msgstr "Color de fondo (hover)"
 
-#: admin/src/Admin/Settings/Registry.php:242
+#: admin/src/Admin/Settings/Registry.php:258
 msgid "Badge before the threshold"
 msgstr "Insignia antes del umbral"
 
-#: admin/src/Admin/Settings/Registry.php:240
+#: admin/src/Admin/Settings/Registry.php:256
 msgid "Badge displayed at the top of the card. Leave both empty to hide it."
 msgstr ""
 "Insignia mostrada en la parte superior de la tarjeta. Deja ambos vacíos "
 "para ocultarla."
 
-#: admin/src/Admin/Settings/Registry.php:243
+#: admin/src/Admin/Settings/Registry.php:259
 msgid "Badge once reached"
 msgstr "Insignia una vez alcanzado"
 
@@ -276,11 +312,11 @@ msgstr "Insignia una vez alcanzado"
 msgid "Base quantity"
 msgstr "Cantidad base"
 
-#: admin/src/Admin/Settings/Registry.php:119
+#: admin/src/Admin/Settings/Registry.php:135
 msgid "Base text size of the calculator."
 msgstr "Tamaño de texto base de la calculadora."
 
-#: admin/src/Admin/Settings/Registry.php:65
+#: admin/src/Admin/Settings/Registry.php:81
 msgid "Before the add to cart button"
 msgstr "Antes del botón añadir al carrito"
 
@@ -288,7 +324,7 @@ msgstr "Antes del botón añadir al carrito"
 msgid "Belgium"
 msgstr "Bélgica"
 
-#: admin/src/Integrations/Joinotify.php:265
+#: admin/src/Integrations/Joinotify.php:270
 msgid ""
 "Besides this switch, the \"HubGo\" card must also be enabled on the "
 "Joinotify Applications tab."
@@ -296,9 +332,9 @@ msgstr ""
 "Además de este interruptor, la tarjeta \"HubGo\" también debe estar "
 "habilitada en la pestaña de Aplicaciones de Joinotify."
 
-#: admin/src/Admin/Settings/Registry.php:131
-#: admin/src/Admin/Settings/Registry.php:152
-#: admin/src/Admin/Settings/Registry.php:173
+#: admin/src/Admin/Settings/Registry.php:147
+#: admin/src/Admin/Settings/Registry.php:168
+#: admin/src/Admin/Settings/Registry.php:189
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:300
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:373
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:415
@@ -316,7 +352,7 @@ msgstr ""
 "cada código postal resuelto durante un mes y limitando cuántos nuevos busca "
 "por día."
 
-#: admin/src/Admin/Settings/Registry.php:128
+#: admin/src/Admin/Settings/Registry.php:144
 msgid "Box that wraps the whole calculator."
 msgstr "Caja que envuelve toda la calculadora."
 
@@ -328,7 +364,7 @@ msgstr "Brasil"
 msgid "Bring the tracking codes already registered in Shipment Tracking into HubGo."
 msgstr "Trae los códigos de seguimiento ya registrados en Shipment Tracking a HubGo."
 
-#: admin/src/Integrations/Melhor_Envio.php:280
+#: admin/src/Integrations/Melhor_Envio.php:308
 msgid ""
 "Brings the tracking code generated in Melhor Envio into the order as soon "
 "as the label is paid."
@@ -340,7 +376,7 @@ msgstr ""
 msgid "Bundle"
 msgstr "Paquete"
 
-#: admin/src/Admin/Settings/Registry.php:70
+#: admin/src/Admin/Settings/Registry.php:86
 msgid ""
 "Business days added to the carrier estimate before showing the delivery "
 "date."
@@ -348,15 +384,15 @@ msgstr ""
 "Días hábiles añadidos a la estimación del transportista antes de mostrar la "
 "fecha de entrega."
 
-#: admin/src/Integrations/Joinotify.php:504
+#: admin/src/Integrations/Joinotify.php:520
 msgid "Business days promised"
 msgstr "Días hábiles prometidos"
 
-#: admin/src/Integrations/Joinotify.php:854
+#: admin/src/Integrations/Joinotify.php:892
 msgid "Business days promised at the checkout"
 msgstr "Días hábiles prometidos en el checkout"
 
-#: admin/src/Admin/Settings/Registry.php:222
+#: admin/src/Admin/Settings/Registry.php:238
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:262
 msgid "Button text"
 msgstr "Texto del botón"
@@ -370,7 +406,7 @@ msgstr "Comprar una licencia"
 msgid "By %s"
 msgstr "Por %s"
 
-#: admin/src/Admin/Default_Options.php:44
+#: admin/src/Admin/Default_Options.php:46
 #: app/src/storefront/components/ShippingCalculator.vue:220
 #: app/src/storefront/components/ShippingOptionsModal.vue:102
 msgid "Calculate"
@@ -380,12 +416,12 @@ msgstr "Calcular"
 msgid "Calculate automatically"
 msgstr "Calcular automáticamente"
 
-#: admin/src/Admin/Settings/Registry.php:159
+#: admin/src/Admin/Settings/Registry.php:175
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:389
 msgid "Calculate button"
 msgstr "Botón de calcular"
 
-#: admin/src/Admin/Default_Options.php:52
+#: admin/src/Admin/Default_Options.php:54
 msgid "Calculate shipping and delivery time"
 msgstr "Calcular el envío y el tiempo de entrega"
 
@@ -403,8 +439,8 @@ msgstr "Calculando la entrega para %s…"
 msgid "Calculating delivery options…"
 msgstr "Calculando opciones de entrega…"
 
-#: admin/src/Admin/Settings/Registry.php:60
-#: admin/src/Admin/Settings/Registry.php:216
+#: admin/src/Admin/Settings/Registry.php:76
+#: admin/src/Admin/Settings/Registry.php:232
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:138
 msgid "Calculator"
 msgstr "Calculadora"
@@ -417,33 +453,38 @@ msgstr "Canadá"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: admin/src/Admin/Settings/Registry.php:219
+#: admin/src/Core/Shipments/Shipment_Event.php:203
+#: app/src/components/modals/IntegrationWebhookBlock.vue:40
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#: admin/src/Admin/Settings/Registry.php:235
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:259
 msgid "Card title"
 msgstr "Título de la tarjeta"
 
 #: admin/src/Integrations/Flexify_Dashboard.php:268
-#: admin/src/Integrations/Joinotify.php:492
+#: admin/src/Integrations/Joinotify.php:508
 #: templates/email/hubgo-tracking-info.php:15
 msgid "Carrier"
 msgstr "Transportista"
 
 #: admin/src/Integrations/Flexify_Dashboard.php:274
-#: admin/src/Integrations/Joinotify.php:829
+#: admin/src/Integrations/Joinotify.php:867
 msgid "Carrier name"
 msgstr "Nombre del transportista"
 
-#: admin/src/Core/Tracking_Manager.php:461
+#: admin/src/Core/Tracking_Manager.php:584
 msgid "Carrier not set"
 msgstr "Transportista no establecido"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:127
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:146
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:136
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:155
 #: templates/email/plain/hubgo-tracking-info.php:16
 msgid "Carrier:"
 msgstr "Transportista:"
 
-#: admin/src/Admin/Settings/Registry.php:86
+#: admin/src/Admin/Settings/Registry.php:102
 msgid ""
 "Carries the delivery option the customer picked on the product page into "
 "the checkout."
@@ -451,13 +492,18 @@ msgstr ""
 "Lleva la opción de entrega que el cliente eligió en la página del producto "
 "al proceso de pago."
 
-#: admin/src/Core/Order_Status.php:292
-#: admin/src/Core/Order_Status.php:297
+#: admin/src/Core/Order_Status.php:483
+#: admin/src/Core/Order_Status.php:488
+msgid "Change status to Order delivered"
+msgstr "Cambiar estado a Pedido entregado"
+
+#: admin/src/Core/Order_Status.php:394
+#: admin/src/Core/Order_Status.php:399
 msgid "Change status to Order shipped"
 msgstr "Cambiar estado a Pedido enviado"
 
-#: admin/src/Core/Plugin.php:600
-#: admin/src/Core/Plugin.php:611
+#: admin/src/Core/Plugin.php:610
+#: admin/src/Core/Plugin.php:621
 msgid "Cheating, huh?"
 msgstr "¿Trampa, eh?"
 
@@ -469,13 +515,17 @@ msgstr "Comprobar si hay nuevos pedidos"
 msgid "Check for updates"
 msgstr "Comprobar actualizaciones"
 
+#: app/src/components/modals/IntegrationWebhookBlock.vue:188
+msgid "Check now"
+msgstr "Comprobar ahora"
+
 #: app/src/pages/license/LicensePage.vue:92
 msgid "Check the current status of your license and update it whenever necessary."
 msgstr ""
 "Verifica el estado actual de tu licencia y actualízala siempre que sea "
 "necesario."
 
-#: admin/src/Admin/Default_Options.php:43
+#: admin/src/Admin/Default_Options.php:45
 msgid "Check the delivery time and price"
 msgstr "Verifica el tiempo de entrega y el precio"
 
@@ -483,7 +533,7 @@ msgstr "Verifica el tiempo de entrega y el precio"
 msgid "Checking for updates…"
 msgstr "Comprobando actualizaciones…"
 
-#: admin/src/Admin/Settings/Registry.php:252
+#: admin/src/Admin/Settings/Registry.php:268
 msgid "Choice confirmation"
 msgstr "Confirmación de elección"
 
@@ -491,11 +541,11 @@ msgstr "Confirmación de elección"
 msgid "Choose another address"
 msgstr "Elegir otra dirección"
 
-#: admin/src/Admin/Settings/Registry.php:253
+#: admin/src/Admin/Settings/Registry.php:269
 msgid "Clear link"
 msgstr "Limpiar enlace"
 
-#: admin/src/Admin/Default_Options.php:59
+#: admin/src/Admin/Default_Options.php:61
 msgid "Clear preference"
 msgstr "Limpiar preferencia"
 
@@ -503,9 +553,24 @@ msgstr "Limpiar preferencia"
 msgid "Clear the category filter to change the display mode."
 msgstr "Limpia el filtro de categoría para cambiar el modo de visualización."
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:169
+#: admin/src/Integrations/Melhor_Envio_Shipments.php:224
+msgid "Click \"Novo webhook\", paste the webhook address above and save."
+msgstr ""
+"Haz clic en \"Novo webhook\", pega la dirección de webhook de arriba y "
+"guarda."
+
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:178
 msgid "Click here to track your parcel"
 msgstr "Haz clic aquí para rastrear tu paquete"
+
+#: admin/src/Integrations/Melhor_Envio.php:328
+msgid ""
+"Client Secret of the Melhor Envio application the webhook is registered on. "
+"Used to check that each webhook really comes from Melhor Envio."
+msgstr ""
+"Client Secret de la aplicación de Melhor Envio en la que está registrado el "
+"webhook. Sirve para comprobar que cada webhook viene realmente de Melhor "
+"Envio."
 
 #: app/src/components/modals/ModalDialog.vue:135
 #: app/src/components/modals/ModalDialog.vue:157
@@ -522,19 +587,23 @@ msgstr "Código"
 msgid "Code:"
 msgstr "Código:"
 
-#: admin/src/Admin/Settings/Registry.php:118
+#: admin/src/Integrations/Correios.php:218
+msgid "Codes are read from %s and from the HubGo tracking list."
+msgstr "Los códigos se leen de %s y de la lista de seguimiento de HubGo."
+
+#: admin/src/Admin/Settings/Registry.php:134
 msgid "Color of the descriptions and notes."
 msgstr "Color de las descripciones y notas."
 
-#: admin/src/Admin/Settings/Registry.php:117
+#: admin/src/Admin/Settings/Registry.php:133
 msgid "Color of the titles and the amounts."
 msgstr "Color de los títulos y las cantidades."
 
-#: admin/src/Admin/Settings/Registry.php:107
+#: admin/src/Admin/Settings/Registry.php:123
 msgid "Colors and layout of the shipping table displayed in the store."
 msgstr "Colores y diseño de la tabla de envíos mostrada en la tienda."
 
-#: admin/src/Admin/Settings/Registry.php:113
+#: admin/src/Admin/Settings/Registry.php:129
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:316
 msgid "Colors and typography"
 msgstr "Colores y tipografía"
@@ -543,7 +612,11 @@ msgstr "Colores y tipografía"
 msgid "Coming soon"
 msgstr "Próximamente"
 
-#: admin/src/Integrations/Integrations_Base.php:355
+#: admin/src/Admin/Settings/Registry.php:65
+msgid "Completed"
+msgstr "Completado"
+
+#: admin/src/Integrations/Integrations_Base.php:357
 #: app/src/pages/integrations/components/IntegrationCard.vue:39
 msgid "Configure"
 msgstr "Configurar"
@@ -551,6 +624,20 @@ msgstr "Configurar"
 #: app/src/components/modals/ConfirmDialog.vue:15
 msgid "Confirm"
 msgstr "Confirmar"
+
+#: admin/src/Integrations/Correios.php:128
+msgid ""
+"Confirm deliveries with the Correios tracking API, using the credentials of "
+"your Correios plugin or your own."
+msgstr ""
+"Confirma entregas con la API de seguimiento de Correios, usando las "
+"credenciales de tu plugin de Correios o las tuyas propias."
+
+#: admin/src/Integrations/Correios.php:137
+#: admin/src/Integrations/Frenet.php:274
+#: admin/src/Integrations/Melhor_Envio.php:322
+msgid "Confirm the delivery"
+msgstr "Confirmar la entrega"
 
 #: app/src/components/modals/ConfirmDialog.vue:27
 msgid "Confirmation"
@@ -564,10 +651,22 @@ msgstr ""
 "Conecta HubGo a otros plugins y servicios de logística. Si necesitas ayuda, "
 "visita nuestro"
 
-#: admin/src/Admin/Settings/Registry.php:127
+#: admin/src/Admin/Settings/Registry.php:143
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:295
 msgid "Container"
 msgstr "Contenedor"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:70
+msgid "Copied to the clipboard."
+msgstr "Copiado al portapapeles."
+
+#: admin/src/Integrations/Correios.php:148
+msgid ""
+"Copies the codes your Correios plugin saves into the HubGo tracking list, "
+"without sending the customer a second e-mail."
+msgstr ""
+"Copia los códigos que guarda tu plugin de Correios a la lista de "
+"seguimiento de HubGo, sin enviar un segundo e-mail al cliente."
 
 #: admin/src/Core/Woo_Shipment_Tracking_Migration.php:93
 msgid ""
@@ -578,12 +677,25 @@ msgstr ""
 "seguimiento de HubGo. Los datos originales se mantienen, por lo que no se "
 "pierde nada si necesitas revertir."
 
-#: admin/src/Admin/Settings/Registry.php:132
-#: admin/src/Admin/Settings/Registry.php:143
-#: admin/src/Admin/Settings/Registry.php:153
-#: admin/src/Admin/Settings/Registry.php:165
-#: admin/src/Admin/Settings/Registry.php:175
-#: admin/src/Admin/Settings/Registry.php:185
+#: app/src/components/modals/IntegrationWebhookBlock.vue:225
+#: app/src/components/modals/IntegrationWebhookBlock.vue:240
+msgid "Copy"
+msgstr "Copiar"
+
+#: admin/src/Integrations/Melhor_Envio_Shipments.php:225
+msgid ""
+"Copy the application Client Secret into the \"Application client secret\" "
+"field below and save the HubGo settings."
+msgstr ""
+"Copia el Client Secret de la aplicación en el campo \"Client secret de la "
+"aplicación\" de abajo y guarda los ajustes de HubGo."
+
+#: admin/src/Admin/Settings/Registry.php:148
+#: admin/src/Admin/Settings/Registry.php:159
+#: admin/src/Admin/Settings/Registry.php:169
+#: admin/src/Admin/Settings/Registry.php:181
+#: admin/src/Admin/Settings/Registry.php:191
+#: admin/src/Admin/Settings/Registry.php:201
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:301
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:354
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:374
@@ -592,6 +704,23 @@ msgstr ""
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:446
 msgid "Corner radius"
 msgstr "Radio de esquina"
+
+#: admin/src/Integrations/Correios.php:127
+#: admin/src/Integrations/Correios.php:176
+msgid "Correios"
+msgstr "Correios"
+
+#: admin/src/Integrations/Correios.php:152
+msgid "Correios API user"
+msgstr "Usuario de la API de Correios"
+
+#: admin/src/Integrations/Correios.php:262
+msgid "Correios delivery receipt (PDF)"
+msgstr "Acuse de entrega de Correios (PDF)"
+
+#: admin/src/Integrations/Correios_Receipt.php:256
+msgid "Correios delivery receipt: received by %1$s on %2$s."
+msgstr "Acuse de entrega de Correios: recibido por %1$s el %2$s."
 
 #: admin/src/API/Routes/License_Activate.php:50
 msgid "Could not activate this license."
@@ -611,6 +740,10 @@ msgstr "No se pudo comprobar si hay actualizaciones. Por favor, inténtalo de nu
 #: app/src/pages/license/LicensePage.vue:232
 msgid "Could not complete the operation."
 msgstr "No se pudo completar la operación."
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:72
+msgid "Could not copy. Select the text and copy it by hand."
+msgstr "No se pudo copiar. Selecciona el texto y cópialo a mano."
 
 #: app/src/pages/integrations/IntegrationsPage.vue:188
 msgid "Could not install the plugin."
@@ -678,7 +811,7 @@ msgstr ""
 msgid "Could not search addresses."
 msgstr "No se pudieron buscar direcciones."
 
-#: admin/src/Integrations/Joinotify.php:1151
+#: admin/src/Integrations/Joinotify.php:1221
 msgid "Coupon codes used on the order, separated by commas (WooCommerce)"
 msgstr "Códigos de cupón usados en el pedido, separados por comas (WooCommerce)"
 
@@ -692,36 +825,36 @@ msgstr ""
 "(New)\" para la búsqueda de direcciones, y \"Geocoding API\" para la "
 "dirección de destino mostrada en la cotización."
 
-#: admin/src/Integrations/Joinotify.php:1126
+#: admin/src/Integrations/Joinotify.php:1196
 msgid "Credit card"
 msgstr "Tarjeta de crédito"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:129
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:138
 #: admin/src/Integrations/Flexify_Dashboard.php:327
 msgid "Custom carrier"
 msgstr "Transportista personalizado"
 
-#: admin/src/Integrations/Joinotify.php:994
+#: admin/src/Integrations/Joinotify.php:1064
 msgid "Customer billing e-mail (WooCommerce)"
 msgstr "Correo electrónico de facturación del cliente (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:970
+#: admin/src/Integrations/Joinotify.php:1040
 msgid "Customer billing first name (WooCommerce)"
 msgstr "Nombre de pila de facturación del cliente (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:982
+#: admin/src/Integrations/Joinotify.php:1052
 msgid "Customer billing last name (WooCommerce)"
 msgstr "Apellido de facturación del cliente (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:541
+#: admin/src/Integrations/Joinotify.php:557
 msgid "Customer e-mail"
 msgstr "Correo electrónico del cliente"
 
-#: admin/src/Integrations/Joinotify.php:1175
+#: admin/src/Integrations/Joinotify.php:1245
 msgid "Customer full billing address (WooCommerce)"
 msgstr "Dirección completa de facturación del cliente (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:1187
+#: admin/src/Integrations/Joinotify.php:1257
 msgid "Customer full shipping address (WooCommerce)"
 msgstr "Dirección completa de envío del cliente (WooCommerce)"
 
@@ -729,7 +862,7 @@ msgstr "Dirección completa de envío del cliente (WooCommerce)"
 msgid "Czech Republic"
 msgstr "República Checa"
 
-#: admin/src/Admin/Settings/Registry.php:283
+#: admin/src/Admin/Settings/Registry.php:299
 msgid "Danger zone"
 msgstr "Zona de peligro"
 
@@ -737,7 +870,11 @@ msgstr "Zona de peligro"
 msgid "Data migration"
 msgstr "Migración de datos"
 
-#: admin/src/Integrations/Joinotify.php:1059
+#: admin/src/Integrations/Joinotify.php:926
+msgid "Date the carrier delivered the order"
+msgstr "Fecha en que el transportista entregó el pedido"
+
+#: admin/src/Integrations/Joinotify.php:1129
 msgid "Date the order was placed (WooCommerce)"
 msgstr "Fecha en que se realizó el pedido (WooCommerce)"
 
@@ -745,12 +882,12 @@ msgstr "Fecha en que se realizó el pedido (WooCommerce)"
 msgid "day %s"
 msgstr "día %s"
 
-#: admin/src/Admin/Settings/Registry.php:74
-#: admin/src/Admin/Settings/Registry.php:98
+#: admin/src/Admin/Settings/Registry.php:90
+#: admin/src/Admin/Settings/Registry.php:114
 msgid "days"
 msgstr "días"
 
-#: admin/src/Integrations/Joinotify.php:508
+#: admin/src/Integrations/Joinotify.php:524
 msgid "Days late"
 msgstr "Días de retraso"
 
@@ -762,7 +899,7 @@ msgstr "Desactivar licencia"
 msgid "Deactivate the license on this site?"
 msgstr "¿Desactivar la licencia en este sitio?"
 
-#: admin/src/Admin/Settings/Registry.php:272
+#: admin/src/Admin/Settings/Registry.php:288
 msgid "Debug mode"
 msgstr "Modo de depuración"
 
@@ -770,36 +907,91 @@ msgstr "Modo de depuración"
 msgid "default"
 msgstr "predeterminado"
 
+#: admin/src/Core/Shipments/Shipment_Event.php:200
+#: app/src/components/modals/IntegrationWebhookBlock.vue:37
+msgid "Delivered"
+msgstr "Entregado"
+
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:335
+msgid "Delivered on %1$s · %2$s"
+msgstr "Entregado el %1$s · %2$s"
+
+#: templates/emails/hubgo-delivered-order.php:25
+#: templates/emails/plain/hubgo-delivered-order.php:23
+msgid "Delivered on %s."
+msgstr "Entregado el %s."
+
 #: admin/src/Core/Delivery_Estimate.php:361
 msgid "Delivered today"
 msgstr "Entregado hoy"
 
-#: admin/src/Admin/Default_Options.php:45
+#: admin/src/Admin/Settings/Registry.php:69
+msgid "Delivered when every parcel arrives"
+msgstr "Entregado cuando lleguen todos los bultos"
+
+#: admin/src/Admin/Settings/Registry.php:70
+msgid "Delivered when the first parcel arrives"
+msgstr "Entregado cuando llegue el primer bulto"
+
+#: admin/src/Admin/Default_Options.php:47
 msgid "Delivery"
 msgstr "Entrega"
 
-#: admin/src/Integrations/Joinotify.php:450
-#: admin/src/Integrations/Joinotify.php:844
-#: admin/src/Integrations/Joinotify.php:1562
+#: admin/src/Admin/Settings/Registry.php:60
+#: admin/src/Integrations/Correios.php:182
+#: admin/src/Integrations/Frenet.php:299
+#: admin/src/Integrations/Melhor_Envio.php:351
+#: app/src/components/modals/IntegrationWebhookBlock.vue:177
+msgid "Delivery confirmation"
+msgstr "Confirmación de entrega"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:211
+msgid ""
+"Delivery confirmation is off for this integration. Turn it on below and "
+"save."
+msgstr ""
+"La confirmación de entrega está desactivada en esta integración. Actívala "
+"abajo y guarda."
+
+#: admin/src/Core/Delivery_Service.php:469
+msgid "Delivery confirmed by %1$s for tracking code %2$s."
+msgstr "Entrega confirmada por %1$s para el código de seguimiento %2$s."
+
+#: admin/src/Core/Delivery_Service.php:471
+msgid "Delivery confirmed by %s."
+msgstr "Entrega confirmada por %s."
+
+#: admin/src/Integrations/Joinotify.php:458
+#: admin/src/Integrations/Joinotify.php:882
+#: admin/src/Integrations/Joinotify.php:1632
 msgid "Delivery date promised at the checkout"
 msgstr "Fecha de entrega prometida en el checkout"
 
-#: admin/src/Integrations/Joinotify.php:458
-#: admin/src/Integrations/Joinotify.php:1591
+#: admin/src/Integrations/Joinotify.php:466
+#: admin/src/Integrations/Joinotify.php:1661
 msgid "Delivery is late"
 msgstr "La entrega está retrasada"
 
-#: admin/src/Admin/Settings/Registry.php:170
+#: admin/src/Admin/Settings/Registry.php:186
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:410
 #: app/src/storefront/components/ShippingOptionsModal.vue:87
 msgid "Delivery options"
 msgstr "Opciones de entrega"
 
+#: admin/src/Core/Shipments/Shipment_Event.php:202
+#: app/src/components/modals/IntegrationWebhookBlock.vue:39
+msgid "Delivery problem"
+msgstr "Problema en la entrega"
+
+#: admin/src/Integrations/Correios_Receipt.php:143
+msgid "Delivery receipt of %1$s unavailable: %2$s"
+msgstr "Acuse de entrega de %1$s no disponible: %2$s"
+
 #: app/src/storefront/components/ShippingCalculator.vue:121
 msgid "Delivery via %s"
 msgstr "Entrega a través de %s"
 
-#: admin/src/Admin/Settings/Registry.php:180
+#: admin/src/Admin/Settings/Registry.php:196
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:432
 msgid "Details window"
 msgstr "Ventana de detalles"
@@ -813,7 +1005,7 @@ msgstr "Deshabilitado"
 msgid "Display mode"
 msgstr "Modo de visualización"
 
-#: admin/src/Admin/Settings/Registry.php:63
+#: admin/src/Admin/Settings/Registry.php:79
 msgid "Display position"
 msgstr "Posición de visualización"
 
@@ -821,11 +1013,11 @@ msgstr "Posición de visualización"
 msgid "Display Shipment Tracking codes"
 msgstr "Mostrar códigos de seguimiento de envíos"
 
-#: admin/src/Admin/Settings/Registry.php:252
+#: admin/src/Admin/Settings/Registry.php:268
 msgid "Displayed after the customer picks an option."
 msgstr "Se muestra después de que el cliente elige una opción."
 
-#: admin/src/Admin/Settings/Registry.php:251
+#: admin/src/Admin/Settings/Registry.php:267
 msgid "Displayed below the delivery methods."
 msgstr "Se muestra debajo de los métodos de entrega."
 
@@ -833,11 +1025,11 @@ msgstr "Se muestra debajo de los métodos de entrega."
 msgid "Displayed elements"
 msgstr "Elementos mostrados"
 
-#: admin/src/Admin/Settings/Registry.php:243
+#: admin/src/Admin/Settings/Registry.php:259
 msgid "Displayed when the product already qualifies for free shipping."
 msgstr "Se muestra cuando el producto ya califica para envío gratuito."
 
-#: admin/src/Admin/Settings/Registry.php:271
+#: admin/src/Admin/Settings/Registry.php:287
 msgid "Displays notifications when a new version is available."
 msgstr "Muestra notificaciones cuando hay una nueva versión disponible."
 
@@ -857,11 +1049,15 @@ msgstr "Muestra el calculador de envíos en la página del producto."
 msgid "Displays the tracking code metabox on the order screen."
 msgstr "Muestra el metabox del código de seguimiento en la pantalla del pedido."
 
-#: admin/src/Integrations/Joinotify.php:984
+#: admin/src/Admin/Settings/Registry.php:66
+msgid "Do not change the status"
+msgstr "No cambiar el estado"
+
+#: admin/src/Integrations/Joinotify.php:1054
 msgid "Doe"
 msgstr "Doe"
 
-#: admin/src/Integrations/Integrations_Base.php:74
+#: admin/src/Integrations/Integrations_Base.php:76
 msgid "E-commerce"
 msgstr "Comercio electrónico"
 
@@ -870,7 +1066,7 @@ msgstr "Comercio electrónico"
 msgid "Elementor"
 msgstr "Elementor"
 
-#: admin/src/Admin/Settings/Registry.php:67
+#: admin/src/Admin/Settings/Registry.php:83
 msgid "Elementor widget only"
 msgstr "Solo widget de Elementor"
 
@@ -909,9 +1105,13 @@ msgstr "Introduce el código de seguimiento."
 msgid "Enter your license key to unlock the Pro features."
 msgstr "Introduce tu clave de licencia para desbloquear las funciones Pro."
 
-#: admin/src/Admin/Default_Options.php:48
+#: admin/src/Admin/Default_Options.php:50
 msgid "Enter your postcode"
 msgstr "Introduce tu código postal"
+
+#: admin/src/Integrations/Correios.php:167
+msgid "Environment"
+msgstr "Entorno"
 
 #: app/src/pages/integrations/IntegrationsPage.vue:147
 #: app/src/pages/integrations/IntegrationsPage.vue:188
@@ -929,6 +1129,14 @@ msgstr "Error al guardar las integraciones."
 msgid "Error saving the settings."
 msgstr "Error al guardar la configuración."
 
+#: admin/src/Integrations/Correios.php:138
+msgid ""
+"Every hour, asks the Correios about the open orders and moves the delivered "
+"ones to the delivered status chosen in the HubGo settings."
+msgstr ""
+"Cada hora consulta a Correios por los pedidos abiertos y pasa los "
+"entregados al estado de entrega elegido en los ajustes de HubGo."
+
 #: app/src/pages/settings/components/cards/DangerZone.vue:40
 msgid ""
 "Every HubGo option goes back to its original value. Order tracking codes "
@@ -945,11 +1153,11 @@ msgstr ""
 "Cada pedido ha sido migrado. Ahora puedes desactivar el plugin de "
 "Seguimiento de Envíos."
 
-#: admin/src/Admin/Settings/Registry.php:210
+#: admin/src/Admin/Settings/Registry.php:226
 msgid "Every text displayed by the calculator and by the shipping table."
 msgstr "Cada texto mostrado por la calculadora y por la tabla de envíos."
 
-#: admin/src/Integrations/Joinotify.php:928
+#: admin/src/Integrations/Joinotify.php:998
 msgid ""
 "Every tracking code on the order, one per line (carrier, code and link). It "
 "can also be used as the source of a loop action."
@@ -957,11 +1165,11 @@ msgstr ""
 "Cada código de seguimiento en el pedido, uno por línea (transportista, "
 "código y enlace). También se puede usar como fuente de una acción de bucle."
 
-#: admin/src/Integrations/Joinotify.php:938
+#: admin/src/Integrations/Joinotify.php:1008
 msgid "Every tracking code on the order, separated by commas"
 msgstr "Todos los códigos de seguimiento del pedido, separados por comas"
 
-#: admin/src/Integrations/Joinotify.php:948
+#: admin/src/Integrations/Joinotify.php:1018
 msgid ""
 "Every tracking link on the order, one per line. It can also be used as the "
 "source of a loop action."
@@ -969,7 +1177,7 @@ msgstr ""
 "Todos los enlaces de seguimiento del pedido, uno por línea. También puede "
 "usarse como origen de una acción de bucle."
 
-#: admin/src/Admin/Settings/Registry.php:221
+#: admin/src/Admin/Settings/Registry.php:237
 msgid "Example text inside the postcode field."
 msgstr "Texto de ejemplo dentro del campo de código postal."
 
@@ -985,8 +1193,8 @@ msgstr "Caducado"
 msgid "Expires on"
 msgstr "Caduca el"
 
-#: admin/src/Integrations/Joinotify.php:831
-#: admin/src/Integrations/Joinotify.php:868
+#: admin/src/Integrations/Joinotify.php:869
+#: admin/src/Integrations/Joinotify.php:906
 msgid "Express Delivery"
 msgstr "Entrega Exprés"
 
@@ -994,11 +1202,15 @@ msgstr "Entrega Exprés"
 msgid "Features"
 msgstr "Funciones"
 
-#: admin/src/Admin/Settings/Registry.php:221
+#: admin/src/Integrations/Correios.php:142
+msgid "Fetch the delivery receipt"
+msgstr "Obtener el acuse de entrega"
+
+#: admin/src/Admin/Settings/Registry.php:237
 msgid "Field placeholder"
 msgstr "Marcador de posición del campo"
 
-#: admin/src/Admin/Settings/Registry.php:89
+#: admin/src/Admin/Settings/Registry.php:105
 msgid ""
 "Fills in the shipping postcode when the customer has not entered an address "
 "yet."
@@ -1018,7 +1230,7 @@ msgstr "Encontrar código postal por dirección"
 msgid "Finland"
 msgstr "Finlandia"
 
-#: admin/src/Integrations/Joinotify.php:459
+#: admin/src/Integrations/Joinotify.php:467
 msgid ""
 "Fired once a day for each shipped order whose promised delivery date has "
 "passed."
@@ -1026,7 +1238,15 @@ msgstr ""
 "Se activa una vez al día por cada pedido enviado cuya fecha de entrega "
 "prometida ha pasado."
 
-#: admin/src/Integrations/Joinotify.php:443
+#: admin/src/Integrations/Joinotify.php:475
+msgid ""
+"Fired once per order, when Melhor Envio, Frenet or the Correios confirm the "
+"delivery, or when the order is moved to Order delivered."
+msgstr ""
+"Se dispara una vez por pedido, cuando Melhor Envio, Frenet o Correios "
+"confirman la entrega, o cuando el pedido pasa a Pedido entregado."
+
+#: admin/src/Integrations/Joinotify.php:451
 msgid ""
 "Fired when a tracking code is deleted from the order. Meant for internal "
 "alerts to the shipping team rather than for the customer."
@@ -1034,11 +1254,11 @@ msgstr ""
 "Se activa cuando se elimina un código de seguimiento del pedido. Pensado "
 "para avisos internos al equipo de envíos, no para el cliente."
 
-#: admin/src/Integrations/Joinotify.php:435
+#: admin/src/Integrations/Joinotify.php:443
 msgid "Fired when a tracking code is saved on the order."
 msgstr "Se activa cuando se guarda un código de seguimiento en el pedido."
 
-#: admin/src/Integrations/Joinotify.php:451
+#: admin/src/Integrations/Joinotify.php:459
 msgid ""
 "Fired when the order is placed and HubGo stores the delivery date quoted at "
 "the checkout. Use it to confirm the estimate right after the purchase."
@@ -1047,7 +1267,7 @@ msgstr ""
 "cotizada en el checkout. Úsalo para confirmar la estimación justo después "
 "de la compra."
 
-#: admin/src/Integrations/Joinotify.php:427
+#: admin/src/Integrations/Joinotify.php:435
 msgid "Fired when the order status changes to Order shipped."
 msgstr "Se activa cuando el estado del pedido cambia a Pedido enviado."
 
@@ -1055,17 +1275,25 @@ msgstr "Se activa cuando el estado del pedido cambia a Pedido enviado."
 msgid "Font"
 msgstr "Fuente"
 
-#: admin/src/Admin/Settings/Registry.php:119
+#: admin/src/Admin/Settings/Registry.php:135
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:332
 msgid "Font size"
 msgstr "Tamaño de fuente"
 
-#: admin/src/Admin/Settings/Registry.php:234
+#: admin/src/Admin/Settings/Registry.php:250
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:277
 msgid "Footer note"
 msgstr "Nota del pie de página"
 
-#: admin/src/Admin/Settings/Registry.php:199
+#: admin/src/Integrations/Correios.php:143
+msgid ""
+"For parcels posted with \"Aviso de Recebimento\", saves who received the "
+"delivery and links the receipt PDF on the order screen."
+msgstr ""
+"Para bultos enviados con \"Aviso de Recebimento\", guarda quién recibió la "
+"entrega y enlaza el PDF del acuse en la pantalla del pedido."
+
+#: admin/src/Admin/Settings/Registry.php:215
 msgid "Format used to list the returned delivery methods."
 msgstr "Formato utilizado para listar los métodos de entrega devueltos."
 
@@ -1079,37 +1307,57 @@ msgstr "Francia"
 msgid "Free"
 msgstr "Gratis"
 
-#: admin/src/Admin/Settings/Registry.php:239
+#: admin/src/Admin/Settings/Registry.php:255
 msgid "Free shipping"
 msgstr "Envío gratis"
 
-#: admin/src/Admin/Settings/Registry.php:76
+#: admin/src/Admin/Settings/Registry.php:92
 msgid "Free shipping amount"
 msgstr "Cantidad de envío gratis"
 
-#: admin/src/Admin/Settings/Registry.php:138
+#: admin/src/Admin/Settings/Registry.php:154
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:187
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:347
 msgid "Free shipping badge"
 msgstr "Insignia de envío gratis"
 
-#: admin/src/Admin/Default_Options.php:54
+#: admin/src/Admin/Default_Options.php:56
 msgid "Free shipping on this product"
 msgstr "Envío gratis en este producto"
 
-#: admin/src/Admin/Default_Options.php:53
+#: admin/src/Admin/Default_Options.php:55
 msgid "Free shipping over %s"
 msgstr "Envío gratis en pedidos superiores a %s"
 
-#: admin/src/Integrations/Frenet.php:229
-#: admin/src/Integrations/Frenet.php:263
-#: admin/src/Integrations/Frenet.php:919
+#: admin/src/Integrations/Frenet.php:251
+#: admin/src/Integrations/Frenet.php:290
+#: admin/src/Integrations/Frenet.php:1092
 msgid "Frenet"
 msgstr "Frenet"
+
+#: admin/src/Integrations/Frenet_Shipments.php:264
+msgid "Frenet returned an empty tracking answer."
+msgstr "Frenet devolvió una respuesta de seguimiento vacía."
+
+#: admin/src/Integrations/Frenet_Shipments.php:290
+msgid "Frenet tracking answered with HTTP %d."
+msgstr "El seguimiento de Frenet respondió con HTTP %d."
 
 #: admin/src/Admin/Settings/Registry.php:42
 msgid "General"
 msgstr "General"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:135
+msgid ""
+"Generate a new address? The current one stops working right away, so the "
+"platform has to be updated too."
+msgstr ""
+"¿Generar una nueva dirección? La actual deja de funcionar al instante, así "
+"que también hay que actualizar la plataforma."
+
+#: admin/src/Integrations/Correios.php:158
+msgid "Generated in CWS (cws.correios.com.br) for the user above."
+msgstr "Generado en CWS (cws.correios.com.br) para el usuario de arriba."
 
 #: admin/src/Core/Providers_Registry.php:196
 msgid "Germany"
@@ -1142,20 +1390,20 @@ msgstr "Google Maps"
 msgid "Group by category"
 msgstr "Agrupar por categoría"
 
-#: admin/src/Admin/Settings/Registry.php:70
+#: admin/src/Admin/Settings/Registry.php:86
 msgid "Handling days"
 msgstr "Días de manejo"
 
-#: admin/src/Admin/Settings/Registry.php:229
+#: admin/src/Admin/Settings/Registry.php:245
 msgid "Headers and notes displayed in the lookup result."
 msgstr "Encabezados y notas mostrados en el resultado de búsqueda."
 
-#: admin/src/Admin/Settings/Registry.php:154
+#: admin/src/Admin/Settings/Registry.php:170
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:375
 msgid "Height"
 msgstr "Altura"
 
-#: admin/src/Core/Plugin.php:585
+#: admin/src/Core/Plugin.php:595
 msgid "Help center"
 msgstr "Centro de ayuda"
 
@@ -1167,46 +1415,51 @@ msgstr "Centro de Ayuda"
 
 #: app/src/components/fields/PasswordField.vue:45
 #: app/src/components/fields/PasswordField.vue:46
+#: app/src/components/modals/IntegrationWebhookBlock.vue:239
 msgid "Hide"
 msgstr "Ocultar"
 
-#: admin/src/Integrations/Frenet.php:252
+#: admin/src/Integrations/Frenet.php:279
 msgid "Hide the Frenet simulator"
 msgstr "Ocultar el simulador de Frenet"
 
-#: admin/src/Integrations/Melhor_Envio.php:289
+#: admin/src/Integrations/Melhor_Envio.php:317
 msgid "Hide the Melhor Envio simulator"
 msgstr "Ocultar el simulador de Melhor Envio"
 
-#: admin/src/Admin/Settings/Registry.php:251
+#: admin/src/Admin/Settings/Registry.php:267
 msgid "Hint on the options list"
 msgstr "Sugerencia sobre la lista de opciones"
 
-#: admin/src/Integrations/Frenet.php:264
+#: admin/src/Integrations/Correios.php:177
+msgid "How HubGo learns that a Correios parcel was delivered."
+msgstr "Cómo sabe HubGo que un bulto de Correios fue entregado."
+
+#: admin/src/Integrations/Frenet.php:291
 msgid "How HubGo reads the shipping data generated by Frenet."
 msgstr "Cómo HubGo lee los datos de envío generados por Frenet."
 
-#: admin/src/Integrations/Melhor_Envio.php:301
+#: admin/src/Integrations/Melhor_Envio.php:339
 msgid "How HubGo reads the shipping data generated by Melhor Envio."
 msgstr "Cómo HubGo lee los datos de envío generados por Melhor Envio."
 
-#: admin/src/Integrations/Joinotify.php:509
+#: admin/src/Integrations/Joinotify.php:525
 msgid "How many days have passed since the promised delivery date."
 msgstr "Cuántos días han pasado desde la fecha de entrega prometida."
 
-#: admin/src/Admin/Settings/Registry.php:94
+#: admin/src/Admin/Settings/Registry.php:110
 msgid "How many days the customer choice is remembered in their browser."
 msgstr "Cuántos días se recuerda la elección del cliente en su navegador."
 
-#: admin/src/Integrations/Joinotify.php:501
+#: admin/src/Integrations/Joinotify.php:517
 msgid "How many tracking codes the order carries."
 msgstr "Cuántos códigos de seguimiento tiene el pedido."
 
-#: admin/src/Admin/Settings/Registry.php:186
+#: admin/src/Admin/Settings/Registry.php:202
 msgid "How much the page behind the window is blurred. Zero disables the effect."
 msgstr "Cuánto se difumina la página detrás de la ventana. Cero desactiva el efecto."
 
-#: admin/src/Admin/Settings/Registry.php:197
+#: admin/src/Admin/Settings/Registry.php:213
 msgid "How the delivery methods are presented to the customer."
 msgstr "Cómo se presentan los métodos de entrega al cliente."
 
@@ -1214,15 +1467,19 @@ msgstr "Cómo se presentan los métodos de entrega al cliente."
 msgid "How to use the shipping calculator inside Elementor."
 msgstr "Cómo usar la calculadora de envíos dentro de Elementor."
 
+#: admin/src/Integrations/Correios_Api.php:290
+msgid "HTTP %d"
+msgstr "HTTP %d"
+
 #: admin/src/Admin/System_Status.php:48
 msgid "HTTPS"
 msgstr "HTTPS"
 
 #: admin/src/Admin/Menu.php:81
-#: admin/src/Core/Plugin.php:388
+#: admin/src/Core/Plugin.php:398
 #: admin/src/Core/Update_Checker.php:159
 #: admin/src/Integrations/Elementor.php:137
-#: admin/src/Integrations/Joinotify.php:414
+#: admin/src/Integrations/Joinotify.php:422
 #: app/src/components/brand/BrandMark.vue:17
 #: app/src/components/brand/BrandMark.vue:18
 #: app/src/components/layout/PageHeader.vue:33
@@ -1246,6 +1503,14 @@ msgstr "HubGo - Configuración"
 msgid "HubGo - Shipping Management"
 msgstr "HubGo - Gestión de Envíos"
 
+#: admin/src/Integrations/Frenet.php:300
+msgid ""
+"HubGo checks the open orders with the Frenet token every hour. The webhook "
+"makes the confirmation immediate."
+msgstr ""
+"HubGo comprueba los pedidos abiertos con el token de Frenet cada hora. El "
+"webhook hace que la confirmación sea inmediata."
+
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:233
 msgid ""
 "HubGo is also displaying the calculator automatically on product pages. Set "
@@ -1261,7 +1526,7 @@ msgstr ""
 msgid "HubGo is up to date."
 msgstr "HubGo está actualizado."
 
-#: admin/src/Integrations/Melhor_Envio.php:305
+#: admin/src/Integrations/Melhor_Envio.php:343
 msgid ""
 "HubGo quotes Melhor Envio for the product being viewed instead of the "
 "shopper's cart, and reads the delivery time and the carrier straight from "
@@ -1272,7 +1537,7 @@ msgstr ""
 "directamente de la cotización, por lo que la página del producto puede "
 "prometer una fecha de entrega."
 
-#: admin/src/Integrations/Frenet.php:268
+#: admin/src/Integrations/Frenet.php:295
 msgid ""
 "HubGo reads the delivery time and the carrier straight from the Frenet "
 "quote, so the product page can promise a delivery date. Fill in the "
@@ -1293,9 +1558,26 @@ msgstr ""
 "HubGo: interfaz de compilación no encontrada. Ejecuta \"npm run build\" en "
 "el plugin."
 
-#: admin/src/Admin/Default_Options.php:56
+#: admin/src/Admin/Default_Options.php:58
 msgid "I do not know my postcode"
 msgstr "No conozco mi código postal"
+
+#: templates/emails/hubgo-delivered-order.php:35
+#: templates/emails/plain/hubgo-delivered-order.php:33
+msgid ""
+"If anything is missing or you did not receive your order, reply to this "
+"e-mail and we will sort it out."
+msgstr ""
+"Si falta algo o no has recibido tu pedido, responde a este e-mail y lo "
+"solucionaremos."
+
+#: admin/src/Integrations/Frenet_Shipments.php:145
+msgid ""
+"If Frenet asks for a header instead, give them the secret above in the "
+"X-Hubgo-Token header and the address without the \"key\" part."
+msgstr ""
+"Si Frenet pide una cabecera, indica el secreto de arriba en la cabecera "
+"X-Hubgo-Token y la dirección sin la parte \"key\"."
 
 #: app/src/pages/license/LicensePage.vue:386
 msgid ""
@@ -1305,12 +1587,13 @@ msgstr ""
 "Si la licencia no se actualiza de inmediato, haz clic en Sincronizar para "
 "obtener el estado más reciente del servidor."
 
-#: admin/src/Integrations/Frenet.php:247
-#: admin/src/Integrations/Melhor_Envio.php:279
+#: admin/src/Integrations/Correios.php:147
+#: admin/src/Integrations/Frenet.php:269
+#: admin/src/Integrations/Melhor_Envio.php:307
 msgid "Import tracking"
 msgstr "Importar seguimiento"
 
-#: admin/src/Integrations/Melhor_Envio.php:309
+#: admin/src/Integrations/Melhor_Envio.php:347
 msgid ""
 "Importing tracking depends on Melhor Envio having synchronized the label: "
 "the code appears on the order once the shipment is paid and the plugin has "
@@ -1320,6 +1603,19 @@ msgstr ""
 "la etiqueta: el código aparece en el pedido una vez que el envío está "
 "pagado y el plugin ha obtenido sus datos."
 
+#: admin/src/Integrations/Melhor_Envio_Shipments.php:223
+msgid ""
+"In Melhor Envio, open Integrações > Área Dev. > Seus aplicativos and pick "
+"the application your store generates labels with."
+msgstr ""
+"En Melhor Envio, abre Integrações > Área Dev. > Seus aplicativos y elige la "
+"aplicación con la que tu tienda genera las etiquetas."
+
+#: admin/src/Core/Shipments/Shipment_Event.php:197
+#: app/src/components/modals/IntegrationWebhookBlock.vue:34
+msgid "In transit"
+msgstr "En tránsito"
+
 #: admin/src/Admin/System_Status.php:49
 msgid "Inactive"
 msgstr "Inactivo"
@@ -1328,7 +1624,7 @@ msgstr "Inactivo"
 msgid "India"
 msgstr "India"
 
-#: admin/src/Admin/Settings/Registry.php:220
+#: admin/src/Admin/Settings/Registry.php:236
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:260
 msgid "Information text"
 msgstr "Texto informativo"
@@ -1337,12 +1633,12 @@ msgstr "Texto informativo"
 msgid "Inherit from the settings"
 msgstr "Heredar de la configuración"
 
-#: admin/src/Admin/Settings/Registry.php:133
+#: admin/src/Admin/Settings/Registry.php:149
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:302
 msgid "Inner spacing"
 msgstr "Espaciado interno"
 
-#: admin/src/Admin/Settings/Registry.php:149
+#: admin/src/Admin/Settings/Registry.php:165
 msgid "Input where the customer types the postcode."
 msgstr "Campo donde el cliente escribe el código postal."
 
@@ -1350,24 +1646,24 @@ msgstr "Campo donde el cliente escribe el código postal."
 msgid "Install Elementor"
 msgstr "Instalar Elementor"
 
-#: admin/src/Integrations/Frenet.php:242
+#: admin/src/Integrations/Frenet.php:264
 msgid "Install Frenet"
 msgstr "Instalar Frenet"
 
-#: admin/src/Integrations/Joinotify.php:257
+#: admin/src/Integrations/Joinotify.php:262
 msgid "Install Joinotify"
 msgstr "Instalar Joinotify"
 
-#: admin/src/Integrations/Melhor_Envio.php:274
+#: admin/src/Integrations/Melhor_Envio.php:302
 msgid "Install Melhor Envio"
 msgstr "Instalar Melhor Envio"
 
-#: admin/src/Integrations/Integrations_Base.php:334
+#: admin/src/Integrations/Integrations_Base.php:336
 #: app/src/pages/integrations/components/IntegrationCard.vue:40
 msgid "Install plugin"
 msgstr "Instalar plugin"
 
-#: admin/src/Core/Plugin.php:425
+#: admin/src/Core/Plugin.php:435
 msgid "Install WooCommerce"
 msgstr "Instalar WooCommerce"
 
@@ -1428,15 +1724,19 @@ msgstr ""
 msgid "Invalid request."
 msgstr "Solicitud inválida."
 
+#: admin/src/Core/Shipments/Abstract_Shipment_Provider.php:202
+msgid "Invalid webhook credentials."
+msgstr "Credenciales de webhook no válidas."
+
 #: admin/src/Core/Providers_Registry.php:197
 msgid "Ireland"
 msgstr "Irlanda"
 
-#: admin/src/Admin/Settings/Registry.php:284
+#: admin/src/Admin/Settings/Registry.php:300
 msgid "Irreversible actions on the plugin configuration."
 msgstr "Acciones irreversibles en la configuración del plugin."
 
-#: admin/src/Admin/Default_Options.php:57
+#: admin/src/Admin/Default_Options.php:59
 msgid "It will be pre-selected at the checkout"
 msgstr "Se preseleccionará en el proceso de pago"
 
@@ -1444,28 +1744,45 @@ msgstr "Se preseleccionará en el proceso de pago"
 msgid "Italy"
 msgstr "Italia"
 
-#: admin/src/Integrations/Joinotify.php:972
+#: admin/src/Integrations/Joinotify.php:1042
 msgid "John"
 msgstr "Juan"
 
-#: admin/src/Integrations/Joinotify.php:244
-#: admin/src/Integrations/Joinotify.php:260
+#: admin/src/Integrations/Joinotify.php:938
+msgid "John Doe"
+msgstr "Juan Pérez"
+
+#: admin/src/Integrations/Joinotify.php:249
+#: admin/src/Integrations/Joinotify.php:265
 msgid "Joinotify"
 msgstr "Joinotify"
 
-#: admin/src/Admin/Settings/Registry.php:139
+#: admin/src/Admin/Settings/Registry.php:155
 msgid "Label displayed at the top of the card."
 msgstr "Etiqueta mostrada en la parte superior de la tarjeta."
 
-#: admin/src/Admin/Settings/Registry.php:222
+#: admin/src/Admin/Settings/Registry.php:238
 msgid "Label of the calculate button."
 msgstr "Etiqueta del botón calcular."
 
+#: app/src/components/modals/IntegrationWebhookBlock.vue:277
 #: app/src/pages/license/LicensePage.vue:85
 msgid "Last check"
 msgstr "Última verificación"
 
-#: admin/src/Admin/Settings/Registry.php:196
+#: app/src/components/modals/IntegrationWebhookBlock.vue:286
+msgid "Last error (%1$s): %2$s"
+msgstr "Último error (%1$s): %2$s"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:272
+msgid "Last webhook received"
+msgstr "Último webhook recibido"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:291
+msgid "Latest events"
+msgstr "Últimos eventos"
+
+#: admin/src/Admin/Settings/Registry.php:212
 msgid "Layout"
 msgstr "Diseño"
 
@@ -1473,23 +1790,23 @@ msgstr "Diseño"
 msgid "Learn more"
 msgstr "Aprender más"
 
-#: admin/src/Admin/Settings/Registry.php:114
+#: admin/src/Admin/Settings/Registry.php:130
 msgid "Leave a field empty to keep the HubGo default."
 msgstr "Deja un campo vacío para mantener el valor predeterminado de HubGo."
 
-#: admin/src/Admin/Settings/Registry.php:219
+#: admin/src/Admin/Settings/Registry.php:235
 msgid "Leave empty to hide the title."
 msgstr "Deja vacío para ocultar el título."
 
-#: admin/src/Admin/Settings/Registry.php:253
+#: admin/src/Admin/Settings/Registry.php:269
 msgid "Leave empty to not allow clearing the preference."
 msgstr "Deja vacío para no permitir borrar la preferencia."
 
-#: admin/src/Admin/Settings/Registry.php:76
+#: admin/src/Admin/Settings/Registry.php:92
 msgid "Leave empty to read it automatically from the WooCommerce shipping zone."
 msgstr "Deja vacío para leerlo automáticamente de la zona de envío de WooCommerce."
 
-#: admin/src/Admin/Settings/Registry.php:160
+#: admin/src/Admin/Settings/Registry.php:176
 msgid "Leave empty to use the primary color."
 msgstr "Deja vacío para usar el color primario."
 
@@ -1505,11 +1822,11 @@ msgstr ""
 "Deja que los compradores encuentren su código postal escribiendo la "
 "dirección y nombrando la calle de destino en la cotización de envío."
 
-#: admin/src/Admin/Settings/Registry.php:92
+#: admin/src/Admin/Settings/Registry.php:108
 msgid "Let WooCommerce choose"
 msgstr "Deja que WooCommerce elija"
 
-#: admin/src/Admin/Settings/Registry.php:270
+#: admin/src/Admin/Settings/Registry.php:286
 msgid "Lets HubGo update itself whenever possible."
 msgstr "Deja que HubGo se actualice siempre que sea posible."
 
@@ -1564,7 +1881,7 @@ msgstr "De por vida"
 msgid "Link"
 msgstr "Enlace"
 
-#: admin/src/Integrations/Joinotify.php:958
+#: admin/src/Integrations/Joinotify.php:1028
 msgid ""
 "Link to the order page on the customer's account, where HubGo shows the "
 "tracking codes"
@@ -1572,16 +1889,16 @@ msgstr ""
 "Enlace a la página del pedido en la cuenta del cliente, donde HubGo muestra "
 "los códigos de seguimiento"
 
-#: admin/src/Admin/Settings/Registry.php:201
+#: admin/src/Admin/Settings/Registry.php:217
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:175
 msgid "List"
 msgstr "Lista"
 
-#: admin/src/Admin/Settings/Registry.php:171
+#: admin/src/Admin/Settings/Registry.php:187
 msgid "List of methods displayed in the details window."
 msgstr "Lista de métodos mostrados en la ventana de detalles."
 
-#: admin/src/Integrations/Joinotify.php:261
+#: admin/src/Integrations/Joinotify.php:266
 msgid ""
 "Logistics triggers, placeholders and conditions available in the Joinotify "
 "flow builder."
@@ -1589,15 +1906,15 @@ msgstr ""
 "Disparadores, variables y condiciones logísticas disponibles en el "
 "constructor de flujos de Joinotify."
 
-#: admin/src/Admin/Settings/Registry.php:267
+#: admin/src/Admin/Settings/Registry.php:283
 msgid "Maintenance and preferences"
 msgstr "Mantenimiento y preferencias"
 
-#: admin/src/Admin/Settings/Registry.php:261
+#: admin/src/Admin/Settings/Registry.php:277
 msgid "Maintenance, updates and environment information."
 msgstr "Mantenimiento, actualizaciones e información del entorno."
 
-#: admin/src/Integrations/Melhor_Envio.php:284
+#: admin/src/Integrations/Melhor_Envio.php:312
 msgid "Mark as shipped"
 msgstr "Marcar como enviado"
 
@@ -1605,17 +1922,35 @@ msgstr "Marcar como enviado"
 msgid "Max execution time"
 msgstr "Tiempo máximo de ejecución"
 
-#: admin/src/Integrations/Melhor_Envio.php:260
-#: admin/src/Integrations/Melhor_Envio.php:300
-#: admin/src/Integrations/Melhor_Envio.php:1050
+#: admin/src/Integrations/Melhor_Envio.php:288
+#: admin/src/Integrations/Melhor_Envio.php:338
+#: admin/src/Integrations/Melhor_Envio.php:1188
 msgid "Melhor Envio"
 msgstr "Melhor Envio"
+
+#: admin/src/Integrations/Melhor_Envio_Shipments.php:380
+msgid "Melhor Envio label %s."
+msgstr "Etiqueta de Melhor Envio %s."
+
+#: admin/src/Integrations/Melhor_Envio_Shipments.php:226
+msgid ""
+"Melhor Envio only calls the webhook for labels generated through that same "
+"application. Labels bought on the website or by another application are "
+"confirmed by the hourly check instead."
+msgstr ""
+"Melhor Envio solo llama al webhook para las etiquetas generadas con esa "
+"misma aplicación. Las etiquetas compradas en la web o con otra aplicación "
+"se confirman con la comprobación horaria."
+
+#: admin/src/Integrations/Melhor_Envio_Shipments.php:305
+msgid "Melhor Envio tracking answered with HTTP %d."
+msgstr "El seguimiento de Melhor Envio respondió con HTTP %d."
 
 #: admin/src/Admin/System_Status.php:57
 msgid "Memory limit"
 msgstr "Límite de memoria"
 
-#: admin/src/Admin/Settings/Registry.php:199
+#: admin/src/Admin/Settings/Registry.php:215
 msgid "Methods display"
 msgstr "Métodos de visualización"
 
@@ -1647,15 +1982,15 @@ msgstr "¡Migración completada!"
 msgid "Migration not found."
 msgstr "Migración no encontrada."
 
-#: admin/src/Admin/Settings/Registry.php:181
+#: admin/src/Admin/Settings/Registry.php:197
 msgid "Modal opened by \"More details and delivery methods\"."
 msgstr "Modal abierto por \"Más detalles y métodos de entrega\"."
 
-#: admin/src/Admin/Default_Options.php:55
+#: admin/src/Admin/Default_Options.php:57
 msgid "More details and delivery methods"
 msgstr "Más detalles y métodos de entrega"
 
-#: admin/src/Admin/Settings/Registry.php:233
+#: admin/src/Admin/Settings/Registry.php:249
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:263
 msgid "More options link"
 msgstr "Enlace de más opciones"
@@ -1664,13 +1999,35 @@ msgstr "Enlace de más opciones"
 msgid "More options window"
 msgstr "Ventana de más opciones"
 
-#: admin/src/Integrations/Melhor_Envio.php:285
+#: admin/src/Integrations/Melhor_Envio.php:313
 msgid ""
 "Moves the order to the \"Order shipped\" status the first time a Melhor "
 "Envio tracking code reaches it."
 msgstr ""
 "Mueve el pedido al estado \"Pedido enviado\" la primera vez que un código "
 "de seguimiento de Melhor Envio lo alcanza."
+
+#: admin/src/Integrations/Frenet.php:275
+msgid ""
+"Moves the order to the delivered status chosen in the HubGo settings when "
+"Frenet reports the parcel as delivered. Orders the Frenet plugin already "
+"moves through its own statuses keep them."
+msgstr ""
+"Pasa el pedido al estado de entrega elegido en los ajustes de HubGo cuando "
+"Frenet informa que el bulto fue entregado. Los pedidos que el plugin de "
+"Frenet ya mueve con sus propios estados los conservan."
+
+#: admin/src/Integrations/Melhor_Envio.php:323
+msgid ""
+"Moves the order to the delivered status chosen in the HubGo settings when "
+"Melhor Envio reports the parcel as delivered."
+msgstr ""
+"Pasa el pedido al estado de entrega elegido en los ajustes de HubGo cuando "
+"Melhor Envio informa que el bulto fue entregado."
+
+#: admin/src/Integrations/Joinotify.php:936
+msgid "Name of the person who received the parcel, when the carrier reports it"
+msgstr "Nombre de quien recibió el bulto, cuando el transportista lo informa"
 
 #: admin/src/Integrations/Google_Maps.php:226
 msgid ""
@@ -1685,11 +2042,28 @@ msgstr ""
 msgid "Netherlands"
 msgstr "Países Bajos"
 
-#: admin/src/Admin/Settings/Registry.php:184
+#: admin/src/Admin/Settings/Registry.php:200
 msgid "Neutral fill behind the postcode shown at the top of the window."
 msgstr ""
 "Relleno neutro detrás del código postal mostrado en la parte superior de la "
 "ventana."
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:273
+#: app/src/components/modals/IntegrationWebhookBlock.vue:278
+msgid "Never"
+msgstr "Nunca"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:242
+msgid "New address"
+msgstr "Nueva dirección"
+
+#: admin/src/API/Routes/Webhook_Secret.php:41
+msgid ""
+"New webhook address generated. Update it on the platform: the previous one "
+"no longer works."
+msgstr ""
+"Nueva dirección de webhook generada. Actualízala en la plataforma: la "
+"anterior ya no funciona."
 
 #: admin/src/Core/Providers_Registry.php:201
 msgid "New Zealand"
@@ -1702,6 +2076,26 @@ msgstr "No"
 #: app/src/storefront/components/CepFinderModal.vue:248
 msgid "No address found. Try being more specific."
 msgstr "No se encontró ninguna dirección. Intenta ser más específico."
+
+#: admin/src/Integrations/Correios.php:225
+msgid "No Correios API credentials were found yet: fill them in below."
+msgstr "Aún no se encontraron credenciales de la API de Correios: rellénalas abajo."
+
+#: admin/src/Integrations/Correios_Api.php:150
+msgid ""
+"No Correios API credentials were found. Fill them in on a Correios plugin "
+"or on the HubGo Correios card."
+msgstr ""
+"No se encontraron credenciales de la API de Correios. Rellénalas en un "
+"plugin de Correios o en la tarjeta Correios de HubGo."
+
+#: admin/src/Integrations/Correios.php:215
+msgid ""
+"No Correios plugin was found; HubGo tracks the codes saved on its own "
+"tracking list."
+msgstr ""
+"No se encontró ningún plugin de Correios; HubGo sigue los códigos guardados "
+"en su propia lista de seguimiento."
 
 #: app/src/storefront/components/ShippingOptionsModal.vue:151
 msgid "No delivery method available for this postcode."
@@ -1727,6 +2121,10 @@ msgstr "No hay clave de licencia activa en este sitio aún."
 msgid "No option available"
 msgstr "No hay opción disponible"
 
+#: app/src/components/modals/IntegrationWebhookBlock.vue:50
+msgid "no order with this code"
+msgstr "ningún pedido con este código"
+
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:587
 msgid "No product found. Choose \"Specific product\" to preview it here."
 msgstr ""
@@ -1739,7 +2137,7 @@ msgstr ""
 "No se encontraron datos de seguimiento de envíos en los pedidos de esta "
 "tienda."
 
-#: admin/src/Core/Tracking_Manager.php:552
+#: admin/src/Core/Tracking_Manager.php:675
 msgid "No shipping date"
 msgstr "Sin fecha de envío"
 
@@ -1763,23 +2161,27 @@ msgstr "No disponible"
 msgid "Not detected"
 msgstr "No detectado"
 
-#: admin/src/Admin/Settings/Registry.php:234
+#: admin/src/Admin/Settings/Registry.php:250
 msgid "Note displayed below the result."
 msgstr "Nota mostrada debajo del resultado."
 
-#: admin/src/Integrations/Integrations_Base.php:68
+#: admin/src/Integrations/Integrations_Base.php:70
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: admin/src/Integrations/Joinotify.php:500
+#: admin/src/Integrations/Correios.php:163
+msgid "Number of the contract posting card (\"cartão de postagem\")."
+msgstr "Número de la tarjeta de envío del contrato (\"cartão de postagem\")."
+
+#: admin/src/Integrations/Joinotify.php:516
 msgid "Number of tracking codes"
 msgstr "Número de códigos de seguimiento"
 
-#: admin/src/Integrations/Joinotify.php:918
+#: admin/src/Integrations/Joinotify.php:988
 msgid "Number of tracking codes registered on the order"
 msgstr "Número de códigos de seguimiento registrados en el pedido"
 
-#: admin/src/Integrations/Frenet.php:248
+#: admin/src/Integrations/Frenet.php:270
 msgid ""
 "On orders shipped with Frenet, saves the tracking code Frenet adds as an "
 "order note and fills in the carrier Frenet quoted."
@@ -1788,7 +2190,15 @@ msgstr ""
 "Frenet añade como nota del pedido y rellena el transportista cotizado por "
 "Frenet."
 
-#: admin/src/Admin/Settings/Registry.php:223
+#: admin/src/Integrations/Correios.php:153
+msgid ""
+"Only needed when no Correios plugin holds the credentials. The user of "
+"\"Meu Correios\" with access to the API."
+msgstr ""
+"Solo es necesario cuando ningún plugin de Correios tiene las credenciales. "
+"El usuario de \"Meu Correios\" con acceso a la API."
+
+#: admin/src/Admin/Settings/Registry.php:239
 msgid ""
 "Only shown while the Google Maps integration is active. Leave empty to hide "
 "the link."
@@ -1800,15 +2210,15 @@ msgstr ""
 msgid "Open the Help Center"
 msgstr "Abrir el Centro de Ayuda"
 
-#: admin/src/Admin/Settings/Registry.php:233
+#: admin/src/Admin/Settings/Registry.php:249
 msgid "Opens the window with every delivery method."
 msgstr "Abre la ventana con cada método de entrega."
 
-#: admin/src/Admin/Settings/Registry.php:268
+#: admin/src/Admin/Settings/Registry.php:284
 msgid "Operational behaviour of the plugin."
 msgstr "Comportamiento operativo del plugin."
 
-#: admin/src/Admin/Default_Options.php:58
+#: admin/src/Admin/Default_Options.php:60
 msgid "Option saved as your preference"
 msgstr "Opción guardada como tu preferencia"
 
@@ -1816,63 +2226,92 @@ msgstr "Opción guardada como tu preferencia"
 msgid "Options format"
 msgstr "Formato de opciones"
 
-#: admin/src/Integrations/Joinotify.php:1006
+#: app/src/components/modals/IntegrationWebhookBlock.vue:303
+msgid "order #%d"
+msgstr "pedido #%d"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:47
+msgid "order already delivered"
+msgstr "pedido ya entregado"
+
+#: admin/src/Integrations/Joinotify.php:1076
 msgid "Order billing phone (WooCommerce)"
 msgstr "Teléfono de facturación del pedido (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:1108
+#: admin/src/Integrations/Joinotify.php:1178
 msgid "Order currency symbol (WooCommerce)"
 msgstr "Símbolo de la moneda del pedido (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:525
+#: admin/src/Admin/Settings/Registry.php:64
+#: admin/src/Core/Order_Status.php:150
+#: admin/src/Core/Order_Status.php:224
+#: admin/src/Core/Order_Status.php:231
+#: admin/src/Emails/Email_Delivered_Order.php:36
+#: admin/src/Emails/Email_Delivered_Order.php:71
+#: admin/src/Integrations/Joinotify.php:474
+#: admin/src/Integrations/Joinotify.php:1703
+msgid "Order delivered"
+msgstr "Pedido entregado"
+
+#: admin/src/Integrations/Joinotify.php:541
 msgid "Order is paid"
 msgstr "El pedido está pagado"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:108
+#: app/src/components/modals/IntegrationWebhookBlock.vue:45
+msgid "order marked as delivered"
+msgstr "pedido marcado como entregado"
+
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:114
+#: admin/src/API/Routes/Correios_Receipt_Pdf.php:52
+#: admin/src/Integrations/Correios_Receipt.php:135
 msgid "Order not found."
 msgstr "Pedido no encontrado."
 
-#: admin/src/Integrations/Joinotify.php:1035
+#: admin/src/Integrations/Joinotify.php:1105
 msgid "Order number (WooCommerce)"
 msgstr "Número de pedido (WooCommerce)"
 
-#: admin/src/Core/Order_Status.php:83
-#: admin/src/Core/Order_Status.php:107
-#: admin/src/Core/Order_Status.php:139
-#: admin/src/Core/Order_Status.php:145
+#: admin/src/Core/Order_Status.php:126
+#: admin/src/Core/Order_Status.php:191
+#: admin/src/Core/Order_Status.php:223
+#: admin/src/Core/Order_Status.php:230
 #: admin/src/Emails/Email_Shipped_Order.php:25
 #: admin/src/Emails/Email_Shipped_Order.php:60
-#: admin/src/Integrations/Joinotify.php:426
-#: admin/src/Integrations/Joinotify.php:1049
-#: admin/src/Integrations/Joinotify.php:1489
+#: admin/src/Integrations/Joinotify.php:434
+#: admin/src/Integrations/Joinotify.php:1119
+#: admin/src/Integrations/Joinotify.php:1559
 msgid "Order shipped"
 msgstr "Pedido enviado"
 
-#: admin/src/Integrations/Joinotify.php:1163
+#: admin/src/Integrations/Joinotify.php:1233
 msgid "Order shipping address as WooCommerce formats it"
 msgstr "Dirección de envío del pedido con el formato de WooCommerce"
 
-#: admin/src/Integrations/Joinotify.php:1018
+#: admin/src/Integrations/Joinotify.php:1088
 msgid "Order shipping phone (WooCommerce)"
 msgstr "Teléfono de envío del pedido (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:517
+#: admin/src/Integrations/Joinotify.php:533
 msgid "Order status"
 msgstr "Estado del pedido"
 
-#: admin/src/Integrations/Joinotify.php:1047
+#: admin/src/Integrations/Joinotify.php:1117
 msgid "Order status (WooCommerce)"
 msgstr "Estado del pedido (WooCommerce)"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:49
+msgid "order status left unchanged"
+msgstr "estado del pedido sin cambios"
 
 #: admin/src/Admin/System_Status.php:43
 msgid "Order tables (HPOS)"
 msgstr "Tablas de pedidos (HPOS)"
 
-#: admin/src/Integrations/Joinotify.php:521
+#: admin/src/Integrations/Joinotify.php:537
 msgid "Order total"
 msgstr "Total del pedido"
 
-#: admin/src/Integrations/Joinotify.php:1072
+#: admin/src/Integrations/Joinotify.php:1142
 msgid "Order total (WooCommerce)"
 msgstr "Total del pedido (WooCommerce)"
 
@@ -1880,9 +2319,23 @@ msgstr "Total del pedido (WooCommerce)"
 msgid "Order tracking (admin)"
 msgstr "Seguimiento del pedido (admin)"
 
-#: admin/src/Integrations/Integrations_Base.php:80
+#: admin/src/Admin/Settings/Registry.php:68
+msgid "Orders with several parcels"
+msgstr "Pedidos con varios bultos"
+
+#: admin/src/Integrations/Integrations_Base.php:82
 msgid "Other"
 msgstr "Otro"
+
+#: admin/src/Core/Shipments/Shipment_Event.php:204
+#: app/src/components/modals/IntegrationWebhookBlock.vue:41
+msgid "Other event"
+msgstr "Otro evento"
+
+#: admin/src/Core/Shipments/Shipment_Event.php:198
+#: app/src/components/modals/IntegrationWebhookBlock.vue:35
+msgid "Out for delivery"
+msgstr "En reparto"
 
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:451
 msgid "Overlay color"
@@ -1896,11 +2349,11 @@ msgstr ""
 "Pega la clave de licencia que recibiste con tu compra y haz clic en Activar "
 "para desbloquear todas las funciones."
 
-#: admin/src/Integrations/Joinotify.php:533
+#: admin/src/Integrations/Joinotify.php:549
 msgid "Payment method"
 msgstr "Método de pago"
 
-#: admin/src/Integrations/Joinotify.php:1124
+#: admin/src/Integrations/Joinotify.php:1194
 msgid "Payment method used on the order (WooCommerce)"
 msgstr "Método de pago usado en el pedido (WooCommerce)"
 
@@ -1928,7 +2381,7 @@ msgstr "Código postal"
 msgid "Postcode %s"
 msgstr "Código postal %s"
 
-#: admin/src/Admin/Settings/Registry.php:148
+#: admin/src/Admin/Settings/Registry.php:164
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:368
 msgid "Postcode field"
 msgstr "Campo de código postal"
@@ -1941,7 +2394,16 @@ msgstr "Placeholder de código postal"
 msgid "Postcode:"
 msgstr "Código postal:"
 
-#: admin/src/Admin/Settings/Registry.php:88
+#: admin/src/Core/Shipments/Shipment_Event.php:196
+#: app/src/components/modals/IntegrationWebhookBlock.vue:33
+msgid "Posted"
+msgstr "Admitido"
+
+#: admin/src/Integrations/Correios.php:162
+msgid "Posting card"
+msgstr "Tarjeta de envío"
+
+#: admin/src/Admin/Settings/Registry.php:104
 msgid ""
 "Pre-selects at the checkout the option the customer picked in the "
 "calculator."
@@ -1949,12 +2411,12 @@ msgstr ""
 "Preselecciona en el checkout la opción que el cliente eligió en el "
 "calculador."
 
-#: admin/src/Admin/Settings/Registry.php:94
+#: admin/src/Admin/Settings/Registry.php:110
 msgid "Preference lifetime"
 msgstr "Duración de la preferencia"
 
-#: admin/src/Admin/Settings/Registry.php:85
-#: admin/src/Admin/Settings/Registry.php:248
+#: admin/src/Admin/Settings/Registry.php:101
+#: admin/src/Admin/Settings/Registry.php:264
 msgid "Preferred method"
 msgstr "Método preferido"
 
@@ -1962,15 +2424,15 @@ msgstr "Método preferido"
 msgid "Preferred method choice"
 msgstr "Elección del método preferido"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:169
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:178
 msgid "Preview:"
 msgstr "Vista previa:"
 
-#: admin/src/Admin/Default_Options.php:46
+#: admin/src/Admin/Default_Options.php:48
 msgid "Price"
 msgstr "Precio"
 
-#: admin/src/Admin/Settings/Registry.php:116
+#: admin/src/Admin/Settings/Registry.php:132
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:329
 msgid "Primary color"
 msgstr "Color primario"
@@ -1991,23 +2453,35 @@ msgstr "ID del producto"
 msgid "Product on the current page"
 msgstr "Producto en la página actual"
 
-#: admin/src/Integrations/Joinotify.php:1199
+#: admin/src/Integrations/Correios.php:234
+msgid "production"
+msgstr "producción"
+
+#: admin/src/Integrations/Correios.php:170
+msgid "Production"
+msgstr "Producción"
+
+#: admin/src/Integrations/Joinotify.php:1269
 msgid "Products and quantities purchased on the order, one per line"
 msgstr "Productos y cantidades comprados en el pedido, uno por línea"
 
-#: admin/src/Integrations/Joinotify.php:529
+#: admin/src/Integrations/Joinotify.php:545
 msgid "Products purchased"
 msgstr "Productos comprados"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:48
+msgid "progress recorded"
+msgstr "progreso registrado"
 
 #: app/src/pages/license/LicensePage.vue:384
 msgid "Quick help"
 msgstr "Ayuda rápida"
 
-#: admin/src/Admin/Settings/Registry.php:278
+#: admin/src/Admin/Settings/Registry.php:294
 msgid "Quick view of the WordPress, PHP and WooCommerce environment."
 msgstr "Vista rápida del entorno de WordPress, PHP y WooCommerce."
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:272
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:294
 #: admin/src/Integrations/Flexify_Dashboard.php:216
 msgid "Read only"
 msgstr "Solo lectura"
@@ -2016,13 +2490,30 @@ msgstr "Solo lectura"
 msgid "Receive the order"
 msgstr "Recibir el pedido"
 
-#: admin/src/Admin/Settings/Registry.php:272
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:343
+msgid "Received by %s"
+msgstr "Recibido por %s"
+
+#: templates/emails/hubgo-delivered-order.php:30
+#: templates/emails/plain/hubgo-delivered-order.php:27
+msgid "Received by %s."
+msgstr "Recibido por %s."
+
+#: admin/src/Admin/Settings/Registry.php:288
 msgid "Records extra error and process details in the WordPress log."
 msgstr ""
 "Registra errores adicionales y detalles del proceso en el registro de "
 "WordPress."
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:274
+#: app/src/components/modals/IntegrationWebhookBlock.vue:197
+msgid "Refresh"
+msgstr "Actualizar"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:254
+msgid "Register the webhook automatically"
+msgstr "Registrar el webhook automáticamente"
+
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:296
 #: admin/src/Core/Assets.php:388
 #: admin/src/Integrations/Flexify_Dashboard.php:230
 msgid "Remove"
@@ -2032,7 +2523,7 @@ msgstr "Eliminar"
 msgid "Remove this tracking code from the order?"
 msgstr "¿Eliminar este código de seguimiento del pedido?"
 
-#: admin/src/Integrations/Frenet.php:253
+#: admin/src/Integrations/Frenet.php:280
 msgid ""
 "Removes the shipping simulator the Frenet plugin prints on the product "
 "page, so only the HubGo calculator is shown."
@@ -2040,7 +2531,7 @@ msgstr ""
 "Elimina el simulador de envío que imprime el plugin Frenet en la página del "
 "producto, por lo que solo se muestra la calculadora de HubGo."
 
-#: admin/src/Integrations/Melhor_Envio.php:290
+#: admin/src/Integrations/Melhor_Envio.php:318
 msgid ""
 "Removes the shipping simulator the Melhor Envio plugin prints on the "
 "product page, so only the HubGo calculator is shown."
@@ -2052,15 +2543,15 @@ msgstr ""
 msgid "Renew subscription"
 msgstr "Renovar suscripción"
 
-#: admin/src/Core/Plugin.php:363
+#: admin/src/Core/Plugin.php:373
 msgid "requires PHP 7.4 or higher."
 msgstr "requiere PHP 7.4 o superior."
 
-#: admin/src/Core/Plugin.php:365
+#: admin/src/Core/Plugin.php:375
 msgid "requires WooCommerce 6.0 or higher."
 msgstr "requiere WooCommerce 6.0 o superior."
 
-#: admin/src/Core/Plugin.php:364
+#: admin/src/Core/Plugin.php:374
 msgid "requires WooCommerce to be installed and active."
 msgstr "requiere que WooCommerce esté instalado y activo."
 
@@ -2086,7 +2577,12 @@ msgstr "¿Restaurar la configuración predeterminada?"
 msgid "Restored"
 msgstr "Restaurado"
 
-#: admin/src/Integrations/Joinotify.php:1211
+#: admin/src/Core/Shipments/Shipment_Event.php:201
+#: app/src/components/modals/IntegrationWebhookBlock.vue:38
+msgid "Returning to sender"
+msgstr "Volviendo al remitente"
+
+#: admin/src/Integrations/Joinotify.php:1281
 msgid ""
 "Review link for each purchased product, one per line. Pair it with a delay "
 "to ask for a review after the delivery."
@@ -2102,11 +2598,11 @@ msgstr "Rumanía"
 msgid "Save changes"
 msgstr "Guardar cambios"
 
-#: admin/src/Admin/Settings/Registry.php:88
+#: admin/src/Admin/Settings/Registry.php:104
 msgid "Save preferred method"
 msgstr "Guardar método preferido"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:168
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:177
 #: admin/src/Integrations/Flexify_Dashboard.php:299
 msgid "Save tracking"
 msgstr "Guardar seguimiento"
@@ -2128,31 +2624,36 @@ msgstr "Buscar..."
 msgid "Searching addresses…"
 msgstr "Buscando direcciones…"
 
-#: admin/src/Admin/Settings/Registry.php:118
+#: admin/src/Admin/Settings/Registry.php:134
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:331
 msgid "Secondary text color"
 msgstr "Color del texto secundario"
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:231
+msgid "Secret (also accepted in the %s header)"
+msgstr "Secreto (también aceptado en la cabecera %s)"
 
 #: app/src/components/fields/SelectField.vue:66
 msgid "Select an option"
 msgstr "Selecciona una opción"
 
-#: admin/src/Admin/Settings/Registry.php:174
+#: admin/src/Admin/Settings/Registry.php:190
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:416
 msgid "Selected option background"
 msgstr "Fondo de la opción seleccionada"
 
-#: admin/src/Integrations/Joinotify.php:415
+#: admin/src/Integrations/Joinotify.php:423
 msgid ""
 "Send automatic WhatsApp messages from logistics events — order shipped, "
-"tracking code saved or removed, delivery date promised and delivery running "
-"late — connecting HubGo to Joinotify."
+"tracking code saved or removed, delivery date promised, delivery running "
+"late and order delivered — connecting HubGo to Joinotify."
 msgstr ""
-"Envía mensajes automáticos de WhatsApp a partir de eventos logísticos "
-"—pedido enviado, código de seguimiento guardado o eliminado, fecha de "
-"entrega prometida y entrega retrasada— conectando HubGo con Joinotify."
+"Envía mensajes automáticos de WhatsApp a partir de eventos logísticos — "
+"pedido enviado, código de seguimiento guardado o eliminado, fecha de "
+"entrega prometida, entrega con retraso y pedido entregado — conectando "
+"HubGo con Joinotify."
 
-#: admin/src/Integrations/Joinotify.php:245
+#: admin/src/Integrations/Joinotify.php:250
 msgid ""
 "Send automatic WhatsApp messages from the logistics events: order shipped, "
 "tracking code saved or removed, delivery date promised at the checkout and "
@@ -2161,6 +2662,14 @@ msgstr ""
 "Envía mensajes automáticos de WhatsApp a partir de los eventos logísticos: "
 "pedido enviado, código de seguimiento guardado o eliminado, fecha de "
 "entrega prometida en el checkout y entrega retrasada."
+
+#: admin/src/Emails/Email_Delivered_Order.php:37
+msgid ""
+"Sent when the carrier confirms the delivery, or when the order is moved to "
+"Order delivered."
+msgstr ""
+"Se envía cuando el transportista confirma la entrega, o cuando el pedido "
+"pasa a Pedido entregado."
 
 #: admin/src/Emails/Email_Shipped_Order.php:26
 msgid "Sent when the order is marked as shipped."
@@ -2175,7 +2684,7 @@ msgstr ""
 "apariencia de HubGo. Si necesitas ayuda, visita nuestro"
 
 #: admin/src/Admin/Menu.php:94
-#: admin/src/Core/Plugin.php:582
+#: admin/src/Core/Plugin.php:592
 #: app/src/pages/settings/SettingsPage.vue:205
 msgid "Settings"
 msgstr "Ajustes"
@@ -2197,11 +2706,11 @@ msgstr "¡Ajustes guardados con éxito!"
 msgid "Shipment Tracking"
 msgstr "Seguimiento de envíos"
 
-#: admin/src/Core/Tracking_Manager.php:556
+#: admin/src/Core/Tracking_Manager.php:679
 msgid "Shipped on %s"
 msgstr "Enviado el %s"
 
-#: admin/src/Integrations/Integrations_Base.php:62
+#: admin/src/Integrations/Integrations_Base.php:64
 msgid "Shipping and carriers"
 msgstr "Envíos y transportistas"
 
@@ -2211,39 +2720,40 @@ msgid "Shipping calculator"
 msgstr "Calculadora de envíos"
 
 #: admin/src/Integrations/Flexify_Dashboard.php:292
-#: admin/src/Integrations/Joinotify.php:908
+#: admin/src/Integrations/Joinotify.php:978
 #: templates/email/hubgo-tracking-info.php:17
 msgid "Shipping date"
 msgstr "Fecha de envío"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:162
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:171
 #: templates/email/plain/hubgo-tracking-info.php:20
 #: templates/myaccount/hubgo-tracking-info.php:20
 msgid "Shipping date:"
 msgstr "Fecha de envío:"
 
-#: admin/src/Integrations/Joinotify.php:537
+#: admin/src/Integrations/Joinotify.php:553
 msgid "Shipping method"
 msgstr "Método de envío"
 
-#: admin/src/Integrations/Joinotify.php:512
+#: admin/src/Integrations/Joinotify.php:528
 msgid "Shipping method (HubGo)"
 msgstr "Método de envío (HubGo)"
 
-#: admin/src/Integrations/Joinotify.php:866
+#: admin/src/Integrations/Joinotify.php:904
 msgid "Shipping method chosen at the checkout"
 msgstr "Método de envío elegido en el checkout"
 
-#: admin/src/Admin/Settings/Registry.php:228
+#: admin/src/Admin/Settings/Registry.php:244
 msgid "Shipping result"
 msgstr "Resultado del envío"
 
-#: admin/src/Admin/Settings/Registry.php:68
+#: admin/src/Admin/Settings/Registry.php:84
 msgid "Shortcode only"
 msgstr "Shortcode solo"
 
 #: app/src/components/fields/PasswordField.vue:45
 #: app/src/components/fields/PasswordField.vue:46
+#: app/src/components/modals/IntegrationWebhookBlock.vue:239
 msgid "Show"
 msgstr "Mostrar"
 
@@ -2283,9 +2793,35 @@ msgstr "Sudafricano"
 msgid "Specific product"
 msgstr "Producto específico"
 
-#: admin/src/Core/Order_Status.php:327
+#: admin/src/Integrations/Correios.php:234
+msgid "staging"
+msgstr "pruebas"
+
+#: admin/src/Integrations/Correios.php:171
+msgid "Staging"
+msgstr "Pruebas"
+
+#: admin/src/Core/Order_Status.php:522
+msgid "Status changed in bulk to Order delivered."
+msgstr "Estado cambiado en bloque a Pedido entregado."
+
+#: admin/src/Core/Order_Status.php:429
 msgid "Status changed in bulk to Order shipped."
 msgstr "Estado cambiado en masa a Pedido enviado."
+
+#: admin/src/Admin/Settings/Registry.php:63
+msgid "Status on delivery"
+msgstr "Estado al entregar"
+
+#: admin/src/Admin/Settings/Registry.php:63
+msgid ""
+"Status the order moves to when the carrier confirms the delivery. When the "
+"carrier plugin already sets a delivered status of its own, that status is "
+"kept."
+msgstr ""
+"Estado al que pasa el pedido cuando el transportista confirma la entrega. "
+"Si el plugin del transportista ya define un estado de entrega propio, se "
+"mantiene ese estado."
 
 #: app/src/storefront/components/CepFinderModal.vue:207
 msgid "Street, number, city…"
@@ -2311,11 +2847,11 @@ msgstr "Suecia"
 msgid "Synchronize license"
 msgstr "Sincronizar licencia"
 
-#: admin/src/Admin/Settings/Registry.php:277
+#: admin/src/Admin/Settings/Registry.php:293
 msgid "System status"
 msgstr "Estado del sistema"
 
-#: admin/src/Admin/Settings/Registry.php:200
+#: admin/src/Admin/Settings/Registry.php:216
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:176
 msgid "Table"
 msgstr "Tabla"
@@ -2328,29 +2864,29 @@ msgstr "Díganos qué integración debe instalarse."
 msgid "Tell us which migration should run."
 msgstr "Díganos qué migración debe ejecutarse."
 
-#: admin/src/Admin/Settings/Registry.php:117
-#: admin/src/Admin/Settings/Registry.php:142
-#: admin/src/Admin/Settings/Registry.php:164
+#: admin/src/Admin/Settings/Registry.php:133
+#: admin/src/Admin/Settings/Registry.php:158
+#: admin/src/Admin/Settings/Registry.php:180
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:330
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:353
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:395
 msgid "Text color"
 msgstr "Color del texto"
 
-#: admin/src/Admin/Settings/Registry.php:220
+#: admin/src/Admin/Settings/Registry.php:236
 msgid "Text displayed above the postcode field."
 msgstr "Texto mostrado encima del campo del código postal."
 
-#: admin/src/Admin/Settings/Registry.php:209
+#: admin/src/Admin/Settings/Registry.php:225
 #: admin/src/Integrations/Widgets/Shipping_Calculator_Widget.php:247
 msgid "Texts"
 msgstr "Textos"
 
-#: admin/src/Admin/Settings/Registry.php:249
+#: admin/src/Admin/Settings/Registry.php:265
 msgid "Texts of the choice carried into the checkout."
 msgstr "Textos de la opción llevada al pago."
 
-#: admin/src/Admin/Settings/Registry.php:217
+#: admin/src/Admin/Settings/Registry.php:233
 msgid "Texts of the shipping lookup form."
 msgstr "Textos del formulario de búsqueda de envíos."
 
@@ -2367,11 +2903,15 @@ msgstr ""
 "Las características de la dirección permanecen desactivadas hasta que se "
 "guarde una clave API a continuación."
 
-#: admin/src/Integrations/Joinotify.php:542
+#: admin/src/Integrations/Correios_Receipt.php:356
+msgid "the AR Eletrônico API answered with HTTP %d."
+msgstr "la API de AR Eletrônico respondió con HTTP %d."
+
+#: admin/src/Integrations/Joinotify.php:558
 msgid "The billing e-mail on the order."
 msgstr "El correo electrónico de facturación del pedido."
 
-#: admin/src/Integrations/Joinotify.php:493
+#: admin/src/Integrations/Joinotify.php:509
 msgid ""
 "The carrier on the tracking code, falling back to the one quoted at the "
 "checkout."
@@ -2379,11 +2919,35 @@ msgstr ""
 "El transportista del código de seguimiento o, si no hay, el cotizado en el "
 "checkout."
 
-#: admin/src/Integrations/Joinotify.php:518
+#: admin/src/Integrations/Correios_Api.php:242
+msgid "The Correios API refused the credentials: %s"
+msgstr "La API de Correios rechazó las credenciales: %s"
+
+#: admin/src/Integrations/Correios.php:183
+msgid ""
+"The Correios do not offer a public webhook, so HubGo asks the tracking API "
+"every hour, up to fifty parcels per request."
+msgstr ""
+"Correios no ofrece un webhook público, así que HubGo consulta la API de "
+"seguimiento cada hora, hasta cincuenta bultos por petición."
+
+#: admin/src/Integrations/Correios_Receipt.php:176
+msgid ""
+"the Correios have no receipt for this object. It may have been posted "
+"without \"Aviso de Recebimento\"."
+msgstr ""
+"Correios no tiene acuse para este objeto. Puede que se haya enviado sin "
+"\"Aviso de Recebimento\"."
+
+#: admin/src/Integrations/Correios_Receipt.php:221
+msgid "The Correios returned no receipt form for this object."
+msgstr "Correios no devolvió ningún formulario de acuse para este objeto."
+
+#: admin/src/Integrations/Joinotify.php:534
 msgid "The current WooCommerce order status."
 msgstr "El estado actual del pedido de WooCommerce."
 
-#: admin/src/Integrations/Joinotify.php:505
+#: admin/src/Integrations/Joinotify.php:521
 msgid "The delivery estimate, in business days, quoted at the checkout."
 msgstr "La estimación de entrega, en días hábiles, cotizada en el checkout."
 
@@ -2407,11 +2971,31 @@ msgstr ""
 "El servicio de licencias no está configurado en esta instalación. Por "
 "favor, contacta con soporte."
 
-#: admin/src/Admin/Settings/Registry.php:487
+#: admin/src/Admin/Settings/Registry.php:503
 msgid "The matching plugin must be installed and active to use this integration."
 msgstr ""
 "El plugin correspondiente debe estar instalado y activo para usar esta "
 "integración."
+
+#: admin/src/Integrations/Melhor_Envio_Shipments.php:181
+msgid "The Melhor Envio application client secret is not saved in HubGo."
+msgstr "El client secret de la aplicación de Melhor Envio no está guardado en HubGo."
+
+#: admin/src/Integrations/Melhor_Envio.php:353
+msgid ""
+"The Melhor Envio plugin runs in integrador mode: deliveries reach the order "
+"on their own, with no webhook to set up."
+msgstr ""
+"El plugin de Melhor Envio funciona en modo integrador: las entregas llegan "
+"al pedido por sí solas, sin webhook que configurar."
+
+#: admin/src/Integrations/Melhor_Envio_Shipments.php:188
+msgid ""
+"The Melhor Envio signature does not match. Check the client secret saved in "
+"HubGo."
+msgstr ""
+"La firma de Melhor Envio no coincide. Revisa el client secret guardado en "
+"HubGo."
 
 #: admin/src/Integrations/Woo_Shipment_Tracking.php:149
 msgid ""
@@ -2435,7 +3019,7 @@ msgstr ""
 msgid "The package source is not allowed."
 msgstr "La fuente del paquete no está permitida."
 
-#: admin/src/Integrations/Joinotify.php:534
+#: admin/src/Integrations/Joinotify.php:550
 msgid "The payment gateway used on the order."
 msgstr "La pasarela de pago usada en el pedido."
 
@@ -2443,9 +3027,13 @@ msgstr "La pasarela de pago usada en el pedido."
 msgid "The plugin was downloaded, but its main file was not found."
 msgstr "El plugin fue descargado, pero su archivo principal no fue encontrado."
 
-#: admin/src/Integrations/Joinotify.php:530
+#: admin/src/Integrations/Joinotify.php:546
 msgid "The products on the WooCommerce order."
 msgstr "Los productos del pedido de WooCommerce."
+
+#: app/src/components/modals/IntegrationWebhookBlock.vue:105
+msgid "The request failed."
+msgstr "La petición falló."
 
 #: admin/src/Core/Plugin_Installer.php:98
 msgid "The requested plugin is invalid."
@@ -2455,11 +3043,15 @@ msgstr "El plugin solicitado es inválido."
 msgid "The shipping calculator is disabled in the HubGo settings."
 msgstr "El calculador de envíos está desactivado en la configuración de HubGo."
 
-#: admin/src/Integrations/Joinotify.php:513
+#: admin/src/Integrations/Joinotify.php:529
 msgid "The shipping method chosen at the checkout, as HubGo stored it on the order."
 msgstr ""
 "El método de envío elegido en el checkout, tal como HubGo lo guardó en el "
 "pedido."
+
+#: admin/src/Core/Delivery_Service.php:493
+msgid "the shop manager"
+msgstr "el gestor de la tienda"
 
 #: app/src/pages/license/LicensePage.vue:508
 msgid ""
@@ -2477,7 +3069,7 @@ msgstr "Los datos de origen para esta migración no están disponibles."
 msgid "The stored key was refused by the server."
 msgstr "La clave almacenada fue rechazada por el servidor."
 
-#: admin/src/Integrations/Joinotify.php:497
+#: admin/src/Integrations/Joinotify.php:513
 msgid "The tracking code the event is about."
 msgstr "El código de seguimiento al que se refiere el evento."
 
@@ -2491,11 +3083,11 @@ msgstr ""
 "La ventana se abre fuera del widget pero hereda estos valores "
 "automáticamente."
 
-#: admin/src/Integrations/Joinotify.php:522
+#: admin/src/Integrations/Joinotify.php:538
 msgid "The WooCommerce order total."
 msgstr "El total del pedido de WooCommerce."
 
-#: admin/src/Integrations/Joinotify.php:538
+#: admin/src/Integrations/Joinotify.php:554
 msgid "The WooCommerce shipping method on the order."
 msgstr "El método de envío de WooCommerce del pedido."
 
@@ -2519,15 +3111,31 @@ msgstr "Esta integración no se puede instalar desde el panel de control aún."
 msgid "This integration has no additional settings."
 msgstr "Esta integración no tiene configuraciones adicionales."
 
-#: admin/src/Admin/Settings/Registry.php:483
+#: admin/src/Admin/Settings/Registry.php:499
 msgid "This integration will be available soon."
 msgstr "Esta integración estará disponible pronto."
 
-#: admin/src/Admin/Settings/Registry.php:231
+#: admin/src/API/Routes/Correios_Receipt_Pdf.php:58
+msgid "This order has no Correios object to fetch a receipt for."
+msgstr "Este pedido no tiene ningún objeto de Correios del que obtener el acuse."
+
+#: admin/src/Core/Shipments/Abstract_Shipment_Provider.php:239
+msgid ""
+"This platform does not let the webhook be registered automatically. Follow "
+"the steps to set it up by hand."
+msgstr ""
+"Esta plataforma no permite registrar el webhook automáticamente. Sigue los "
+"pasos para configurarlo a mano."
+
+#: admin/src/API/Routes/Shipments_Poll.php:40
+msgid "This provider cannot be checked on demand."
+msgstr "Este proveedor no se puede comprobar bajo demanda."
+
+#: admin/src/Admin/Settings/Registry.php:247
 msgid "Title of the delivery method column."
 msgstr "Título de la columna del método de entrega."
 
-#: admin/src/Admin/Settings/Registry.php:232
+#: admin/src/Admin/Settings/Registry.php:248
 msgid "Title of the price column."
 msgstr "Título de la columna de precio."
 
@@ -2557,15 +3165,15 @@ msgstr ""
 "Demasiadas búsquedas en poco tiempo. Espera un momento y vuelve a "
 "intentarlo."
 
-#: admin/src/Integrations/Joinotify.php:1084
+#: admin/src/Integrations/Joinotify.php:1154
 msgid "Total discount on the order (WooCommerce)"
 msgstr "Descuento total del pedido (WooCommerce)"
 
-#: admin/src/Integrations/Joinotify.php:1096
+#: admin/src/Integrations/Joinotify.php:1166
 msgid "Total tax on the order (WooCommerce)"
 msgstr "Impuestos totales del pedido (WooCommerce)"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:258
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:273
 #: admin/src/Core/Assets.php:387
 msgid "Track"
 msgstr "Rastrear"
@@ -2575,26 +3183,26 @@ msgstr "Rastrear"
 msgid "Track shipment"
 msgstr "Rastrear envío"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:292
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:365
 #: admin/src/Integrations/Flexify_Dashboard.php:142
 msgid "Tracking"
 msgstr "Seguimiento"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:85
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:90
 msgid "Tracking - HubGo"
 msgstr "Seguimiento - HubGo"
 
 #: admin/src/Integrations/Flexify_Dashboard.php:280
-#: admin/src/Integrations/Joinotify.php:496
-#: admin/src/Integrations/Joinotify.php:898
+#: admin/src/Integrations/Joinotify.php:512
+#: admin/src/Integrations/Joinotify.php:968
 msgid "Tracking code"
 msgstr "Código de seguimiento"
 
-#: admin/src/Integrations/Melhor_Envio.php:797
+#: admin/src/Integrations/Melhor_Envio.php:843
 msgid "Tracking code generated in Melhor Envio."
 msgstr "Código de seguimiento generado en Melhor Envio."
 
-#: admin/src/Integrations/Joinotify.php:1539
+#: admin/src/Integrations/Joinotify.php:1609
 msgid "Tracking code removed from the order"
 msgstr "Código de seguimiento eliminado del pedido"
 
@@ -2602,7 +3210,7 @@ msgstr "Código de seguimiento eliminado del pedido"
 msgid "Tracking code removed."
 msgstr "Código de seguimiento eliminado."
 
-#: admin/src/Integrations/Joinotify.php:1511
+#: admin/src/Integrations/Joinotify.php:1581
 msgid "Tracking code saved on the order"
 msgstr "Código de seguimiento guardado en el pedido"
 
@@ -2610,7 +3218,7 @@ msgstr "Código de seguimiento guardado en el pedido"
 msgid "Tracking code saved."
 msgstr "Código de seguimiento guardado."
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:152
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:161
 #: templates/myaccount/hubgo-tracking-info.php:16
 msgid "Tracking code:"
 msgstr "Código de seguimiento:"
@@ -2622,19 +3230,25 @@ msgid "Tracking information"
 msgstr "Información de seguimiento"
 
 #: admin/src/Integrations/Flexify_Dashboard.php:285
-#: admin/src/Integrations/Joinotify.php:888
+#: admin/src/Integrations/Joinotify.php:958
 msgid "Tracking link"
 msgstr "Enlace de seguimiento"
 
-#: admin/src/Admin/Order_Tracking_Meta_Box.php:157
+#: admin/src/Admin/Order_Tracking_Meta_Box.php:166
 #: templates/email/plain/hubgo-tracking-info.php:24
 msgid "Tracking link:"
 msgstr "Enlace de seguimiento:"
 
-#: admin/src/Integrations/Frenet.php:257
-#: admin/src/Integrations/Melhor_Envio.php:294
+#: admin/src/Integrations/Frenet.php:284
+#: admin/src/Integrations/Melhor_Envio.php:332
 msgid "Tracking URL"
 msgstr "URL de seguimiento"
+
+#: admin/src/API/Routes/Shipments_Poll.php:44
+msgid "Turn on delivery confirmation for this integration and save before checking."
+msgstr ""
+"Activa la confirmación de entrega en esta integración y guarda antes de "
+"comprobar."
 
 #: admin/src/Admin/Settings/Registry.php:50
 msgid "Turn the HubGo modules on or off."
@@ -2652,7 +3266,21 @@ msgstr "Reino Unido"
 msgid "United States"
 msgstr "Estados Unidos"
 
-#: admin/src/Admin/Settings/Registry.php:271
+#: admin/src/API/Routes/Webhook_Register.php:34
+#: admin/src/API/Routes/Webhook_Secret.php:34
+#: admin/src/API/Routes/Webhook_Status.php:31
+msgid "Unknown provider."
+msgstr "Proveedor desconocido."
+
+#: admin/src/Integrations/Frenet_Shipments.php:146
+msgid ""
+"Until the webhook is on, HubGo asks Frenet about the open orders every hour "
+"with the token of the Frenet shipping method."
+msgstr ""
+"Mientras el webhook no esté activo, HubGo consulta a Frenet por los pedidos "
+"abiertos cada hora con el token del método de envío de Frenet."
+
+#: admin/src/Admin/Settings/Registry.php:287
 msgid "Update notices"
 msgstr "Notificaciones de actualización"
 
@@ -2660,15 +3288,15 @@ msgstr "Notificaciones de actualización"
 msgid "Update now"
 msgstr "Actualizar ahora"
 
-#: admin/src/Admin/Settings/Registry.php:242
+#: admin/src/Admin/Settings/Registry.php:258
 msgid "Use %s where the minimum amount should appear."
 msgstr "Usa %s donde debería aparecer la cantidad mínima."
 
-#: admin/src/Admin/Settings/Registry.php:143
+#: admin/src/Admin/Settings/Registry.php:159
 msgid "Use a high value for a pill-shaped badge."
 msgstr "Usa un valor alto para una insignia en forma de píldora."
 
-#: admin/src/Integrations/Frenet.php:230
+#: admin/src/Integrations/Frenet.php:252
 msgid ""
 "Use Frenet quotes in the shipping calculation and bring the tracking code "
 "into the HubGo order screen."
@@ -2680,7 +3308,7 @@ msgstr ""
 msgid "Use it when the calculator sits outside a product page."
 msgstr "Úsalo cuando el calculador esté fuera de una página de producto."
 
-#: admin/src/Integrations/Melhor_Envio.php:261
+#: admin/src/Integrations/Melhor_Envio.php:289
 msgid ""
 "Use Melhor Envio quotes in the shipping calculation and bring the tracking "
 "code generated on the label into the order."
@@ -2688,11 +3316,17 @@ msgstr ""
 "Usa cotizaciones de Melhor Envio en el cálculo de envío y lleva el código "
 "de seguimiento generado en la etiqueta al pedido."
 
-#: admin/src/Admin/Settings/Registry.php:91
+#: admin/src/Integrations/Correios.php:168
+msgid "Use staging only with credentials issued for the Correios test environment."
+msgstr ""
+"Usa pruebas solo con credenciales emitidas para el entorno de pruebas de "
+"Correios."
+
+#: admin/src/Admin/Settings/Registry.php:107
 msgid "Use the same carrier, if available"
 msgstr "Usa el mismo transportista, si está disponible"
 
-#: admin/src/Integrations/Joinotify.php:1227
+#: admin/src/Integrations/Joinotify.php:1297
 msgid ""
 "Value of a specific checkout field on the order. Replace FIELD_ID with the "
 "field ID, for example: billing_email."
@@ -2717,11 +3351,39 @@ msgstr "La versión %s está disponible."
 msgid "View all"
 msgstr "Ver todo"
 
+#: app/src/components/modals/IntegrationWebhookBlock.vue:46
+msgid "waiting for the other parcels"
+msgstr "esperando los demás bultos"
+
 #: app/src/storefront/components/ShippingOptionsModal.vue:92
 msgid "We calculated the costs and delivery times for this address:"
 msgstr "Hemos calculado los costos y los tiempos de entrega para esta dirección:"
 
-#: admin/src/Admin/Settings/Registry.php:90
+#: app/src/components/modals/IntegrationWebhookBlock.vue:217
+msgid "Webhook address"
+msgstr "Dirección del webhook"
+
+#: admin/src/API/Routes/Webhook_Receive.php:55
+msgid "Webhook not found."
+msgstr "Webhook no encontrado."
+
+#: admin/src/API/Routes/Webhook_Register.php:45
+msgid "Webhook registered on the platform."
+msgstr "Webhook registrado en la plataforma."
+
+#: admin/src/API/Routes/Webhook_Receive.php:63
+msgid "Webhook rejected: %s"
+msgstr "Webhook rechazado: %s"
+
+#: admin/src/Admin/Settings/Registry.php:61
+msgid ""
+"What happens to the order when Melhor Envio, Frenet or the Correios report "
+"the parcel as delivered. Turn each carrier on in Integrations."
+msgstr ""
+"Qué ocurre con el pedido cuando Melhor Envio, Frenet o Correios informan "
+"que el bulto fue entregado. Activa cada transportista en Integraciones."
+
+#: admin/src/Admin/Settings/Registry.php:106
 msgid ""
 "What to do when the preferred method is not available for the checkout "
 "address."
@@ -2733,23 +3395,27 @@ msgstr ""
 msgid "What you unlock"
 msgstr "Lo que desbloqueas"
 
-#: admin/src/Integrations/Joinotify.php:442
+#: admin/src/Integrations/Joinotify.php:450
 msgid "When a tracking code is removed from the order"
 msgstr "Cuando se elimina un código de seguimiento del pedido"
 
-#: admin/src/Integrations/Joinotify.php:434
+#: admin/src/Integrations/Joinotify.php:442
 msgid "When a tracking code is saved on the order"
 msgstr "Cuando un código de seguimiento se guarda en el pedido"
 
-#: admin/src/Admin/Settings/Registry.php:90
+#: admin/src/Admin/Settings/Registry.php:68
+msgid "When an order has more than one tracking code."
+msgstr "Cuando un pedido tiene más de un código de seguimiento."
+
+#: admin/src/Admin/Settings/Registry.php:106
 msgid "When the option is unavailable"
 msgstr "Cuando la opción no está disponible"
 
-#: admin/src/Admin/Settings/Registry.php:61
+#: admin/src/Admin/Settings/Registry.php:77
 msgid "Where and how the shipping calculator is displayed."
 msgstr "Dónde y cómo se muestra la calculadora de envíos."
 
-#: admin/src/Admin/Settings/Registry.php:63
+#: admin/src/Admin/Settings/Registry.php:79
 msgid ""
 "Where to display the calculator on the product page. The last two options "
 "place nothing automatically, so the calculator only shows where you insert "
@@ -2759,11 +3425,19 @@ msgstr ""
 "opciones no colocan nada automáticamente, por lo que la calculadora solo se "
 "muestra donde la insertes."
 
-#: admin/src/Integrations/Joinotify.php:526
+#: admin/src/Integrations/Joinotify.php:542
 msgid "Whether the WooCommerce order has been paid."
 msgstr "Si el pedido de WooCommerce ha sido pagado."
 
-#: admin/src/Integrations/Joinotify.php:876
+#: admin/src/Integrations/Joinotify.php:948
+msgid ""
+"Who confirmed the delivery (Melhor Envio, Frenet, Correios or the shop "
+"manager)"
+msgstr ""
+"Quién confirmó la entrega (Melhor Envio, Frenet, Correios o el gestor de la "
+"tienda)"
+
+#: admin/src/Integrations/Joinotify.php:914
 msgid "Whole days elapsed since the promised delivery date"
 msgstr "Días completos transcurridos desde la fecha de entrega prometida"
 
@@ -2777,6 +3451,14 @@ msgstr ""
 "(categoría HubGo) a cualquier página. Los estilos establecidos en el widget "
 "se aplican solo a esa instancia y tienen prioridad sobre la pestaña de "
 "Apariencia."
+
+#: admin/src/Integrations/Melhor_Envio.php:354
+msgid ""
+"With the plugin token, HubGo checks the labels every hour. Set up the "
+"webhook to hear about deliveries as they happen."
+msgstr ""
+"Con el token del plugin, HubGo comprueba las etiquetas cada hora. Configura "
+"el webhook para enterarte de las entregas en cuanto ocurren."
 
 #: admin/src/Admin/System_Status.php:37
 msgid "WooCommerce"
@@ -2850,6 +3532,15 @@ msgstr ""
 #: app/src/pages/license/LicensePage.vue:86
 msgid "Your license key"
 msgstr "Tu clave de licencia"
+
+#: admin/src/Emails/Email_Delivered_Order.php:60
+msgid "Your order has been delivered"
+msgstr "Tu pedido ha sido entregado"
+
+#: templates/emails/hubgo-delivered-order.php:20
+#: templates/emails/plain/hubgo-delivered-order.php:19
+msgid "Your order has been delivered. We hope you enjoy it!"
+msgstr "Tu pedido ha sido entregado. ¡Esperamos que lo disfrutes!"
 
 #: admin/src/Emails/Email_Shipped_Order.php:49
 msgid "Your order has been shipped"

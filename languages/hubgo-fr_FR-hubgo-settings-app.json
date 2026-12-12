@@ -28,8 +28,15 @@
       "%1$d of %2$d order(s) processed.": [
         "%1$d sur %2$d commande(s) traitée(s)."
       ],
+      "%1$d order(s) checked, %2$d delivered.": [
+        "%1$d commande(s) vérifiée(s), %2$d livrée(s)."
+      ],
       "%s business day": [
         "%s jour ouvrable"
+      ],
+      "%s order changed to \"Order delivered\".": [
+        "%s commande passée en \"Commande livrée\".",
+        "%s commandes passées en \"Commande livrée\"."
       ],
       "%s order changed to \"Order shipped\".": [
         "%s commande changée en \"Commande expédiée\"."
@@ -48,6 +55,9 @@
       ],
       "Accent color used on links, icons and the selected option.": [
         "Couleur d'accent utilisée sur les liens, icônes et l'option sélectionnée."
+      ],
+      "Access code": [
+        "Code d'accès"
       ],
       "Account status": [
         "Statut du compte"
@@ -118,8 +128,14 @@
       "All": [
         "Tout"
       ],
+      "API credentials in use: %1$s (%2$s).": [
+        "Identifiants API utilisés : %1$s (%2$s)."
+      ],
       "Appearance": [
         "Apparence"
+      ],
+      "Application client secret": [
+        "Client secret de l'application"
       ],
       "Apply the postcode at the checkout": [
         "Appliquer le code postal à la caisse"
@@ -132,6 +148,9 @@
       ],
       "Arrives free by %s": [
         "Arrive gratuitement le %s"
+      ],
+      "Ask Frenet support (suporte@frenet.com.br) to turn on the \"Atualização de Tracking\" webhook for your account, pointing to the webhook address above.": [
+        "Demandez au support Frenet (suporte@frenet.com.br) d'activer le webhook « Atualização de Tracking » sur votre compte, pointant vers l'adresse de webhook ci-dessus."
       ],
       "Australia": [
         "Australie"
@@ -150,6 +169,9 @@
       ],
       "Automatic updates and license synchronization": [
         "Mises à jour automatiques et synchronisation de licence"
+      ],
+      "Awaiting pickup": [
+        "En attente de retrait"
       ],
       "Backdrop blur": [
         "Flou d'arrière-plan"
@@ -253,6 +275,9 @@
       "Cancel": [
         "Annuler"
       ],
+      "Cancelled": [
+        "Annulé"
+      ],
       "Card title": [
         "Titre de la carte"
       ],
@@ -271,6 +296,9 @@
       "Carries the delivery option the customer picked on the product page into the checkout.": [
         "Transporte l'option de livraison choisie par le client sur la page produit vers le paiement."
       ],
+      "Change status to Order delivered": [
+        "Changer le statut en Commande livrée"
+      ],
       "Change status to Order shipped": [
         "Changer le statut en Commande expédiée"
       ],
@@ -282,6 +310,9 @@
       ],
       "Check for updates": [
         "Vérifier les mises à jour"
+      ],
+      "Check now": [
+        "Vérifier maintenant"
       ],
       "Check the current status of your license and update it whenever necessary.": [
         "Vérifiez le statut actuel de votre licence et mettez-la à jour si nécessaire."
@@ -307,8 +338,14 @@
       "Clear the category filter to change the display mode.": [
         "Effacez le filtre de catégorie pour changer le mode d'affichage."
       ],
+      "Click \"Novo webhook\", paste the webhook address above and save.": [
+        "Cliquez sur « Novo webhook », collez l'adresse de webhook ci-dessus et enregistrez."
+      ],
       "Click here to track your parcel": [
         "Cliquez ici pour suivre votre colis"
+      ],
+      "Client Secret of the Melhor Envio application the webhook is registered on. Used to check that each webhook really comes from Melhor Envio.": [
+        "Client Secret de l'application Melhor Envio sur laquelle le webhook est enregistré. Sert à vérifier que chaque webhook provient bien de Melhor Envio."
       ],
       "Close": [
         "Fermer"
@@ -318,6 +355,9 @@
       ],
       "Code:": [
         "Code :"
+      ],
+      "Codes are read from %s and from the HubGo tracking list.": [
+        "Les codes sont lus depuis %s et depuis la liste de suivi HubGo."
       ],
       "Color of the descriptions and notes.": [
         "Couleur des descriptions et des notes."
@@ -334,11 +374,20 @@
       "Coming soon": [
         "Bientôt disponible"
       ],
+      "Completed": [
+        "Terminée"
+      ],
       "Configure": [
         "Configurer"
       ],
       "Confirm": [
         "Confirmer"
+      ],
+      "Confirm deliveries with the Correios tracking API, using the credentials of your Correios plugin or your own.": [
+        "Confirmez les livraisons avec l'API de suivi des Correios, à l'aide des identifiants de votre plugin Correios ou des vôtres."
+      ],
+      "Confirm the delivery": [
+        "Confirmer la livraison"
       ],
       "Confirmation": [
         "Confirmation"
@@ -349,11 +398,35 @@
       "Container": [
         "Conteneur"
       ],
+      "Copied to the clipboard.": [
+        "Copié dans le presse-papiers."
+      ],
+      "Copies the codes your Correios plugin saves into the HubGo tracking list, without sending the customer a second e-mail.": [
+        "Copie les codes enregistrés par votre plugin Correios dans la liste de suivi HubGo, sans envoyer un second e-mail au client."
+      ],
       "Copies the tracking codes stored by Shipment Tracking into HubGo tracking. The original data is kept, so nothing is lost if you need to roll back.": [
         "Copie les codes de suivi stockés par Shipment Tracking dans le suivi HubGo. Les données originales sont conservées, donc rien n'est perdu si vous devez revenir en arrière."
       ],
+      "Copy": [
+        "Copier"
+      ],
+      "Copy the application Client Secret into the \"Application client secret\" field below and save the HubGo settings.": [
+        "Copiez le Client Secret de l'application dans le champ « Client secret de l'application » ci-dessous et enregistrez les réglages HubGo."
+      ],
       "Corner radius": [
         "Rayon de coin"
+      ],
+      "Correios": [
+        "Correios"
+      ],
+      "Correios API user": [
+        "Utilisateur de l'API Correios"
+      ],
+      "Correios delivery receipt (PDF)": [
+        "Avis de réception Correios (PDF)"
+      ],
+      "Correios delivery receipt: received by %1$s on %2$s.": [
+        "Avis de réception Correios : reçu par %1$s le %2$s."
       ],
       "Could not activate this license.": [
         "Impossible d'activer cette licence."
@@ -366,6 +439,9 @@
       ],
       "Could not complete the operation.": [
         "Impossible de compléter l'opération."
+      ],
+      "Could not copy. Select the text and copy it by hand.": [
+        "Copie impossible. Sélectionnez le texte et copiez-le à la main."
       ],
       "Could not install the plugin.": [
         "Impossible d'installer le plugin."
@@ -451,6 +527,9 @@
       "Data migration": [
         "Migration des données"
       ],
+      "Date the carrier delivered the order": [
+        "Date à laquelle le transporteur a livré la commande"
+      ],
       "Date the order was placed (WooCommerce)": [
         "Date à laquelle la commande a été passée (WooCommerce)"
       ],
@@ -475,11 +554,38 @@
       "default": [
         "par défaut"
       ],
+      "Delivered": [
+        "Livré"
+      ],
+      "Delivered on %1$s · %2$s": [
+        "Livré le %1$s · %2$s"
+      ],
+      "Delivered on %s.": [
+        "Livré le %s."
+      ],
       "Delivered today": [
         "Livré aujourd'hui"
       ],
+      "Delivered when every parcel arrives": [
+        "Livrée quand tous les colis sont arrivés"
+      ],
+      "Delivered when the first parcel arrives": [
+        "Livrée quand le premier colis est arrivé"
+      ],
       "Delivery": [
         "Livraison"
+      ],
+      "Delivery confirmation": [
+        "Confirmation de livraison"
+      ],
+      "Delivery confirmation is off for this integration. Turn it on below and save.": [
+        "La confirmation de livraison est désactivée pour cette intégration. Activez-la ci-dessous et enregistrez."
+      ],
+      "Delivery confirmed by %1$s for tracking code %2$s.": [
+        "Livraison confirmée par %1$s pour le code de suivi %2$s."
+      ],
+      "Delivery confirmed by %s.": [
+        "Livraison confirmée par %s."
       ],
       "Delivery date promised at the checkout": [
         "Date de livraison promise au moment du paiement"
@@ -489,6 +595,12 @@
       ],
       "Delivery options": [
         "Options de livraison"
+      ],
+      "Delivery problem": [
+        "Problème de livraison"
+      ],
+      "Delivery receipt of %1$s unavailable: %2$s": [
+        "Avis de réception de %1$s indisponible : %2$s"
       ],
       "Delivery via %s": [
         "Livraison via %s"
@@ -532,6 +644,9 @@
       "Displays the tracking code metabox on the order screen.": [
         "Affiche la boîte de métadonnées du code de suivi sur l'écran de commande."
       ],
+      "Do not change the status": [
+        "Ne pas changer le statut"
+      ],
       "Doe": [
         "Doe"
       ],
@@ -571,6 +686,9 @@
       "Enter your postcode": [
         "Entrez votre code postal"
       ],
+      "Environment": [
+        "Environnement"
+      ],
       "Error": [
         "Erreur"
       ],
@@ -579,6 +697,9 @@
       ],
       "Error saving the settings.": [
         "Erreur lors de l'enregistrement des paramètres."
+      ],
+      "Every hour, asks the Correios about the open orders and moves the delivered ones to the delivered status chosen in the HubGo settings.": [
+        "Interroge les Correios toutes les heures sur les commandes en cours et passe celles qui sont livrées au statut de livraison choisi dans les réglages HubGo."
       ],
       "Every HubGo option goes back to its original value. Order tracking codes are not affected.": [
         "Chaque option HubGo revient à sa valeur d'origine. Les codes de suivi des commandes ne sont pas affectés."
@@ -616,6 +737,9 @@
       "Features": [
         "Fonctionnalités"
       ],
+      "Fetch the delivery receipt": [
+        "Récupérer l'avis de réception"
+      ],
       "Field placeholder": [
         "Espace réservé du champ"
       ],
@@ -633,6 +757,9 @@
       ],
       "Fired once a day for each shipped order whose promised delivery date has passed.": [
         "Déclenché une fois par jour pour chaque commande expédiée dont la date de livraison promise est dépassée."
+      ],
+      "Fired once per order, when Melhor Envio, Frenet or the Correios confirm the delivery, or when the order is moved to Order delivered.": [
+        "Déclenché une fois par commande, lorsque Melhor Envio, Frenet ou les Correios confirment la livraison, ou lorsque la commande passe en Commande livrée."
       ],
       "Fired when a tracking code is deleted from the order. Meant for internal alerts to the shipping team rather than for the customer.": [
         "Déclenché lorsqu'un code de suivi est supprimé de la commande. Destiné aux alertes internes de l'équipe d'expédition plutôt qu'au client."
@@ -654,6 +781,9 @@
       ],
       "Footer note": [
         "Note de bas de page"
+      ],
+      "For parcels posted with \"Aviso de Recebimento\", saves who received the delivery and links the receipt PDF on the order screen.": [
+        "Pour les colis déposés avec « Aviso de Recebimento », enregistre qui a reçu la livraison et affiche le PDF de l'avis sur l'écran de la commande."
       ],
       "Format used to list the returned delivery methods.": [
         "Format utilisé pour lister les méthodes de livraison retournées."
@@ -682,8 +812,20 @@
       "Frenet": [
         "Frenet"
       ],
+      "Frenet returned an empty tracking answer.": [
+        "Frenet a renvoyé une réponse de suivi vide."
+      ],
+      "Frenet tracking answered with HTTP %d.": [
+        "Le suivi Frenet a répondu avec HTTP %d."
+      ],
       "General": [
         "Général"
+      ],
+      "Generate a new address? The current one stops working right away, so the platform has to be updated too.": [
+        "Générer une nouvelle adresse ? L'actuelle cesse aussitôt de fonctionner, il faut donc aussi mettre à jour la plateforme."
+      ],
+      "Generated in CWS (cws.correios.com.br) for the user above.": [
+        "Généré dans CWS (cws.correios.com.br) pour l'utilisateur ci-dessus."
       ],
       "Germany": [
         "Allemagne"
@@ -733,6 +875,9 @@
       "Hint on the options list": [
         "Indice sur la liste des options"
       ],
+      "How HubGo learns that a Correios parcel was delivered.": [
+        "Comment HubGo apprend qu'un colis Correios a été livré."
+      ],
       "How HubGo reads the shipping data generated by Frenet.": [
         "Comment HubGo lit les données d'expédition générées par Frenet."
       ],
@@ -757,6 +902,9 @@
       "How to use the shipping calculator inside Elementor.": [
         "Comment utiliser le calculateur d'expédition dans Elementor."
       ],
+      "HTTP %d": [
+        "HTTP %d"
+      ],
       "HTTPS": [
         "HTTPS"
       ],
@@ -774,6 +922,9 @@
       ],
       "HubGo - Shipping Management": [
         "HubGo - Gestion des expéditions"
+      ],
+      "HubGo checks the open orders with the Frenet token every hour. The webhook makes the confirmation immediate.": [
+        "HubGo vérifie les commandes en cours avec le jeton Frenet toutes les heures. Le webhook rend la confirmation immédiate."
       ],
       "HubGo is also displaying the calculator automatically on product pages. Set the display position to \"Elementor widget only\" in HubGo → Settings → General to avoid showing it twice.": [
         "HubGo affiche également le calculateur automatiquement sur les pages produits. Réglez la position d'affichage sur \"Widget Elementor uniquement\" dans HubGo → Paramètres → Général pour éviter de l'afficher deux fois."
@@ -796,6 +947,12 @@
       "I do not know my postcode": [
         "Je ne connais pas mon code postal"
       ],
+      "If anything is missing or you did not receive your order, reply to this e-mail and we will sort it out.": [
+        "S'il manque quelque chose ou si vous n'avez pas reçu votre commande, répondez à cet e-mail et nous réglerons le problème."
+      ],
+      "If Frenet asks for a header instead, give them the secret above in the X-Hubgo-Token header and the address without the \"key\" part.": [
+        "Si Frenet demande plutôt un en-tête, indiquez le secret ci-dessus dans l'en-tête X-Hubgo-Token et l'adresse sans la partie « key »."
+      ],
       "If the license does not update right away, click Synchronize to fetch the latest status from the server.": [
         "Si la licence ne se met pas à jour immédiatement, cliquez sur Synchroniser pour récupérer le dernier statut du serveur."
       ],
@@ -804,6 +961,12 @@
       ],
       "Importing tracking depends on Melhor Envio having synchronized the label: the code appears on the order once the shipment is paid and the plugin has fetched its data.": [
         "L'importation du suivi dépend de la synchronisation de l'étiquette par Melhor Envio : le code apparaît sur la commande une fois l'expédition payée et le plugin a récupéré ses données."
+      ],
+      "In Melhor Envio, open Integrações > Área Dev. > Seus aplicativos and pick the application your store generates labels with.": [
+        "Dans Melhor Envio, ouvrez Integrações > Área Dev. > Seus aplicativos et choisissez l'application avec laquelle votre boutique génère les étiquettes."
+      ],
+      "In transit": [
+        "En transit"
       ],
       "Inactive": [
         "Inactif"
@@ -880,6 +1043,9 @@
       "Invalid request.": [
         "Demande invalide."
       ],
+      "Invalid webhook credentials.": [
+        "Identifiants de webhook invalides."
+      ],
       "Ireland": [
         "Irlande"
       ],
@@ -895,6 +1061,9 @@
       "John": [
         "John"
       ],
+      "John Doe": [
+        "Jean Dupont"
+      ],
       "Joinotify": [
         "Joinotify"
       ],
@@ -906,6 +1075,15 @@
       ],
       "Last check": [
         "Dernière vérification"
+      ],
+      "Last error (%1$s): %2$s": [
+        "Dernière erreur (%1$s) : %2$s"
+      ],
+      "Last webhook received": [
+        "Dernier webhook reçu"
+      ],
+      "Latest events": [
+        "Derniers événements"
       ],
       "Layout": [
         "Mise en page"
@@ -1000,6 +1178,15 @@
       "Melhor Envio": [
         "Melhor Envio"
       ],
+      "Melhor Envio label %s.": [
+        "Étiquette Melhor Envio %s."
+      ],
+      "Melhor Envio only calls the webhook for labels generated through that same application. Labels bought on the website or by another application are confirmed by the hourly check instead.": [
+        "Melhor Envio n'appelle le webhook que pour les étiquettes générées via cette même application. Les étiquettes achetées sur le site ou via une autre application sont confirmées par la vérification horaire."
+      ],
+      "Melhor Envio tracking answered with HTTP %d.": [
+        "Le suivi Melhor Envio a répondu avec HTTP %d."
+      ],
       "Memory limit": [
         "Limite de mémoire"
       ],
@@ -1042,6 +1229,15 @@
       "Moves the order to the \"Order shipped\" status the first time a Melhor Envio tracking code reaches it.": [
         "Déplace la commande vers le statut \"Commande expédiée\" la première fois qu'un code de suivi Melhor Envio l'atteint."
       ],
+      "Moves the order to the delivered status chosen in the HubGo settings when Frenet reports the parcel as delivered. Orders the Frenet plugin already moves through its own statuses keep them.": [
+        "Passe la commande au statut de livraison choisi dans les réglages HubGo lorsque Frenet signale le colis comme livré. Les commandes que le plugin Frenet fait déjà passer par ses propres statuts les conservent."
+      ],
+      "Moves the order to the delivered status chosen in the HubGo settings when Melhor Envio reports the parcel as delivered.": [
+        "Passe la commande au statut de livraison choisi dans les réglages HubGo lorsque Melhor Envio signale le colis comme livré."
+      ],
+      "Name of the person who received the parcel, when the carrier reports it": [
+        "Nom de la personne qui a reçu le colis, lorsque le transporteur l'indique"
+      ],
       "Names the street the informed postcode belongs to on the quote and in the delivery options window. Uses the Geocoding API.": [
         "Nomme la rue à laquelle appartient le code postal informé dans le devis et dans la fenêtre des options de livraison. Utilise l'API de géocodage."
       ],
@@ -1051,6 +1247,15 @@
       "Neutral fill behind the postcode shown at the top of the window.": [
         "Remplissage neutre derrière le code postal affiché en haut de la fenêtre."
       ],
+      "Never": [
+        "Jamais"
+      ],
+      "New address": [
+        "Nouvelle adresse"
+      ],
+      "New webhook address generated. Update it on the platform: the previous one no longer works.": [
+        "Nouvelle adresse de webhook générée. Mettez-la à jour sur la plateforme : la précédente ne fonctionne plus."
+      ],
       "New Zealand": [
         "Nouvelle-Zélande"
       ],
@@ -1059,6 +1264,15 @@
       ],
       "No address found. Try being more specific.": [
         "Aucune adresse trouvée. Essayez d'être plus spécifique."
+      ],
+      "No Correios API credentials were found yet: fill them in below.": [
+        "Aucun identifiant API Correios n'a encore été trouvé : renseignez-les ci-dessous."
+      ],
+      "No Correios API credentials were found. Fill them in on a Correios plugin or on the HubGo Correios card.": [
+        "Aucun identifiant API Correios trouvé. Renseignez-les dans un plugin Correios ou sur la carte Correios de HubGo."
+      ],
+      "No Correios plugin was found; HubGo tracks the codes saved on its own tracking list.": [
+        "Aucun plugin Correios trouvé ; HubGo suit les codes enregistrés dans sa propre liste de suivi."
       ],
       "No delivery method available for this postcode.": [
         "Aucune méthode de livraison disponible pour ce code postal."
@@ -1077,6 +1291,9 @@
       ],
       "No option available": [
         "Aucune option disponible"
+      ],
+      "no order with this code": [
+        "aucune commande avec ce code"
       ],
       "No product found. Choose \"Specific product\" to preview it here.": [
         "Aucun produit trouvé. Choisissez \"Produit spécifique\" pour l'apercevoir ici."
@@ -1105,6 +1322,9 @@
       "Notifications": [
         "Notifications"
       ],
+      "Number of the contract posting card (\"cartão de postagem\").": [
+        "Numéro de la carte de dépôt du contrat (« cartão de postagem »)."
+      ],
       "Number of tracking codes": [
         "Nombre de codes de suivi"
       ],
@@ -1113,6 +1333,9 @@
       ],
       "On orders shipped with Frenet, saves the tracking code Frenet adds as an order note and fills in the carrier Frenet quoted.": [
         "Sur les commandes expédiées avec Frenet, enregistre le code de suivi que Frenet ajoute en note de commande et renseigne le transporteur proposé par Frenet."
+      ],
+      "Only needed when no Correios plugin holds the credentials. The user of \"Meu Correios\" with access to the API.": [
+        "Nécessaire uniquement si aucun plugin Correios ne détient les identifiants. L'utilisateur « Meu Correios » ayant accès à l'API."
       ],
       "Only shown while the Google Maps integration is active. Leave empty to hide the link.": [
         "Affiché uniquement lorsque l'intégration Google Maps est active. Laissez vide pour masquer le lien."
@@ -1132,14 +1355,26 @@
       "Options format": [
         "Options de format"
       ],
+      "order #%d": [
+        "commande n° %d"
+      ],
+      "order already delivered": [
+        "commande déjà livrée"
+      ],
       "Order billing phone (WooCommerce)": [
         "Téléphone de facturation de la commande (WooCommerce)"
       ],
       "Order currency symbol (WooCommerce)": [
         "Symbole de la devise de la commande (WooCommerce)"
       ],
+      "Order delivered": [
+        "Commande livrée"
+      ],
       "Order is paid": [
         "La commande est payée"
+      ],
+      "order marked as delivered": [
+        "commande marquée comme livrée"
       ],
       "Order not found.": [
         "Commande non trouvée."
@@ -1162,6 +1397,9 @@
       "Order status (WooCommerce)": [
         "Statut de la commande (WooCommerce)"
       ],
+      "order status left unchanged": [
+        "statut de la commande inchangé"
+      ],
       "Order tables (HPOS)": [
         "Tables de commande (HPOS)"
       ],
@@ -1174,8 +1412,17 @@
       "Order tracking (admin)": [
         "Suivi de la commande (admin)"
       ],
+      "Orders with several parcels": [
+        "Commandes avec plusieurs colis"
+      ],
       "Other": [
         "Autre"
+      ],
+      "Other event": [
+        "Autre événement"
+      ],
+      "Out for delivery": [
+        "En cours de livraison"
       ],
       "Overlay color": [
         "Couleur de superposition"
@@ -1216,6 +1463,12 @@
       "Postcode:": [
         "Code postal :"
       ],
+      "Posted": [
+        "Déposé"
+      ],
+      "Posting card": [
+        "Carte de dépôt"
+      ],
       "Pre-selects at the checkout the option the customer picked in the calculator.": [
         "Précède à la caisse l'option choisie par le client dans le calculateur."
       ],
@@ -1249,11 +1502,20 @@
       "Product on the current page": [
         "Produit sur la page actuelle"
       ],
+      "production": [
+        "production"
+      ],
+      "Production": [
+        "Production"
+      ],
       "Products and quantities purchased on the order, one per line": [
         "Produits et quantités achetés sur la commande, un par ligne"
       ],
       "Products purchased": [
         "Produits achetés"
+      ],
+      "progress recorded": [
+        "progression enregistrée"
       ],
       "Quick help": [
         "Aide rapide"
@@ -1267,8 +1529,20 @@
       "Receive the order": [
         "Recevoir la commande"
       ],
+      "Received by %s": [
+        "Reçu par %s"
+      ],
+      "Received by %s.": [
+        "Reçu par %s."
+      ],
       "Records extra error and process details in the WordPress log.": [
         "Enregistre des détails supplémentaires sur les erreurs et le traitement dans le journal WordPress."
+      ],
+      "Refresh": [
+        "Actualiser"
+      ],
+      "Register the webhook automatically": [
+        "Enregistrer le webhook automatiquement"
       ],
       "Remove": [
         "Supprimer"
@@ -1309,6 +1583,9 @@
       "Restored": [
         "Rétabli"
       ],
+      "Returning to sender": [
+        "Retour à l'expéditeur"
+      ],
       "Review link for each purchased product, one per line. Pair it with a delay to ask for a review after the delivery.": [
         "Lien d'avis pour chaque produit acheté, un par ligne. Associez-le à un délai pour demander un avis après la livraison."
       ],
@@ -1339,17 +1616,23 @@
       "Secondary text color": [
         "Couleur du texte secondaire"
       ],
+      "Secret (also accepted in the %s header)": [
+        "Secret (également accepté dans l'en-tête %s)"
+      ],
       "Select an option": [
         "Sélectionnez une option"
       ],
       "Selected option background": [
         "Arrière-plan de l'option sélectionnée"
       ],
-      "Send automatic WhatsApp messages from logistics events — order shipped, tracking code saved or removed, delivery date promised and delivery running late — connecting HubGo to Joinotify.": [
-        "Envoyez des messages WhatsApp automatiques à partir des événements logistiques — commande expédiée, code de suivi enregistré ou supprimé, date de livraison promise et livraison en retard — en connectant HubGo à Joinotify."
+      "Send automatic WhatsApp messages from logistics events — order shipped, tracking code saved or removed, delivery date promised, delivery running late and order delivered — connecting HubGo to Joinotify.": [
+        "Envoyez des messages WhatsApp automatiques à partir d'événements logistiques — commande expédiée, code de suivi enregistré ou supprimé, date de livraison promise, livraison en retard et commande livrée — en connectant HubGo à Joinotify."
       ],
       "Send automatic WhatsApp messages from the logistics events: order shipped, tracking code saved or removed, delivery date promised at the checkout and delivery running late.": [
         "Envoyez des messages WhatsApp automatiques à partir des événements logistiques : commande expédiée, code de suivi enregistré ou supprimé, date de livraison promise au moment du paiement et livraison en retard."
+      ],
+      "Sent when the carrier confirms the delivery, or when the order is moved to Order delivered.": [
+        "Envoyé lorsque le transporteur confirme la livraison, ou lorsque la commande passe en Commande livrée."
       ],
       "Sent when the order is marked as shipped.": [
         "Envoyé lorsque la commande est marquée comme expédiée."
@@ -1426,8 +1709,23 @@
       "Specific product": [
         "Produit spécifique"
       ],
+      "staging": [
+        "préproduction"
+      ],
+      "Staging": [
+        "Préproduction"
+      ],
+      "Status changed in bulk to Order delivered.": [
+        "Statut modifié en masse en Commande livrée."
+      ],
       "Status changed in bulk to Order shipped.": [
         "Statut changé en masse à Commande expédiée."
+      ],
+      "Status on delivery": [
+        "Statut à la livraison"
+      ],
+      "Status the order moves to when the carrier confirms the delivery. When the carrier plugin already sets a delivered status of its own, that status is kept.": [
+        "Statut que prend la commande lorsque le transporteur confirme la livraison. Si le plugin du transporteur définit déjà son propre statut de livraison, celui-ci est conservé."
       ],
       "Street, number, city…": [
         "Rue, numéro, ville…"
@@ -1480,11 +1778,26 @@
       "The address features stay off until an API key is saved below.": [
         "Les fonctionnalités d'adresse restent désactivées jusqu'à ce qu'une clé API soit enregistrée ci-dessous."
       ],
+      "the AR Eletrônico API answered with HTTP %d.": [
+        "l'API AR Eletrônico a répondu avec HTTP %d."
+      ],
       "The billing e-mail on the order.": [
         "L'e-mail de facturation de la commande."
       ],
       "The carrier on the tracking code, falling back to the one quoted at the checkout.": [
         "Le transporteur du code de suivi, ou à défaut celui proposé au moment du paiement."
+      ],
+      "The Correios API refused the credentials: %s": [
+        "L'API Correios a refusé les identifiants : %s"
+      ],
+      "The Correios do not offer a public webhook, so HubGo asks the tracking API every hour, up to fifty parcels per request.": [
+        "Les Correios ne proposent pas de webhook public : HubGo interroge donc l'API de suivi toutes les heures, jusqu'à cinquante colis par requête."
+      ],
+      "the Correios have no receipt for this object. It may have been posted without \"Aviso de Recebimento\".": [
+        "les Correios n'ont pas d'avis pour cet objet. Il a peut-être été déposé sans « Aviso de Recebimento »."
+      ],
+      "The Correios returned no receipt form for this object.": [
+        "Les Correios n'ont renvoyé aucun formulaire d'avis pour cet objet."
       ],
       "The current WooCommerce order status.": [
         "Le statut actuel de la commande WooCommerce."
@@ -1507,6 +1820,15 @@
       "The matching plugin must be installed and active to use this integration.": [
         "Le plugin correspondant doit être installé et actif pour utiliser cette intégration."
       ],
+      "The Melhor Envio application client secret is not saved in HubGo.": [
+        "Le client secret de l'application Melhor Envio n'est pas enregistré dans HubGo."
+      ],
+      "The Melhor Envio plugin runs in integrador mode: deliveries reach the order on their own, with no webhook to set up.": [
+        "Le plugin Melhor Envio fonctionne en mode intégrateur : les livraisons arrivent d'elles-mêmes sur la commande, sans webhook à configurer."
+      ],
+      "The Melhor Envio signature does not match. Check the client secret saved in HubGo.": [
+        "La signature Melhor Envio ne correspond pas. Vérifiez le client secret enregistré dans HubGo."
+      ],
       "The migration copies the data: nothing is deleted from Shipment Tracking. Once you have migrated and checked the orders, you can safely deactivate the other plugin.": [
         "La migration copie les données : rien n'est supprimé de Shipment Tracking. Une fois que vous avez migré et vérifié les commandes, vous pouvez désactiver en toute sécurité l'autre plugin."
       ],
@@ -1525,6 +1847,9 @@
       "The products on the WooCommerce order.": [
         "Les produits de la commande WooCommerce."
       ],
+      "The request failed.": [
+        "La requête a échoué."
+      ],
       "The requested plugin is invalid.": [
         "Le plugin demandé est invalide."
       ],
@@ -1533,6 +1858,9 @@
       ],
       "The shipping method chosen at the checkout, as HubGo stored it on the order.": [
         "Le mode de livraison choisi au moment du paiement, tel que HubGo l'a enregistré sur la commande."
+      ],
+      "the shop manager": [
+        "le gestionnaire de la boutique"
       ],
       "The site will stop receiving updates and the Pro features will be locked until a new activation.": [
         "Le site cessera de recevoir des mises à jour et les fonctionnalités Pro seront verrouillées jusqu'à une nouvelle activation."
@@ -1572,6 +1900,15 @@
       ],
       "This integration will be available soon.": [
         "Cette intégration sera bientôt disponible."
+      ],
+      "This order has no Correios object to fetch a receipt for.": [
+        "Cette commande n'a aucun objet Correios pour lequel récupérer un avis."
+      ],
+      "This platform does not let the webhook be registered automatically. Follow the steps to set it up by hand.": [
+        "Cette plateforme ne permet pas d'enregistrer le webhook automatiquement. Suivez les étapes pour le configurer à la main."
+      ],
+      "This provider cannot be checked on demand.": [
+        "Ce fournisseur ne peut pas être vérifié à la demande."
       ],
       "Title of the delivery method column.": [
         "Titre de la colonne méthode de livraison."
@@ -1642,6 +1979,9 @@
       "Tracking URL": [
         "URL de suivi"
       ],
+      "Turn on delivery confirmation for this integration and save before checking.": [
+        "Activez la confirmation de livraison pour cette intégration et enregistrez avant de vérifier."
+      ],
       "Turn the HubGo modules on or off.": [
         "Activez ou désactivez les modules HubGo."
       ],
@@ -1653,6 +1993,12 @@
       ],
       "United States": [
         "États-Unis"
+      ],
+      "Unknown provider.": [
+        "Fournisseur inconnu."
+      ],
+      "Until the webhook is on, HubGo asks Frenet about the open orders every hour with the token of the Frenet shipping method.": [
+        "Tant que le webhook n'est pas actif, HubGo interroge Frenet toutes les heures sur les commandes en cours avec le jeton du mode de livraison Frenet."
       ],
       "Update notices": [
         "Mises à jour des notifications"
@@ -1675,6 +2021,9 @@
       "Use Melhor Envio quotes in the shipping calculation and bring the tracking code generated on the label into the order.": [
         "Utilisez les devis Melhor Envio dans le calcul des frais d'expédition et apportez le code de suivi généré sur l'étiquette dans la commande."
       ],
+      "Use staging only with credentials issued for the Correios test environment.": [
+        "N'utilisez la préproduction qu'avec des identifiants émis pour l'environnement de test des Correios."
+      ],
       "Use the same carrier, if available": [
         "Utilisez le même transporteur, si disponible"
       ],
@@ -1693,8 +2042,26 @@
       "View all": [
         "Voir tout"
       ],
+      "waiting for the other parcels": [
+        "en attente des autres colis"
+      ],
       "We calculated the costs and delivery times for this address:": [
         "Nous avons calculé les coûts et les délais de livraison pour cette adresse :"
+      ],
+      "Webhook address": [
+        "Adresse du webhook"
+      ],
+      "Webhook not found.": [
+        "Webhook introuvable."
+      ],
+      "Webhook registered on the platform.": [
+        "Webhook enregistré sur la plateforme."
+      ],
+      "Webhook rejected: %s": [
+        "Webhook refusé : %s"
+      ],
+      "What happens to the order when Melhor Envio, Frenet or the Correios report the parcel as delivered. Turn each carrier on in Integrations.": [
+        "Ce qui arrive à la commande lorsque Melhor Envio, Frenet ou les Correios signalent le colis comme livré. Activez chaque transporteur dans Intégrations."
       ],
       "What to do when the preferred method is not available for the checkout address.": [
         "Que faire lorsque la méthode préférée n'est pas disponible pour l'adresse de paiement."
@@ -1708,6 +2075,9 @@
       "When a tracking code is saved on the order": [
         "Lorsque un code de suivi est enregistré sur la commande"
       ],
+      "When an order has more than one tracking code.": [
+        "Lorsqu'une commande a plus d'un code de suivi."
+      ],
       "When the option is unavailable": [
         "Lorsque l'option n'est pas disponible"
       ],
@@ -1720,11 +2090,17 @@
       "Whether the WooCommerce order has been paid.": [
         "Indique si la commande WooCommerce a été payée."
       ],
+      "Who confirmed the delivery (Melhor Envio, Frenet, Correios or the shop manager)": [
+        "Qui a confirmé la livraison (Melhor Envio, Frenet, Correios ou le gestionnaire de la boutique)"
+      ],
       "Whole days elapsed since the promised delivery date": [
         "Jours entiers écoulés depuis la date de livraison promise"
       ],
       "With the integration enabled, drag the \"Shipping calculator\" widget (HubGo category) onto any page. Styles set on the widget apply to that instance only and take precedence over the Appearance tab.": [
         "Avec l'intégration activée, faites glisser le widget \"Calculateur d'expédition\" (catégorie HubGo) sur n'importe quelle page. Les styles définis sur le widget s'appliquent uniquement à cette instance et prévalent sur l'onglet Apparence."
+      ],
+      "With the plugin token, HubGo checks the labels every hour. Set up the webhook to hear about deliveries as they happen.": [
+        "Avec le jeton du plugin, HubGo vérifie les étiquettes toutes les heures. Configurez le webhook pour être informé des livraisons dès qu'elles ont lieu."
       ],
       "WooCommerce": [
         "WooCommerce"
@@ -1770,6 +2146,12 @@
       ],
       "Your license key": [
         "Votre clé de licence"
+      ],
+      "Your order has been delivered": [
+        "Votre commande a été livrée"
+      ],
+      "Your order has been delivered. We hope you enjoy it!": [
+        "Votre commande a été livrée. Nous espérons qu'elle vous plaira !"
       ],
       "Your order has been shipped": [
         "Votre commande a été expédiée"
