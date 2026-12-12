@@ -5,7 +5,9 @@ namespace MeuMouse\Hubgo\Integrations;
 use MeuMouse\Hubgo\Admin\Settings;
 use MeuMouse\Hubgo\Core\Date_Display;
 use MeuMouse\Hubgo\Core\Delivery_Promise;
+use MeuMouse\Hubgo\Core\Delivery_Service;
 use MeuMouse\Hubgo\Core\Providers_Registry;
+use MeuMouse\Hubgo\Core\Shipments\Shipment_Event;
 use MeuMouse\Hubgo\Core\Tracking_Manager;
 
 use MeuMouse\Joinotify\Builder\Triggers;
@@ -41,7 +43,7 @@ defined('ABSPATH') || exit;
  * stores send their tracking message from.
  *
  * @since 2.1.0
- * @version 3.2.0
+ * @version 3.4.0
  * @package MeuMouse\Hubgo\Integrations
  * @author MeuMouse.com
  */
@@ -76,6 +78,7 @@ class Joinotify extends Integrations_Base {
     const HOOK_ITEM_DELETED      = 'Hubgo/Tracking/Deleted_Item';
     const HOOK_DELIVERY_PROMISED = 'Hubgo/Delivery/Promise_Saved';
     const HOOK_DELIVERY_OVERDUE  = 'Hubgo/Delivery/Overdue';
+    const HOOK_ORDER_DELIVERED   = 'Hubgo/Delivery/Delivered';
 
     /**
      * Trigger identifiers registered with Joinotify.
@@ -103,6 +106,7 @@ class Joinotify extends Integrations_Base {
     const TRIGGER_ITEM_DELETED      = 'hubgo_tracking_deleted';
     const TRIGGER_DELIVERY_PROMISED = 'hubgo_delivery_promised';
     const TRIGGER_DELIVERY_OVERDUE  = 'hubgo_delivery_overdue';
+    const TRIGGER_ORDER_DELIVERED   = 'hubgo_order_delivered';
 
     /**
      * Option key toggling the integration in Joinotify's settings.
@@ -170,7 +174,7 @@ class Joinotify extends Integrations_Base {
      * Constructor.
      *
      * @since 3.0.0
-     * @version 3.2.0
+     * @version 3.4.0
      */
     public function __construct() {
         // The card is registered unconditionally: the Integrations screen must
@@ -195,6 +199,7 @@ class Joinotify extends Integrations_Base {
         add_action( self::HOOK_ITEM_DELETED, array( $this, 'handle_tracking_deleted' ), 10, 2 );
         add_action( self::HOOK_DELIVERY_PROMISED, array( $this, 'handle_delivery_promised' ), 10, 2 );
         add_action( self::HOOK_DELIVERY_OVERDUE, array( $this, 'handle_delivery_overdue' ), 10, 2 );
+        add_action( self::HOOK_ORDER_DELIVERED, array( $this, 'handle_order_delivered' ), 10, 2 );
 
         // Value inputs the builder renders for the HubGo-only conditions, and the
         // carrier catalog behind the "Carrier" select.
@@ -344,6 +349,7 @@ class Joinotify extends Integrations_Base {
             self::TRIGGER_ITEM_DELETED,
             self::TRIGGER_DELIVERY_PROMISED,
             self::TRIGGER_DELIVERY_OVERDUE,
+            self::TRIGGER_ORDER_DELIVERED,
         );
     }
 
@@ -364,6 +370,7 @@ class Joinotify extends Integrations_Base {
             self::TRIGGER_ITEM_SAVED,
             self::TRIGGER_ITEM_DELETED,
             self::TRIGGER_DELIVERY_OVERDUE,
+            self::TRIGGER_ORDER_DELIVERED,
         );
     }
 
@@ -381,6 +388,7 @@ class Joinotify extends Integrations_Base {
             self::TRIGGER_ITEM_DELETED      => self::HOOK_ITEM_DELETED,
             self::TRIGGER_DELIVERY_PROMISED => self::HOOK_DELIVERY_PROMISED,
             self::TRIGGER_DELIVERY_OVERDUE  => self::HOOK_DELIVERY_OVERDUE,
+            self::TRIGGER_ORDER_DELIVERED   => self::HOOK_ORDER_DELIVERED,
         );
     }
 
@@ -405,14 +413,14 @@ class Joinotify extends Integrations_Base {
      * Register the integration card, triggers and placeholders.
      *
      * @since 3.0.0
-     * @version 3.1.0
+     * @version 3.4.0
      * @return void
      */
     public function register() {
         joinotify_register_integration( array(
             'slug'        => self::SLUG,
             'title'       => __( 'HubGo', 'hubgo' ),
-            'description' => __( 'Send automatic WhatsApp messages from logistics events — order shipped, tracking code saved or removed, delivery date promised and delivery running late — connecting HubGo to Joinotify.', 'hubgo' ),
+            'description' => __( 'Send automatic WhatsApp messages from logistics events — order shipped, tracking code saved or removed, delivery date promised, delivery running late and order delivered — connecting HubGo to Joinotify.', 'hubgo' ),
             'icon'        => $this->get_icon_svg(),
             'category'    => 'ecommerce',
             'setting_key' => self::SETTING_KEY,
@@ -457,6 +465,14 @@ class Joinotify extends Integrations_Base {
             'data_trigger'     => self::TRIGGER_DELIVERY_OVERDUE,
             'title'            => __( 'Delivery is late', 'hubgo' ),
             'description'      => __( 'Fired once a day for each shipped order whose promised delivery date has passed.', 'hubgo' ),
+            'require_settings' => false,
+            'icon'             => $this->get_icon_svg(),
+        ) );
+
+        joinotify_register_trigger( self::SLUG, array(
+            'data_trigger'     => self::TRIGGER_ORDER_DELIVERED,
+            'title'            => __( 'Order delivered', 'hubgo' ),
+            'description'      => __( 'Fired once per order, when Melhor Envio, Frenet or the Correios confirm the delivery, or when the order is moved to Order delivered.', 'hubgo' ),
             'require_settings' => false,
             'icon'             => $this->get_icon_svg(),
         ) );
@@ -761,6 +777,27 @@ class Joinotify extends Integrations_Base {
 
 
     /**
+     * Read one field of the delivery event on a runtime payload.
+     *
+     * @since 3.4.0
+     * @param array $payload Runtime payload.
+     * @param string $key Key of the event array (Shipment_Event::to_array()).
+     * @return string
+     */
+    protected function delivery_value( $payload, $key ) {
+        $event = isset( $payload['delivery_event'] ) && is_array( $payload['delivery_event'] ) ? $payload['delivery_event'] : array();
+
+        if ( ! isset( $event[ $key ] ) && 'occurred_at' === $key ) {
+            $order = $this->payload_order( $payload );
+
+            return $order ? (string) $order->get_meta( Delivery_Service::META_DELIVERED_AT, true ) : '';
+        }
+
+        return isset( $event[ $key ] ) && is_scalar( $event[ $key ] ) ? (string) $event[ $key ] : '';
+    }
+
+
+    /**
      * How many whole days have passed since the promised delivery date.
      *
      * @since 3.1.0
@@ -815,13 +852,14 @@ class Joinotify extends Integrations_Base {
      * have to learn a second vocabulary to write one here.
      *
      * @since 3.0.0
-     * @version 3.1.0
+     * @version 3.4.0
      * @return array
      */
     private function get_placeholders() {
         $all = $this->get_trigger_slugs();
         $tracking = $this->get_tracking_trigger_slugs();
         $overdue = array( self::TRIGGER_DELIVERY_OVERDUE );
+        $delivered = array( self::TRIGGER_ORDER_DELIVERED );
 
         $placeholders = array(
             '{{ hubgo_carrier_name }}' => array(
@@ -880,6 +918,38 @@ class Joinotify extends Integrations_Base {
                         $days = $this->get_days_late( $payload );
 
                         return $days > 0 ? (string) $days : '';
+                    },
+                ),
+            ),
+            '{{ hubgo_delivered_date }}' => array(
+                'triggers'    => $delivered,
+                'description' => __( 'Date the carrier delivered the order', 'hubgo' ),
+                'replacement' => array(
+                    'sandbox'    => wp_date( get_option('date_format') ),
+                    'production' => function( $payload ) {
+                        return $this->format_date( substr( $this->delivery_value( $payload, 'occurred_at' ), 0, 10 ) );
+                    },
+                ),
+            ),
+            '{{ hubgo_delivery_receiver }}' => array(
+                'triggers'    => $delivered,
+                'description' => __( 'Name of the person who received the parcel, when the carrier reports it', 'hubgo' ),
+                'replacement' => array(
+                    'sandbox'    => __( 'John Doe', 'hubgo' ),
+                    'production' => function( $payload ) {
+                        $event = isset( $payload['delivery_event'] ) && is_array( $payload['delivery_event'] ) ? $payload['delivery_event'] : array();
+
+                        return isset( $event['receiver']['name'] ) ? (string) $event['receiver']['name'] : '';
+                    },
+                ),
+            ),
+            '{{ hubgo_delivery_source }}' => array(
+                'triggers'    => $delivered,
+                'description' => __( 'Who confirmed the delivery (Melhor Envio, Frenet, Correios or the shop manager)', 'hubgo' ),
+                'replacement' => array(
+                    'sandbox'    => 'Correios',
+                    'production' => function( $payload ) {
+                        return Delivery_Service::get_provider_label( $this->delivery_value( $payload, 'provider' ) );
                     },
                 ),
             ),
@@ -1590,6 +1660,48 @@ class Joinotify extends Integrations_Base {
             $items,
             __( 'Delivery is late', 'hubgo' ),
             array( 'delivery_promise' => is_array( $promise ) ? $promise : array() )
+        );
+    }
+
+
+    /**
+     * Handle a delivered order -> dispatch Joinotify trigger.
+     *
+     * The primary tracking item is the one the delivery event names, so a
+     * "your parcel arrived" message quotes the code that actually arrived; the
+     * whole list still travels for the aggregate tokens.
+     *
+     * @since 3.4.0
+     * @param int $order_id Order ID.
+     * @param array $event Delivery event.
+     * @return void
+     */
+    public function handle_order_delivered( $order_id, $event = array() ) {
+        $order_id = absint( $order_id );
+        $event = is_array( $event ) ? $event : array();
+        $items = $order_id ? $this->tracking()->get_items( $order_id ) : array();
+        $items = is_array( $items ) ? array_values( array_filter( $items, 'is_array' ) ) : array();
+        $primary = ! empty( $items ) ? end( $items ) : array();
+        $code = isset( $event['tracking_code'] ) ? (string) $event['tracking_code'] : '';
+
+        foreach ( $items as $item ) {
+            if ( '' !== $code && Shipment_Event::normalize_code( $item['tracking_number'] ?? '' ) === $code ) {
+                $primary = $item;
+                break;
+            }
+        }
+
+        // The raw provider payload stays out: it is not something a message
+        // quotes, and it would bloat every stored workflow run.
+        unset( $event['raw'] );
+
+        $this->dispatch(
+            self::TRIGGER_ORDER_DELIVERED,
+            $order_id,
+            is_array( $primary ) ? $primary : array(),
+            $items,
+            __( 'Order delivered', 'hubgo' ),
+            array( 'delivery_event' => $event )
         );
     }
 

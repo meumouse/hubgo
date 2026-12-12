@@ -8,6 +8,20 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 
 ## [Unreleased]
 
+### Added
+
+- New "Order delivered" status, with a bulk action, that orders move to when the carrier confirms the delivery.
+- New "Delivery confirmation" settings choose the status a delivered order moves to and whether an order with several parcels waits for all of them.
+- New "Order delivered" customer e-mail, sent when an order reaches the "Order delivered" status.
+- New Joinotify trigger "Order delivered", with the `{{ hubgo_delivered_date }}`, `{{ hubgo_delivery_receiver }}` and `{{ hubgo_delivery_source }}` placeholders.
+- New action `Hubgo/Delivery/Delivered`, fired once per order when it is delivered.
+- New action `Hubgo/Shipments/Event_Received`, fired for every carrier event matched to an order.
+- New filters `Hubgo/Delivery/Target_Status`, `Hubgo/Delivery/Skipped_Statuses`, `Hubgo/Delivery/Foreign_Statuses`, `Hubgo/Delivery/Policy_Satisfied`, `Hubgo/Delivery/Resolve_Order`, `Hubgo/Delivery/Provider_Labels` and `Hubgo/Tracking/Find_Order_By_Code`.
+
+### Changed
+
+- The late-delivery alert no longer fires for an order the carrier already reported as delivered.
+
 ### Fixed
 
 - The Portuguese (Portugal) translation now reads in European Portuguese — "encomenda", "rastreio", "estado", "guardar" — instead of the Brazilian wording it carried in 57 strings.
