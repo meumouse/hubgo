@@ -89,7 +89,8 @@ function updatePosition() {
         // Right-align with the trigger so the menu never overflows the card.
         left: `${ Math.round( rect.right - width ) }px`,
         width: `${ width }px`,
-        zIndex: 100000,
+        // Above ModalDialog (z-[160000]) so a select inside a modal opens over it.
+        zIndex: 160002,
     };
 
     if ( openUp ) {

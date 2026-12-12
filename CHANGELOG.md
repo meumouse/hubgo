@@ -43,6 +43,7 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 - Frenet: the tracking code the plugin keeps in `_frenet_tracking_code` is now imported, including on orders saved before their shipping line existed.
 - The Portuguese (Portugal) translation now reads in European Portuguese — "encomenda", "rastreio", "estado", "guardar" — instead of the Brazilian wording it carried in 57 strings.
 - A failed request on a Portuguese (Portugal) store no longer reports itself as an invalid order.
+- A dropdown inside an integration's settings window, such as the Correios "Environment" field, now opens over the window instead of behind it.
 
 ## [3.3.0] - 2026-12-08
 

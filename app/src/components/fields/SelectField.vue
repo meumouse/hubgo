@@ -201,7 +201,8 @@ function updatePosition() {
         left: `${ Math.round( rect.left ) }px`,
         width: `${ Math.round( rect.width ) }px`,
         maxHeight: `${ Math.round( maxHeight ) }px`,
-        zIndex: 100000,
+        // Above ModalDialog (z-[160000]) so a select inside a modal opens over it.
+        zIndex: 160002,
     };
 
     if ( openUp ) {
