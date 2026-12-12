@@ -167,8 +167,8 @@ class Correios extends Integrations_Base {
                     __( 'Environment', 'hubgo' ),
                     __( 'Use staging only with credentials issued for the Correios test environment.', 'hubgo' ),
                     array(
-                        'production' => __( 'Production', 'hubgo' ),
-                        'staging'    => __( 'Staging', 'hubgo' ),
+                        array( 'value' => 'production', 'label' => __( 'Production', 'hubgo' ) ),
+                        array( 'value' => 'staging', 'label' => __( 'Staging', 'hubgo' ) ),
                     )
                 ),
             ),
