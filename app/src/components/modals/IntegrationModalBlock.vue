@@ -3,13 +3,15 @@
  * IntegrationModalBlock.vue — renders one content block of an integration modal.
  *
  * Blocks let an integration prepend explanatory content above its fields
- * without shipping a Vue component: the backend declares `html`, `notice` or
- * `migration` blocks and this component paints them.
+ * without shipping a Vue component: the backend declares `html`, `notice`,
+ * `migration` or `webhook` blocks and this component paints them.
  *
  * @since 3.0.0
+ * @version 3.4.0
  */
 import { computed } from 'vue';
 import IntegrationMigrationBlock from './IntegrationMigrationBlock.vue';
+import IntegrationWebhookBlock from './IntegrationWebhookBlock.vue';
 
 const props = defineProps({
     block: { type: Object, required: true },
@@ -42,6 +44,13 @@ const toneClass = computed( () => ( {
 
     <IntegrationMigrationBlock
         v-else-if="'migration' === block.type"
+        :block="block"
+        @toast="( message, tone ) => $emit( 'toast', message, tone )"
+        @refresh="$emit( 'refresh' )"
+    />
+
+    <IntegrationWebhookBlock
+        v-else-if="'webhook' === block.type"
         :block="block"
         @toast="( message, tone ) => $emit( 'toast', message, tone )"
         @refresh="$emit( 'refresh' )"

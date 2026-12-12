@@ -264,6 +264,10 @@ final class Plugin {
                 // must be listening before any status change runs.
                 'MeuMouse\Hubgo\Core\Delivery_Service',
                 'MeuMouse\Hubgo\Core\Tracking_Code_Index',
+                // Answers the Action Scheduler jobs that webhooks queue, and the
+                // hourly poll; both have to be listening on every request.
+                'MeuMouse\Hubgo\Core\Shipments\Shipment_Event_Processor',
+                'MeuMouse\Hubgo\Core\Shipments\Tracking_Poller',
             ),
             'wp_loaded' => array(
                 'MeuMouse\Hubgo\Views\Shipping_Calculator',

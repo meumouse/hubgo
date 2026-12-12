@@ -20,6 +20,7 @@
 
 use MeuMouse\Hubgo\Core\Delivery_Watcher;
 use MeuMouse\Hubgo\Core\Tracking_Code_Index;
+use MeuMouse\Hubgo\Core\Shipments\Tracking_Poller;
 use MeuMouse\Hubgo\Core\License;
 use MeuMouse\Hubgo\Core\Plugin;
 

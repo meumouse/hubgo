@@ -233,6 +233,7 @@ class Tracking_Manager {
         }
 
         $items = $this->read_items( $order_id );
+        $before = $items;
         $matched = false;
         $now = current_time('mysql');
 
@@ -242,6 +243,16 @@ class Tracking_Manager {
             }
 
             $matched = true;
+
+            // A poll keeps reporting the latest event until the next one
+            // happens; the same event is not news and must not save the order.
+            if ( ( $item['shipment_status'] ?? '' ) === $event->get_status()
+                && ( $item['shipment_event'] ?? '' ) === $event->get_description()
+                && '' !== $event->get_occurred_at()
+                && ( $item['shipment_updated_at'] ?? '' ) === $event->get_occurred_at() ) {
+                continue;
+            }
+
             $item['shipment_status'] = $event->get_status();
             $item['shipment_event'] = $event->get_description();
             $item['shipment_location'] = $event->get_location();
@@ -255,7 +266,7 @@ class Tracking_Manager {
 
         unset( $item );
 
-        if ( $matched ) {
+        if ( $matched && $items !== $before ) {
             $this->persist_items( $order_id, $items );
         }
 

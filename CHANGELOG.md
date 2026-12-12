@@ -16,6 +16,11 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 - New Joinotify trigger "Order delivered", with the `{{ hubgo_delivered_date }}`, `{{ hubgo_delivery_receiver }}` and `{{ hubgo_delivery_source }}` placeholders.
 - New action `Hubgo/Delivery/Delivered`, fired once per order when it is delivered.
 - New action `Hubgo/Shipments/Event_Received`, fired for every carrier event matched to an order.
+- Carrier webhooks are received at `hubgo/v1/webhooks/<carrier>`, authenticated per carrier and processed in the background.
+- An hourly check asks the carriers about open orders whose delivery was not reported by webhook.
+- The integration settings show the webhook address, its secret, the setup steps, a "Check now" button and the latest events received.
+- New REST routes `hubgo/v1/webhooks/<carrier>/status`, `/secret`, `/register` and `hubgo/v1/shipments/poll`.
+- New filters `Hubgo/Shipments/Providers`, `Hubgo/Shipments/Poll_Query`, `Hubgo/Shipments/Poll_Statuses`, `Hubgo/Shipments/Poll_Interval` and `Hubgo/Shipments/Poll_Horizon_Days`.
 - New filters `Hubgo/Delivery/Target_Status`, `Hubgo/Delivery/Skipped_Statuses`, `Hubgo/Delivery/Foreign_Statuses`, `Hubgo/Delivery/Policy_Satisfied`, `Hubgo/Delivery/Resolve_Order`, `Hubgo/Delivery/Provider_Labels` and `Hubgo/Tracking/Find_Order_By_Code`.
 
 ### Changed
