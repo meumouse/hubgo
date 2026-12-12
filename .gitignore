@@ -22,3 +22,8 @@ release/
 .DS_Store
 Thumbs.db
 .env
+
+# Test suites. The PHP one is its own Composer project (admin/tests/composer.json);
+# its vendor/ is never part of admin/vendor or the release.
+admin/tests/vendor/
+.phpunit.result.cache

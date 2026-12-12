@@ -22,6 +22,9 @@ const IGNORED_DIRECTORIES = new Set([
   // Packaged build copy (full plugin duplicate + zip) — scanning it double-
   // extracts every string and resurrects ones already removed from source.
   "release",
+  // Test suites (admin/tests, app/tests): they call __() to exercise the i18n
+  // helpers, and those calls are fixtures, not strings the plugin shows.
+  "tests",
 ]);
 
 const SUPPORTED_FUNCTIONS = new Set([

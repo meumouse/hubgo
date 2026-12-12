@@ -518,10 +518,13 @@ class Delivery_Service {
         /**
          * Fired once per order, when it is delivered.
          *
-         * `$applied_status` is HubGo's own delivered status when the order is in
-         * it, and empty when the status belongs to someone else (completed, or a
-         * carrier plugin's own delivered status) — the cue a notification uses to
-         * stay quiet instead of repeating one the customer already received.
+         * `$applied_status` is the status HubGo moved the order to — its own
+         * delivered status, or `completed` when the settings ask for it — and
+         * empty when HubGo changed none because the order already sat in a status
+         * that belongs to someone else (completed, or a carrier plugin's own
+         * delivered status). Anything but HubGo's delivered status is the cue a
+         * notification uses to stay quiet instead of repeating one the customer
+         * already received: WooCommerce e-mails a completed order on its own.
          *
          * @since 3.4.0
          * @param int $order_id Order ID.
