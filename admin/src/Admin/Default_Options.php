@@ -138,6 +138,7 @@ class Default_Options {
             'enable_correios_integration'          => 'no',
             'correios_mark_as_delivered'           => 'no',
             'correios_sync_tracking'               => 'yes',
+            'correios_fetch_receipt'               => 'no',
             'correios_api_username'                => '',
             'correios_api_access_code'             => '',
             'correios_api_posting_card'            => '',

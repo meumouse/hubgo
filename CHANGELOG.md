@@ -26,7 +26,10 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 - New Correios integration: an hourly check of the Correios tracking API (SRO Rastro) confirms deliveries, reusing the credentials and codes of Correios for WooCommerce, Virtuaria Correios or Correios Automático.
 - Correios: codes saved by those plugins are copied into the HubGo tracking list without e-mailing the customer again.
 - Correios: when Correios Automático's own "Delivered" status is on, delivered orders move to it instead of HubGo's.
-- New filters `Hubgo/Correios/Credentials` and `Hubgo/Correios/Delivered_Events`.
+- Correios: optionally fetches the electronic delivery receipt (AR Eletrônico) after a delivery, keeping who received the parcel and linking the receipt PDF on the order screen.
+- The order tracking box shows the delivery date, who confirmed it and who received the parcel, plus the latest carrier status of each code.
+- New filters `Hubgo/Correios/Credentials`, `Hubgo/Correios/Delivered_Events` and `Hubgo/Admin/Order_Tracking/Delivery_Links`.
+- New REST route `hubgo/v1/correios/receipt/<order_id>`.
 - New filters `Hubgo/Delivery/Target_Status`, `Hubgo/Delivery/Skipped_Statuses`, `Hubgo/Delivery/Foreign_Statuses`, `Hubgo/Delivery/Policy_Satisfied`, `Hubgo/Delivery/Resolve_Order`, `Hubgo/Delivery/Provider_Labels` and `Hubgo/Tracking/Find_Order_By_Code`.
 
 ### Changed

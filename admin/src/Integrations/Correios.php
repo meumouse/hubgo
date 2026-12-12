@@ -3,6 +3,7 @@
 namespace MeuMouse\Hubgo\Integrations;
 
 use MeuMouse\Hubgo\Admin\Settings;
+use MeuMouse\Hubgo\Core\Delivery_Service;
 use MeuMouse\Hubgo\Core\Order_Status;
 use MeuMouse\Hubgo\Core\Shipments\Shipment_Event;
 use MeuMouse\Hubgo\Core\Shipments\Shipment_Event_Processor;
@@ -31,7 +32,8 @@ defined('ABSPATH') || exit;
  *   "Delivered" status, which HubGo then uses instead of its own.
  *
  * Codes are imported into HubGo silently ({@see Tracking_Manager::import_items()}):
- * the Correios plugins already e-mail the customer about them.
+ * the Correios plugins already e-mail the customer about them. Deliveries
+ * confirmed here can also fetch the electronic receipt ({@see Correios_Receipt}).
  *
  * @since 3.4.0
  * @package MeuMouse\Hubgo\Integrations
@@ -90,9 +92,15 @@ class Correios extends Integrations_Base {
 
         add_filter( 'Hubgo/Shipments/Providers', array( $this, 'register_shipment_provider' ) );
 
+        // Its scheduled lookups must find a handler even after the toggle
+        // is switched off; it decides on its own whether to queue new ones.
+        Correios_Receipt::boot();
+
         if ( ! self::is_enabled() ) {
             return;
         }
+
+        add_filter( 'Hubgo/Admin/Order_Tracking/Delivery_Links', array( $this, 'add_receipt_link' ), 10, 2 );
 
         if ( self::syncs_tracking() ) {
             add_action( 'woocommerce_update_order', array( $this, 'import_order_codes' ), 20 );
@@ -128,6 +136,11 @@ class Correios extends Integrations_Base {
                     'correios_mark_as_delivered',
                     __( 'Confirm the delivery', 'hubgo' ),
                     __( 'Every hour, asks the Correios about the open orders and moves the delivered ones to the delivered status chosen in the HubGo settings.', 'hubgo' )
+                ),
+                self::field_toggle(
+                    'correios_fetch_receipt',
+                    __( 'Fetch the delivery receipt', 'hubgo' ),
+                    __( 'For parcels posted with "Aviso de Recebimento", saves who received the delivery and links the receipt PDF on the order screen.', 'hubgo' )
                 ),
                 self::field_toggle(
                     'correios_sync_tracking',
@@ -220,6 +233,36 @@ class Correios extends Integrations_Base {
             $source['label'],
             'staging' === $source['environment'] ? __( 'staging', 'hubgo' ) : __( 'production', 'hubgo' )
         );
+    }
+
+
+    /**
+     * Link the receipt PDF on the order screen.
+     *
+     * @since 3.4.0
+     * @param array $links Links (`url`, `label`).
+     * @param WC_Order $order Order.
+     * @return array
+     */
+    public function add_receipt_link( $links, $order ) {
+        if ( ! $order instanceof WC_Order ) {
+            return $links;
+        }
+
+        $receipt = Correios_Receipt::get_stored( $order );
+        $delivery = Delivery_Service::get_delivery( $order );
+
+        if ( empty( $receipt ) && ! ( Correios_Receipt::is_enabled() && Correios_Shipments::SLUG === $delivery['source'] ) ) {
+            return $links;
+        }
+
+        $links = is_array( $links ) ? $links : array();
+        $links[] = array(
+            'url'   => add_query_arg( '_wpnonce', wp_create_nonce('wp_rest'), rest_url( 'hubgo/v1/correios/receipt/' . $order->get_id() ) ),
+            'label' => __( 'Correios delivery receipt (PDF)', 'hubgo' ),
+        );
+
+        return $links;
     }
 
 

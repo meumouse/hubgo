@@ -185,6 +185,30 @@ class Shipment_Event {
 
 
     /**
+     * Readable label of a normalized status.
+     *
+     * @since 3.4.0
+     * @param string $status Normalized status.
+     * @return string
+     */
+    public static function get_status_label( $status ) {
+        $labels = array(
+            self::STATUS_POSTED           => __( 'Posted', 'hubgo' ),
+            self::STATUS_IN_TRANSIT       => __( 'In transit', 'hubgo' ),
+            self::STATUS_OUT_FOR_DELIVERY => __( 'Out for delivery', 'hubgo' ),
+            self::STATUS_AWAITING_PICKUP  => __( 'Awaiting pickup', 'hubgo' ),
+            self::STATUS_DELIVERED        => __( 'Delivered', 'hubgo' ),
+            self::STATUS_RETURNING        => __( 'Returning to sender', 'hubgo' ),
+            self::STATUS_PROBLEM          => __( 'Delivery problem', 'hubgo' ),
+            self::STATUS_CANCELLED        => __( 'Cancelled', 'hubgo' ),
+            self::STATUS_UNKNOWN          => __( 'Other event', 'hubgo' ),
+        );
+
+        return $labels[ $status ] ?? '';
+    }
+
+
+    /**
      * Reduce a status to one of the known values.
      *
      * @since 3.4.0

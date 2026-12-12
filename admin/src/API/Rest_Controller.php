@@ -25,6 +25,7 @@ use MeuMouse\Hubgo\API\Routes\Webhook_Status;
 use MeuMouse\Hubgo\API\Routes\Webhook_Secret;
 use MeuMouse\Hubgo\API\Routes\Webhook_Register;
 use MeuMouse\Hubgo\API\Routes\Shipments_Poll;
+use MeuMouse\Hubgo\API\Routes\Correios_Receipt_Pdf;
 
 use MeuMouse\Hubgo\Core\License;
 
@@ -66,6 +67,7 @@ class Rest_Controller {
             Webhook_Secret::class,
             Webhook_Register::class,
             Shipments_Poll::class,
+            Correios_Receipt_Pdf::class,
         );
 
         // The license endpoints only exist while enforcement is on
