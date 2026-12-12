@@ -126,7 +126,7 @@ class Correios extends Integrations_Base {
         $integrations[ self::CARD_SLUG ] = array(
             'title'       => __( 'Correios', 'hubgo' ),
             'description' => __( 'Confirm deliveries with the Correios tracking API, using the credentials of your Correios plugin or your own.', 'hubgo' ),
-            'icon'        => 'package',
+            'icon'        => $this->get_icon(),
             'category'    => 'shipping',
             'setting_key' => self::SETTING_KEY,
             'is_plugin'   => false,
@@ -167,8 +167,8 @@ class Correios extends Integrations_Base {
                     __( 'Environment', 'hubgo' ),
                     __( 'Use staging only with credentials issued for the Correios test environment.', 'hubgo' ),
                     array(
-                        'production' => __( 'Production', 'hubgo' ),
-                        'staging'    => __( 'Staging', 'hubgo' ),
+                        array( 'value' => 'production', 'label' => __( 'Production', 'hubgo' ) ),
+                        array( 'value' => 'staging', 'label' => __( 'Staging', 'hubgo' ) ),
                     )
                 ),
             ),
@@ -187,6 +187,19 @@ class Correios extends Integrations_Base {
         );
 
         return $integrations;
+    }
+
+
+    /**
+     * Card icon: the Correios logo, or a generic parcel until the file exists.
+     *
+     * @since 3.4.0
+     * @return string Inline SVG or an icon name the SPA resolves.
+     */
+    private function get_icon() {
+        $svg = self::get_brand_svg( 'correios-logo.svg', __( 'Correios', 'hubgo' ) );
+
+        return '' !== $svg ? $svg : 'package';
     }
 
 
