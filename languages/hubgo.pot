@@ -193,7 +193,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: admin/src/Integrations/Correios.php:232
+#: admin/src/Integrations/Correios.php:245
 msgid "API credentials in use: %1$s (%2$s)."
 msgstr ""
 
@@ -337,7 +337,7 @@ msgstr ""
 msgid "Brazil"
 msgstr ""
 
-#: admin/src/Integrations/Woo_Shipment_Tracking.php:130
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:116
 msgid "Bring the tracking codes already registered in Shipment Tracking into HubGo."
 msgstr ""
 
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Code:"
 msgstr ""
 
-#: admin/src/Integrations/Correios.php:218
+#: admin/src/Integrations/Correios.php:231
 msgid "Codes are read from %s and from the HubGo tracking list."
 msgstr ""
 
@@ -658,6 +658,7 @@ msgstr ""
 
 #: admin/src/Integrations/Correios.php:127
 #: admin/src/Integrations/Correios.php:176
+#: admin/src/Integrations/Correios.php:200
 msgid "Correios"
 msgstr ""
 
@@ -665,7 +666,7 @@ msgstr ""
 msgid "Correios API user"
 msgstr ""
 
-#: admin/src/Integrations/Correios.php:262
+#: admin/src/Integrations/Correios.php:275
 msgid "Correios delivery receipt (PDF)"
 msgstr ""
 
@@ -951,7 +952,7 @@ msgstr ""
 msgid "Display position"
 msgstr ""
 
-#: admin/src/Integrations/Woo_Shipment_Tracking.php:124
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:110
 msgid "Display Shipment Tracking codes"
 msgstr ""
 
@@ -975,7 +976,7 @@ msgstr ""
 msgid "Displays notifications when a new version is available."
 msgstr ""
 
-#: admin/src/Integrations/Woo_Shipment_Tracking.php:111
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:97
 msgid ""
 "Displays Shipment Tracking codes inside HubGo and migrates the order data "
 "into native tracking."
@@ -1395,9 +1396,9 @@ msgstr ""
 #: admin/src/Core/Update_Checker.php:159
 #: admin/src/Integrations/Elementor.php:137
 #: admin/src/Integrations/Joinotify.php:422
-#: app/src/components/brand/BrandMark.vue:17
-#: app/src/components/brand/BrandMark.vue:18
-#: app/src/components/layout/PageHeader.vue:33
+#: app/src/components/brand/BrandMark.vue:19
+#: app/src/components/brand/BrandMark.vue:20
+#: app/src/components/layout/PageHeader.vue:34
 #: app/src/composables/useToasts.js:63
 msgid "HubGo"
 msgstr ""
@@ -1940,7 +1941,7 @@ msgstr ""
 msgid "No address found. Try being more specific."
 msgstr ""
 
-#: admin/src/Integrations/Correios.php:225
+#: admin/src/Integrations/Correios.php:238
 msgid "No Correios API credentials were found yet: fill them in below."
 msgstr ""
 
@@ -1950,7 +1951,7 @@ msgid ""
 "or on the HubGo Correios card."
 msgstr ""
 
-#: admin/src/Integrations/Correios.php:215
+#: admin/src/Integrations/Correios.php:228
 msgid ""
 "No Correios plugin was found; HubGo tracks the codes saved on its own "
 "tracking list."
@@ -1976,7 +1977,7 @@ msgstr ""
 msgid "No license key is active on this site yet."
 msgstr ""
 
-#: app/src/components/fields/SelectField.vue:314
+#: app/src/components/fields/SelectField.vue:315
 msgid "No option available"
 msgstr ""
 
@@ -2297,7 +2298,7 @@ msgstr ""
 msgid "Product on the current page"
 msgstr ""
 
-#: admin/src/Integrations/Correios.php:234
+#: admin/src/Integrations/Correios.php:247
 msgid "production"
 msgstr ""
 
@@ -2452,7 +2453,7 @@ msgstr ""
 msgid "Saving…"
 msgstr ""
 
-#: app/src/components/fields/SelectField.vue:300
+#: app/src/components/fields/SelectField.vue:301
 msgid "Search..."
 msgstr ""
 
@@ -2527,7 +2528,7 @@ msgstr ""
 msgid "Settings saved successfully!"
 msgstr ""
 
-#: admin/src/Integrations/Woo_Shipment_Tracking.php:212
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:198
 msgid "Shipment Tracking"
 msgstr ""
 
@@ -2592,7 +2593,7 @@ msgid ""
 "search. Uses the Places API."
 msgstr ""
 
-#: admin/src/Integrations/Woo_Shipment_Tracking.php:125
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:111
 msgid ""
 "Shows the codes stored by the other plugin on the HubGo screens, read-only, "
 "until the migration is run."
@@ -2614,7 +2615,7 @@ msgstr ""
 msgid "Specific product"
 msgstr ""
 
-#: admin/src/Integrations/Correios.php:234
+#: admin/src/Integrations/Correios.php:247
 msgid "staging"
 msgstr ""
 
@@ -2797,7 +2798,7 @@ msgid ""
 "HubGo."
 msgstr ""
 
-#: admin/src/Integrations/Woo_Shipment_Tracking.php:149
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:135
 msgid ""
 "The migration copies the data: nothing is deleted from Shipment Tracking. "
 "Once you have migrated and checked the orders, you can safely deactivate "
@@ -3216,8 +3217,9 @@ msgstr ""
 msgid "WooCommerce"
 msgstr ""
 
-#: admin/src/Integrations/Woo_Shipment_Tracking.php:110
-#: admin/src/Integrations/Woo_Shipment_Tracking.php:129
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:96
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:115
+#: admin/src/Integrations/Woo_Shipment_Tracking.php:247
 msgid "WooCommerce Shipment Tracking"
 msgstr ""
 

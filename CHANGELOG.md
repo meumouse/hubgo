@@ -8,6 +8,8 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-12
+
 ### Added
 
 - New "Order delivered" status, with a bulk action, that orders move to when the carrier confirms the delivery.
@@ -36,6 +38,7 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 ### Changed
 
 - The late-delivery alert no longer fires for an order the carrier already reported as delivered.
+- The WooCommerce Shipment Tracking card is always listed on the Integrations screen, even while that plugin is deactivated.
 
 ### Fixed
 
@@ -285,7 +288,8 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 
 - Initial release.
 
-[Unreleased]: https://github.com/meumouse/hubgo/compare/v3.3.0...HEAD
+[Unreleased]: https://github.com/meumouse/hubgo/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/meumouse/hubgo/compare/v3.3.0...v3.4.0
 [3.3.0]: https://github.com/meumouse/hubgo/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/meumouse/hubgo/compare/v3.1.1...v3.2.0
 [3.1.1]: https://github.com/meumouse/hubgo/compare/v3.1.0...v3.1.1
