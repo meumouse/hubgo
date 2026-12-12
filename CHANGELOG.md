@@ -23,6 +23,10 @@ Two notes on the history below. Releases before 2.0.0 did not strictly follow Se
 - New filters `Hubgo/Shipments/Providers`, `Hubgo/Shipments/Poll_Query`, `Hubgo/Shipments/Poll_Statuses`, `Hubgo/Shipments/Poll_Interval` and `Hubgo/Shipments/Poll_Horizon_Days`.
 - Melhor Envio: optional delivery confirmation from the plugin's integrador events, the signed application webhook and an hourly check of labels bought with the token.
 - Frenet: optional delivery confirmation from the tracking webhook and an hourly check with the store token; a "Frenet delivered" status is recorded without a second status change.
+- New Correios integration: an hourly check of the Correios tracking API (SRO Rastro) confirms deliveries, reusing the credentials and codes of Correios for WooCommerce, Virtuaria Correios or Correios Automático.
+- Correios: codes saved by those plugins are copied into the HubGo tracking list without e-mailing the customer again.
+- Correios: when Correios Automático's own "Delivered" status is on, delivered orders move to it instead of HubGo's.
+- New filters `Hubgo/Correios/Credentials` and `Hubgo/Correios/Delivered_Events`.
 - New filters `Hubgo/Delivery/Target_Status`, `Hubgo/Delivery/Skipped_Statuses`, `Hubgo/Delivery/Foreign_Statuses`, `Hubgo/Delivery/Policy_Satisfied`, `Hubgo/Delivery/Resolve_Order`, `Hubgo/Delivery/Provider_Labels` and `Hubgo/Tracking/Find_Order_By_Code`.
 
 ### Changed

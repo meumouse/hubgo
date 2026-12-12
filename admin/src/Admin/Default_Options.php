@@ -133,6 +133,15 @@ class Default_Options {
             // calculator is on — see Integrations\Frenet.
             'frenet_disable_simulator'             => 'yes',
             'frenet_tracking_url'                  => '',
+            // The Correios API fields are only read when no Correios plugin
+            // holds credentials — see Integrations\Correios_Api.
+            'enable_correios_integration'          => 'no',
+            'correios_mark_as_delivered'           => 'no',
+            'correios_sync_tracking'               => 'yes',
+            'correios_api_username'                => '',
+            'correios_api_access_code'             => '',
+            'correios_api_posting_card'            => '',
+            'correios_api_environment'             => 'production',
             'enable_shipment_tracking_integration' => 'no',
             'shipment_tracking_show_items'         => 'yes',
             // Google Maps. Both sub-toggles default to "yes" so switching the
